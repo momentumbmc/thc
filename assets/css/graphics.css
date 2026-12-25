@@ -1,0 +1,237 @@
+/* THC drawings and moving scenes.
+   Rule for every scene: the plain styles are the finished picture, the keyframes are the story.
+   So reduced motion, print and old browsers always get the finished picture. */
+
+@layer graphics {
+
+  /* ==========================================================
+     HOME HERO. One 20 second story on a board of square cells,
+     30 units to a cell: 12 x 16 cells on phones, 25 x 21 on
+     wider screens. --u is one unit. A dot sits in the middle of
+     every cell and each shape covers whole cells, so no edge
+     ever cuts through a dot.
+     ========================================================== */
+  .stage {
+    --w: 360; --u: calc(100cqw / var(--w)); --T: 20s; --play: running;
+    position: relative; justify-self: stretch; margin-inline: var(--gutter); aspect-ratio: 360 / 480;
+    container-type: inline-size;
+  }
+  .stage > * { position: absolute; }
+  .stage[data-paused], .stage[data-off] { --play: paused; }
+
+  /* --- the board --- */
+  .dots { inset: 0 auto auto 0; inline-size: calc(750 * var(--u)); max-inline-size: none; overflow: visible; fill: none; stroke: #9AA6B2; stroke-width: 4; stroke-linecap: round; stroke-dasharray: .01 29.99; }
+  .dots__wide { display: none; }
+
+  /* --- chart --- */
+  .chart {
+    inset: calc(30 * var(--u)) auto auto 0;
+    inline-size: calc(240 * var(--u)); block-size: calc(210 * var(--u));
+    padding: calc(13 * var(--u)) calc(14 * var(--u)) calc(10 * var(--u));
+    display: grid; grid-template-rows: auto 1fr auto; row-gap: calc(8 * var(--u));
+    background: var(--white); box-shadow: var(--lift);
+    font-size: max(10px, calc(11 * var(--u))); line-height: 1.3;
+  }
+  .chart p { max-inline-size: none; }
+  .chart__head { display: flex; align-items: center; white-space: nowrap; gap: calc(12 * var(--u)); }
+  .chart__head span::before { content: ""; display: inline-block; inline-size: .7em; block-size: .7em; margin-inline-end: .45em; background: #C5D0DB; }
+  .chart__head span + span::before { background: var(--blue); }
+  .chart__head small { margin-inline-start: auto; font-size: inherit; color: var(--text-soft); }
+  .chart__head i { font-style: normal; }
+  @container (inline-size < 19rem) { .chart__head i { display: none; } }
+  .chart__plot {
+    position: relative; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: calc(5 * var(--u));
+    border-block-end: 1px solid #8D9BA7;
+    background: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), #E7ECF0 calc(25% - 1px) 25%);
+  }
+  .chart__plot i { position: relative; }
+  .chart__plot i::before, .chart__plot i::after, .chart__plot i b { content: ""; position: absolute; inset: auto 0 0; transform-origin: 50% 100%; }
+  .chart__plot i::before { block-size: calc(var(--t) * 100%); background: #C5D0DB; animation: bar var(--T) calc(.3s + var(--i) * .19s) infinite both var(--play); }
+  .chart__plot i::after { block-size: calc(var(--p) * 100%); background: var(--blue); animation: bar var(--T) calc(.4s + var(--i) * .19s) infinite both var(--play); }
+  .chart__plot i b { z-index: 1; inset-block-end: calc(var(--p) * 100% - 1px); block-size: calc(var(--g) * 100%); background: var(--blue); animation: gain var(--T) calc(.4s + var(--i) * .19s) infinite both var(--play); }
+  .chart__axis { display: grid; grid-template-columns: repeat(4, 1fr); color: var(--text-soft); }
+  .chart__leak {
+    position: absolute; z-index: 2; inset: 46% auto auto 70.8%; translate: -50% -50%;
+    inline-size: calc(11 * var(--u)); block-size: calc(11 * var(--u)); border-radius: 50%;
+    background: var(--amber); box-shadow: 0 0 0 calc(2 * var(--u)) var(--white);
+    opacity: 0; animation: found var(--T) infinite both var(--play);
+  }
+  .chart__leak::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--amber); animation: ping 1.7s ease-out infinite var(--play); }
+  .chart .chart__tip {
+    position: absolute; z-index: 2; inset: -4% auto auto 0; inline-size: calc(136 * var(--u));
+    padding: calc(7 * var(--u)) calc(9 * var(--u)); background: var(--ink); color: var(--white);
+    text-wrap: balance;
+    opacity: 0; animation: found var(--T) infinite both var(--play);
+  }
+  .chart__tip::after { content: ""; position: absolute; inset: 50% auto auto 100%; inline-size: calc(14.8 * var(--u)); block-size: calc(42 * var(--u)); border-block-start: 1.5px solid var(--amber); border-inline-end: 1.5px solid var(--amber); }
+
+  /* --- four engines --- */
+  .engines { inset: calc(34 * var(--u)) auto auto calc(278 * var(--u)); inline-size: calc(167.4 * var(--u)); overflow: visible; }
+  .engines .names { display: none; }
+  .engines text { font: 400 12.5px var(--font); fill: var(--text-soft); }
+  .engines__all { animation: float 6s ease-in-out infinite var(--play); }
+  .slab { animation: slab var(--T) calc(var(--n) * .3s) infinite both var(--play); }
+  .slab .t { fill: var(--c1); } .slab .l { fill: var(--c2); } .slab .r { fill: var(--c3); }
+  .slip { animation: slip var(--T) infinite both var(--play); }
+  .slip__amber { opacity: 0; animation: found var(--T) infinite both var(--play); }
+
+  /* --- the rocket. It lights up, leans back and goes. It comes home trailing amber while there is a leak,
+         cruises on white once the leak is shut, goes again and leaves a smile behind. --- */
+  .launch { z-index: 1; inset: calc(150 * var(--u)) auto auto calc(270 * var(--u)); inline-size: calc(90 * var(--u)); aspect-ratio: 1; background: var(--blue); color: var(--white); }
+  .launch svg { inline-size: 100%; block-size: 100%; fill: none; stroke: currentColor; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+  .ship { animation: fly var(--T) infinite both var(--play); }
+  .jet { stroke-dasharray: 1.02 3; stroke-dashoffset: 1.04; transform-origin: calc(var(--side) * 7px) 22px; animation: jet var(--T) infinite both var(--play), spread var(--T) infinite both var(--play); }
+  .fuel { animation: fuel var(--T) infinite both var(--play); }
+  .fuel path { stroke-dasharray: 38 34; animation: burn 1.05s linear infinite var(--play); }
+  .fuel path + path { stroke-dasharray: 18 54; stroke-dashoffset: -22; animation-delay: -.5s; }
+  .smile { stroke-width: 1.6; }
+  .smile__eyes { opacity: 0; fill: currentColor; stroke: none; transform-origin: 17px 24px; animation: eyes var(--T) infinite both var(--play); }
+  .smile__grin { opacity: 0; stroke-dasharray: 1.02 3; animation: grin var(--T) infinite both var(--play); }
+
+  /* --- the people, heads above the frame --- */
+  .photo { inset: auto auto 0 calc(-40 * var(--u)); inline-size: calc(440 * var(--u)); aspect-ratio: 1600 / 827; }
+  .photo img { position: absolute; max-inline-size: none; }
+  .photo__wall { inset: auto 0 0; inline-size: 100%; block-size: calc(150 * var(--u)); object-fit: cover; }
+  .photo__people { z-index: 2; inset: 0; inline-size: 100%; }
+
+  @container hero (inline-size >= 36rem) {
+    /* The chart's left edge, one cell in, lands on the page margin. */
+    .stage { --w: 750; margin-inline: calc((var(--gutter) - 4cqi) / .96) 0; aspect-ratio: 750 / 630; }
+    .dots { clip-path: inset(0 0 0 4%); }
+    .dots__wide { display: block; } .dots__small { display: none; }
+    .chart {
+      inset: calc(60 * var(--u)) auto auto calc(30 * var(--u)); inline-size: calc(360 * var(--u)); block-size: calc(270 * var(--u));
+      padding: calc(17 * var(--u)) calc(20 * var(--u)) calc(13 * var(--u)); row-gap: calc(12 * var(--u)); font-size: max(10px, calc(12.5 * var(--u)));
+    }
+    .chart__plot { column-gap: calc(8 * var(--u)); }
+    .chart .chart__tip { inline-size: calc(178 * var(--u)); padding: calc(9 * var(--u)) calc(12 * var(--u)); }
+    .chart__tip::after { inline-size: calc(49.4 * var(--u)); block-size: calc(59 * var(--u)); }
+    .engines { inset: calc(60 * var(--u)) auto auto calc(450 * var(--u)); inline-size: calc(270 * var(--u)); }
+    .engines .names { display: block; }
+    .launch { inset: calc(360 * var(--u)) auto auto calc(90 * var(--u)); inline-size: calc(120 * var(--u)); }
+    .photo { inset: auto 0 0 auto; inline-size: calc(570 * var(--u)); }
+    .photo__wall { block-size: calc(210 * var(--u)); }
+  }
+  @container hero (inline-size >= 60rem) { .stage { margin-inline: 0; } .dots { clip-path: none; } }
+
+  @keyframes bar { 0% { transform: scaleY(0); opacity: 1; animation-timing-function: cubic-bezier(.2, 0, .1, 1); } 5% { transform: none; } 82% { transform: none; opacity: 1; } 86.5% { transform: none; opacity: 0; } 86.6%, 100% { transform: scaleY(0); opacity: 0; } }
+  @keyframes gain { 0%, 41% { transform: scaleY(0); opacity: 1; animation-timing-function: cubic-bezier(.2, 0, .1, 1); } 49% { transform: none; } 82% { transform: none; opacity: 1; } 86.5% { transform: none; opacity: 0; } 86.6%, 100% { transform: scaleY(0); opacity: 0; } }
+  @keyframes found { 0%, 26% { opacity: 0; transform: translateY(.5rem); } 28.5%, 45% { opacity: 1; transform: none; } 47%, 100% { opacity: 0; transform: none; } }
+  @keyframes ping { to { transform: scale(2.6); opacity: 0; } }
+  @keyframes slab { 0%, 11% { opacity: 0; transform: translateY(-30px); } 14.5%, 83% { opacity: 1; transform: none; } 87%, 100% { opacity: 0; transform: translateY(-16px); } }
+  @keyframes slip { 0%, 24% { transform: none; animation-timing-function: cubic-bezier(.85, 0, 0, 1); } 28%, 45% { transform: translate(30px, 15px); animation-timing-function: cubic-bezier(.85, 0, 0, 1); } 49%, 100% { transform: none; } }
+  @keyframes float { 50% { transform: translateY(-4px); } }
+  @keyframes fly {
+    0%, 4% { transform: none; }
+    8.5% { transform: translate(1px, -2px); }
+    13.5% { transform: none; }
+    18% { transform: translate(5px, -5px); animation-timing-function: ease-in-out; }
+    22.5%, 23.5% { transform: translate(-3px, 3px); animation-timing-function: cubic-bezier(.7, 0, .9, .5); }
+    26% { transform: translate(104px, -104px); animation-timing-function: step-end; }
+    27.9% { transform: translate(-100px, 100px); animation-timing-function: cubic-bezier(.1, .7, .2, 1); }
+    32.5% { transform: translate(3px, -3px); animation-timing-function: ease-in-out; }
+    36.5% { transform: none; animation-timing-function: ease-in-out; }
+    42.5% { transform: translate(4px, -2px); animation-timing-function: ease-in-out; }
+    48.5% { transform: translate(-1px, 2px); animation-timing-function: ease-in-out; }
+    55% { transform: translate(3px, -4px); animation-timing-function: ease-in-out; }
+    61% { transform: translate(-2px, 1px); animation-timing-function: ease-in-out; }
+    65.5% { transform: none; animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+    69.5% { transform: translate(104px, -104px); animation-timing-function: step-end; }
+    92.5% { transform: translate(5px, 104px); animation-timing-function: cubic-bezier(.15, .6, .3, 1); }
+    98% { transform: translate(0, -2px); }
+    100% { transform: none; }
+  }
+  @keyframes jet {
+    0%, 13.5% { stroke-dashoffset: 1.04; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .9, .7); }
+    18%, 25.5% { stroke-dashoffset: 0; opacity: 1; }
+    27.5% { stroke-dashoffset: 0; opacity: 0; }
+    27.6%, 64% { stroke-dashoffset: 1.04; opacity: 0; }
+    64.1% { stroke-dashoffset: 1.04; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .9, .7); }
+    67.5%, 69.5% { stroke-dashoffset: 0; opacity: 1; }
+    73%, 100% { stroke-dashoffset: 0; opacity: 0; }
+  }
+  @keyframes spread { 0%, 18% { transform: none; } 21.5% { transform: rotate(calc(var(--side) * -15deg)); } 27.5% { transform: rotate(calc(var(--side) * -18deg)); } 27.6%, 66% { transform: none; } 70% { transform: rotate(calc(var(--side) * -15deg)); } 73%, 100% { transform: rotate(calc(var(--side) * -18deg)); } }
+  @keyframes fuel { 0%, 27.8% { opacity: 0; stroke: var(--amber); } 28.5%, 44.5% { opacity: 1; stroke: var(--amber); } 47.5%, 64% { opacity: 1; stroke: var(--white); } 65.5%, 100% { opacity: 0; stroke: var(--white); } }
+  @keyframes burn { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -72; } }
+  @keyframes eyes { 0%, 73% { opacity: 0; transform: none; } 74.5%, 80.5% { opacity: 1; transform: none; } 81.5% { transform: scaleX(.12); } 82.5% { transform: none; } 87% { opacity: 1; } 89.5%, 100% { opacity: 0; } }
+  @keyframes grin { 0%, 74% { stroke-dashoffset: 1.04; opacity: 0; } 74.1% { opacity: 1; } 79%, 87% { stroke-dashoffset: 0; opacity: 1; } 89.5%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+
+  /* ==========================================================
+     37 DAY STRIP
+     ========================================================== */
+  .days { margin-block-start: auto; padding-block-start: 1.5rem; }
+  .days svg { inline-size: 100%; block-size: auto; overflow: visible; }
+  .days text { font: 400 8.5px var(--font); fill: var(--text-soft); }
+  .days .on { fill: var(--blue); font-weight: 600; }
+  @container (inline-size < 38rem) { .days text { font-size: 10px; } }
+  @container (inline-size < 28rem) { .days text { font-size: 14px; } }
+
+  /* ==========================================================
+     CEILING FAN IN AN EMPTY OFFICE
+     ========================================================== */
+  .room { position: relative; overflow: clip; }
+  .room__glow { position: absolute; inset: 0; background: radial-gradient(58rem 40rem at 74% -6%, rgb(252 167 1 / .3), transparent 70%); transition: opacity 1.4s; }
+  .room .wrap { position: relative; }
+  .room__scene { position: relative; container-type: inline-size; aspect-ratio: 5 / 4.5; }
+  @container (inline-size < 50rem) { .room__scene { order: -1; } }
+  /* seen from below: the blade nearest to you is the highest one */
+  .fan { position: absolute; inset: calc(-1 * var(--s-7)) 0 auto; block-size: calc(var(--s-7) + 42cqi); perspective: 130cqi; }
+  .fan__rod { position: absolute; inset: 0 auto auto 50%; inline-size: 1.3cqi; block-size: calc(var(--s-7) + 23cqi); translate: -50%; background: linear-gradient(90deg, #5B7383, #DDE8F0 45%, #6B8495); }
+  .fan__rod::after { content: ""; position: absolute; inset: auto auto 0 50%; inline-size: 11cqi; block-size: 5cqi; translate: -50%; border-radius: 44% 44% 12% 12% / 80% 80% 12% 12%; background: linear-gradient(90deg, #4E6575, #C9D8E3 42%, #5F7889); }
+  .fan__disc { position: absolute; inset: auto auto 0 50%; inline-size: 84cqi; block-size: 84cqi; margin: 0 0 -26cqi -42cqi; transform: rotateX(-74deg); }
+  .fan__blades { position: absolute; inset: 0; }
+  .fan__blades i { position: absolute; inset: 50% auto auto 50%; inline-size: 50%; block-size: 13%; margin-block-start: -6.5%; transform-origin: 0 50%; rotate: calc(var(--n) * 120deg + 24deg); background: linear-gradient(180deg, #F6FAFD, #B9CBD8 60%, #8BA2B2); clip-path: polygon(12% 38%, 26% 34%, 34% 6%, 96% 0, 99% 8%, 100% 90%, 98% 99%, 34% 94%, 26% 66%, 12% 62%); }
+  .fan__blur { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, transparent 17%, rgb(205 222 234 / .2) 18% 97%, transparent 98%), repeating-conic-gradient(from 10deg, transparent 0 34deg, rgb(230 240 248 / .13) 60deg, transparent 90deg); transition: opacity 1.6s; }
+  .fan__hub { position: absolute; inset: auto auto 12.2cqi 50%; inline-size: 14cqi; block-size: 7.6cqi; translate: -50%; border-radius: 50%; background: radial-gradient(ellipse at 42% 62%, #F4F9FC 0 16%, #C4D4DF 40%, #7890A0 78%, #5B7383); }
+  .room__office { position: absolute; inset: auto 0 0; inline-size: 100%; fill: none; stroke: #7F9DB2; stroke-width: 1.4; stroke-linecap: square; transition: stroke 1.4s; }
+  .room:not([data-on]) .room__glow, .room:not([data-on]) .fan__blur { opacity: 0; }
+  .room:not([data-on]) .room__office { stroke: #46627A; }
+  .switch { position: absolute; inset: auto 0 calc(6cqi) auto; z-index: 1; display: flex; flex-direction: column-reverse; align-items: center; gap: .625rem; font-size: var(--t-xs); font-weight: 500; }
+  .switch__plate { display: grid; place-items: center; inline-size: 3.5rem; block-size: 4.5rem; background: linear-gradient(160deg, #FFFFFF, #DCE5EC); border-radius: .25rem; box-shadow: 0 .5rem 1.25rem rgb(0 0 0 / .35); }
+  .switch__plate i { inline-size: 1.5rem; block-size: 2.5rem; border-radius: .1875rem; background: linear-gradient(180deg, #C9D5DE, #FFFFFF 55%); box-shadow: inset 0 0 0 1px #A9B8C4, 0 .25rem .25rem -.125rem rgb(5 28 44 / .35); position: relative; }
+  .switch__plate i::after { content: ""; position: absolute; inset: auto 0 .375rem; margin-inline: auto; inline-size: .375rem; block-size: .375rem; border-radius: 50%; background: var(--amber); transition: background .2s; }
+  .switch[aria-pressed="false"] .switch__plate i { rotate: 180deg; }
+  .switch[aria-pressed="false"] .switch__plate i::after { background: #9FB0BD; }
+  .switch:active .switch__plate i { scale: .95; }
+
+  /* ==========================================================
+     THE ELEPHANT, in dots
+     ========================================================== */
+  .elephant { inline-size: 100%; fill: none; stroke-width: 6.2; stroke-linecap: round; stroke-dasharray: .01 8.99; }
+  .elephant path { stroke: #B4D0F5; transition: stroke .45s; }
+  .elephant .p-ear, .elephant .p-far { stroke: #D3E4FB; }
+  .elephant[data-show="tail"] .p-tail, .elephant[data-show="side"] .p-side, .elephant[data-show="leg"] .p-leg, .elephant[data-show="trunk"] .p-trunk,
+  .elephant[data-show="all"] path { stroke: var(--blue); }
+  .elephant[data-show="all"] .p-ear { stroke: #5C97EB; }
+  .elephant[data-show="all"] .p-far { stroke: #9CC2F4; }
+  .parts > li + li { border-block-start: 1px solid var(--line); }
+  .parts button { display: grid; grid-template-columns: 1.5rem 1fr; align-items: center; inline-size: 100%; min-block-size: 3.25rem; padding-block: .625rem; font-size: 1.0625rem; line-height: 1.4; color: var(--text-soft); transition: color .2s; }
+  .parts button::before { content: ""; inline-size: .625rem; block-size: .625rem; border-radius: 50%; background: #B4D0F5; transition: background .2s, scale .2s; }
+  .parts button:is([aria-pressed="true"], :hover) { color: var(--ink); }
+  .parts button[aria-pressed="true"]::before { background: var(--blue); scale: 1.3; }
+  .parts > li:last-child button { font-weight: 600; }
+
+  /* ==========================================================
+     THREE SHEETS OF PAPER: bring one thing
+     ========================================================== */
+  .papers { display: grid; justify-items: center; }
+  .papers > * { grid-area: 1 / 1; }
+  .paper {
+    inline-size: min(56cqi, 15rem); aspect-ratio: 210 / 297; padding: 1.25rem; background: var(--white); color: var(--ink);
+    box-shadow: 0 1rem 2.5rem rgb(0 0 0 / .28); font-size: var(--t-xs); font-weight: 600;
+    rotate: calc((var(--n) - 1) * 9deg); translate: calc((var(--n) - 1) * 46%) calc((var(--n) - 1) * (var(--n) - 1) * 6%);
+    transition: translate .5s var(--ease-sheet), rotate .5s var(--ease-sheet);
+  }
+  .paper svg { inline-size: 100%; margin-block-start: 1rem; fill: none; stroke: #C3CFD9; stroke-width: 3; }
+  .paper svg .hot { stroke: var(--amber); }
+  .paper:nth-child(2) { z-index: 1; }
+  @media (hover: hover) { .paper:hover { translate: calc((var(--n) - 1) * 46%) -6%; rotate: calc((var(--n) - 1) * 6deg); z-index: 2; } }
+
+  .papers + p { margin-inline: auto; padding-block-start: 1rem; text-align: center; text-wrap: balance; }
+
+  /* ---------- reduced motion: every scene shows its finished picture ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .stage:not([data-play]) *, .stage:not([data-play]) *::before, .stage:not([data-play]) *::after { animation: none !important; }
+  }
+  @media print { .stage *, .stage *::before, .stage *::after { animation: none !important; } }
+}

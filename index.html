@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THC Business Solutions: find where profit leaks</title>
+<meta name="description" content="Turnover up but profit flat? THC finds out where the money is going, puts a rupee value on it, repairs the cause and stays until it holds. For every industry.">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THC Business Solutions">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="THC Business Solutions: find where profit leaks">
+<meta property="og:description" content="Turnover is what you tell people. Profit is what you take home. THC finds what is taking the money in between.">
+<meta property="og:image" content="https://happinesscompany.in/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="assets/css/system.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/graphics.css">
+<script>
+document.documentElement.classList.add('js');
+/* on phones a page slides in, slides back out, or fades when it was opened from the tab bar */
+addEventListener('pagereveal', function (e) {
+  var move = e.viewTransition, a = self.navigation && navigation.activation, tab;
+  try { tab = sessionStorage.getItem('thc-tab'); sessionStorage.removeItem('thc-tab'); } catch (x) {}
+  if (!move) return;
+  move.ready.catch(function () {});
+  if (tab || !a || !a.from) return;
+  move.types.add(a.navigationType === 'traverse' && a.entry.index < a.from.index ? 'back' : 'forward');
+});
+</script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/home.js" defer></script>
+<link rel="preload" as="image" href="assets/img/people-1600.webp" imagesrcset="assets/img/people-1000.webp 1000w, assets/img/people-1600.webp 1600w" imagesizes="(min-width: 60rem) 41vw, 113vw" fetchpriority="high">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" hidden aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M5.5 13 12 19.5 18.5 13"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5.5v-5.5h-5V20H4z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z"/></symbol>
+  <symbol id="i-test" viewBox="0 0 24 24"><path d="m4 6.5 1.7 1.7L9 5M4 13l1.7 1.7L9 11.5M12.5 7H20M12.5 13.5H20M12.5 19.5H20M4.8 19.5h3.2"/></symbol>
+  <symbol id="i-talk" viewBox="0 0 24 24"><path d="M4 5h16v11.5h-8L7.5 20v-3.5H4zM8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 7v10M15 7v10"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M9 6.5v11l8.5-5.5z"/></symbol>
+</svg>
+<header class="masthead">
+  <div class="masthead__bar">
+    <a class="masthead__logo" href="index.html"><img src="assets/img/logo.svg" width="432" height="35" alt="The Happiness Company, home"></a>
+    <nav class="masthead__nav" aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="how-we-work.html">How we work</a></li>
+        <li><a href="index.html#industries">Industries</a></li>
+        <li><a href="science.html">The science</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="questions.html">Questions</a></li>
+        <li><a href="contact.html">Talk to us</a></li>
+      </ul>
+    </nav>
+    <a class="masthead__book" href="https://zcal.co/happinesscompany/client" target="_blank" rel="noopener">Book a session</a>
+  </div>
+</header>
+<nav class="localnav" aria-label="Services">
+  <div class="localnav__bar">
+    <ul class="nav-list">
+      <li><a href="index.html" aria-current="page">Overview</a></li>
+      <li><a href="audit-and-partner.html">Audit and Partner</a></li>
+      <li><a href="humetrics.html">THC-Humetrics</a></li>
+      <li><a href="engineer-at-your-side.html">Engineer At Your Side</a></li>
+      <li><a href="costs-and-buying.html">Costs and buying</a></li>
+      <li><a href="people-and-training.html">People and training</a></li>
+      <li><a href="growth-and-technology.html">Growth and technology</a></li>
+      <li><a href="hospitals.html">Hospitals</a></li>
+    </ul>
+    <a class="localnav__cta" href="https://zcal.co/happinesscompany/client" target="_blank" rel="noopener">Book a session <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+</nav>
+<main id="main">
+<div class="promo">
+  <div class="wrap">
+    <a href="audit-and-partner.html"><span><strong>Ask for an audit</strong> and get the report in 27&nbsp;to&nbsp;37&nbsp;days.</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+</div>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <p class="crumbs">THC Business Solutions</p>
+      <h1 id="hero-title"><span>Turnover is what you tell people.</span> <span>Profit is what you take home.</span></h1>
+      <p class="hero__lead">If your turnover is growing and your profit isn’t, the money is going somewhere in between. We find out where, work out what it costs you in rupees, fix the cause, and stay on until it stops coming back.</p>
+      <div class="hero__actions">
+        <a class="btn" href="https://zcal.co/happinesscompany/client" target="_blank" rel="noopener">Book a Strategic Diagnostic Session <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--outline" href="#test">Try the seven-question test <svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a>
+      </div>
+    </div>
+
+    <div class="stage" id="stage" data-scene role="img" aria-label="Moving picture. Turnover climbs from April to March while profit stays flat. A rocket takes off and comes back trailing amber, because one of four engines has slipped out of place. The leak is found and closed. Profit begins to climb, the rocket takes off again and leaves a smile behind. Beside it, a consultant and a business owner talk across a table.">
+      <svg class="dots" viewBox="0 0 750 630" aria-hidden="true"><path class="dots__small" d="M15 15H345.1M15 45H345.1M15 75H345.1M15 105H345.1M15 135H345.1M15 165H345.1M15 195H345.1M15 225H345.1M15 255H345.1M15 285H345.1M15 315H345.1"/><path class="dots__wide" d="M15 45H705.1M15 75H705.1M15 105H585.1M705 105h.1M15 135H585.1M705 135h.1M15 165H585.1M705 165h.1M15 195H585.1M705 195h.1M15 225H705.1M15 255H705.1M15 285H705.1M15 315H705.1M15 345H705.1M15 375H705.1M15 405H705.1M15 435H705.1M15 465H705.1M15 495H705.1M15 525H705.1M15 555H705.1M15 585H705.1"/></svg>
+      <div class="chart">
+        <p class="chart__head"><span>Turnover</span><span>Profit</span><small>Sample<i> figures</i></small></p>
+        <div class="chart__plot">
+          <i style="--i:0;--t:.34;--p:.15"></i><i style="--i:1;--t:.37;--p:.155"></i><i style="--i:2;--t:.41;--p:.16"></i><i style="--i:3;--t:.44;--p:.155"></i><i style="--i:4;--t:.49;--p:.15"></i><i style="--i:5;--t:.54;--p:.15"></i><i style="--i:6;--t:.6;--p:.145"></i><i style="--i:7;--t:.66;--p:.14"><b style="--g:.05"></b></i><i style="--i:8;--t:.73;--p:.14"><b style="--g:.12"></b></i><i style="--i:9;--t:.8;--p:.135"><b style="--g:.205"></b></i><i style="--i:10;--t:.88;--p:.13"><b style="--g:.295"></b></i><i style="--i:11;--t:.96;--p:.125"><b style="--g:.39"></b></i>
+          <span class="chart__leak"></span>
+          <p class="chart__tip">Slow approvals cost us ₹4 lakh last month</p>
+        </div>
+        <p class="chart__axis"><span>Apr</span><span>Jul</span><span>Oct</span><span>Jan</span></p>
+      </div>
+      <svg class="engines" viewBox="0 0 270 180" aria-hidden="true">
+        <defs>
+          <path id="s-t" d="M60 0 120 30 60 60 0 30Z"/><path id="s-l" d="M0 30 60 60V71L0 41Z"/><path id="s-r" d="M120 30 60 60V71L120 41Z"/>
+        </defs>
+        <g class="engines__all">
+          <g transform="translate(0 100)"><g class="slab" style="--n:0;--c1:#C6DCF9;--c2:#9DBFEC;--c3:#84ABDF"><use class="t" href="#s-t"/><use class="l" href="#s-l"/><use class="r" href="#s-r"/></g></g>
+          <g transform="translate(0 70)"><g class="slab" style="--n:1;--c1:#6EA3F0;--c2:#3F7FDB;--c3:#2C6AC4"><g class="slip"><use class="t" href="#s-t"/><use class="l" href="#s-l"/><use class="r" href="#s-r"/><g class="slip__amber" style="--c1:#FCA701;--c2:#DB8E00;--c3:#BC7800"><use class="t" href="#s-t"/><use class="l" href="#s-l"/><use class="r" href="#s-r"/></g></g></g></g>
+          <g transform="translate(0 40)"><g class="slab" style="--n:2;--c1:#1868DB;--c2:#0F4FB0;--c3:#0B3F92"><use class="t" href="#s-t"/><use class="l" href="#s-l"/><use class="r" href="#s-r"/></g></g>
+          <g transform="translate(0 10)"><g class="slab" style="--n:3;--c1:var(--purple);--c2:#8B3FB6;--c3:#73309A"><use class="t" href="#s-t"/><use class="l" href="#s-l"/><use class="r" href="#s-r"/></g></g>
+        </g>
+        <g class="names"><text x="163" y="49.5">Strategy</text><text x="163" y="79.5">People</text><text x="163" y="109.5">Cost</text><text x="163" y="139.5">Engineering</text></g>
+      </svg>
+      <div class="launch"><svg viewBox="0 0 120 120" aria-hidden="true">
+        <g class="ship"><g transform="translate(65 55) rotate(45)">
+          <path class="jet" style="--side:-1" pathLength="1" d="M-7 22V252"/><path class="jet" style="--side:1" pathLength="1" d="M7 22V252"/>
+          <g class="fuel"><path d="M-7 24V160"/><path d="M7 24V160"/></g>
+          <path d="M0 20.5V31M0-32C8.5-25 11-14 11-4.5V13H-11V-4.5C-11-14-8.5-25 0-32ZM11-2C17.5 2.5 20.5 8 20.5 15.5V24L11 13.5M-11-2C-17.5 2.5-20.5 8-20.5 15.5V24L-11 13.5"/>
+          <circle cy="-9.5" r="4.2"/>
+        </g></g>
+        <g class="smile" transform="scale(2.5)"><g class="smile__eyes"><circle cx="17" cy="19" r="2"/><circle cx="17" cy="29" r="2"/></g><path class="smile__grin" pathLength="1" d="M25 12.5c7.5 6.2 7.5 16.8 0 23"/></g>
+      </svg></div>
+      <div class="photo">
+        <img class="photo__wall" src="assets/img/wall-1200.webp" width="1200" height="620" alt="">
+        <img class="photo__people" src="assets/img/people-1600.webp" srcset="assets/img/people-1000.webp 1000w, assets/img/people-1600.webp 1600w" sizes="(min-width: 60rem) 41vw, 113vw" width="1600" height="827" alt="" fetchpriority="high">
+      </div>
+    </div>
+    <button class="scene-toggle" type="button" data-toggle="stage" aria-pressed="false" aria-label="Pause the moving picture"><svg class="i i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
+  </div>
+</section>
+
+<section class="band band--tight" aria-label="Where to begin">
+  <div class="wrap">
+    <div class="features">
+      <article class="tile tile--large">
+        <p class="tile__label">THC Business Performance Audit</p>
+        <h2><a href="audit-and-partner.html">A full check of your business, done by people from outside it</a></h2>
+        <p class="soft">You get a report in plain language that tells you what’s wrong, what it’s costing you and what to fix first.</p>
+        <div class="days">
+          <svg viewBox="0 0 370 56" role="img" aria-label="A strip of 37 days. The report arrives between day 27 and day 37."><path d="M0 16H259" stroke="#C5D3E0" stroke-width="32" stroke-dasharray="6 4" fill="none"/><path d="M260 16H370" stroke="#1868DB" stroke-width="32" stroke-dasharray="6 4" fill="none"/><text x="0" y="51">Day 1</text><text class="on" x="260" y="51">Day 27</text><text class="on" x="366" y="51" text-anchor="end">Day 37</text></svg>
+        </div>
+      </article>
+      <article class="tile">
+        <p class="tile__label">THC-Humetrics</p>
+        <h2><a href="humetrics.html">We keep accounts of your people’s time, the way you already do for money</a></h2>
+        <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </article>
+      <article class="tile">
+        <p class="tile__label">For hospitals and healthcare groups</p>
+        <h2><a href="engineer-at-your-side.html">Put an engineer on your side</a></h2>
+        <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </article>
+      <ul class="linklist nav-list">
+        <li><a href="how-we-work.html">How we work <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="hospitals.html">Hospitals <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="science.html">The science <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="questions.html">Questions <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="about.html">About <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band band--join" aria-labelledby="closed-title">
+  <div class="wrap">
+    <div class="twelve">
+      <div class="stack" style="--span:4">
+        <h2 id="closed-title">What changes once the leak is closed</h2>
+        <p class="soft">We work with owners and chief executives in every industry. Healthcare is the one we know best.</p>
+      </div>
+      <ul class="big-list nav-list" style="--from:6;--span:7">
+        <li>More of each sale reaches your bank account.</li>
+        <li>You get more for the salaries you already pay.</li>
+        <li>You spend less on machines, contracts and supplies.</li>
+        <li>And your phone can stay in a drawer on Sunday.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band band--ink on-dark room" data-on data-room aria-labelledby="fan-title">
+  <div class="room__glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="halves">
+      <div class="stack">
+        <h2 id="fan-title">At home you’d switch off the fan in an empty room. Who does that at your office?</h2>
+        <p>Most of us grew up with the same rules: switch off the light, finish what’s on your plate, add a little water to the last of the shampoo. Nobody had to write a policy for it.</p>
+        <p>Somehow those rules never made it to the office. A yearly contract gets renewed with one signature, the same items are ordered every month without anyone asking the price, and four people stand outside one cabin waiting for a yes.</p>
+        <p>This happens to careful people too. The brain stops paying attention to anything that’s always there or changes very slowly, which neuroscientists call habituation. A new expense bothers you on the first day, and by the third month it’s part of the furniture.</p>
+        <p class="source">Source: <a href="https://www.ucl.ac.uk/news/headlines/2024/may/unaccustom-brain-and-avoid-harmful-situations-expert-says" target="_blank" rel="noopener">Professor Tali Sharot, University College London, May 2024</a></p>
+      </div>
+      <div class="room__scene">
+        <div class="fan" aria-hidden="true">
+          <div class="fan__rod"></div>
+          <div class="fan__disc"><div class="fan__blur"></div><div class="fan__blades"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></div></div>
+          <div class="fan__hub"></div>
+        </div>
+        <svg class="room__office" viewBox="0 0 400 200" aria-hidden="true"><path d="M0 190h400M16 112h176M28 112v78M180 112v78M28 126h48v34H28M46 143h12M104 62h62v40h-62zM135 102v10M122 112h26M72 107h22M70 102h24M74 97h20M216 138h46M262 138c8-22 8-42 2-62M254 78h20M239 138v36M220 184l19-10 19 10M20 14h48v56H20zM44 14v56M20 42h48"/><circle cx="220" cy="187" r="3"/><circle cx="258" cy="187" r="3"/><circle cx="239" cy="187" r="3"/></svg>
+        <button class="switch" type="button" aria-pressed="true" data-switch><span data-switch-text>Switch off the fan</span><span class="switch__plate" aria-hidden="true"><i></i></span></button>
+      </div>
+    </div>
+    <div class="halves" style="margin-block-start:var(--s-6)">
+      <h3 class="statement">The loss that costs you most is usually the one everybody has got used to.</h3>
+      <div class="stack stack--tight">
+        <p>If you’re still complaining about a loss, somebody is probably dealing with it. The one you’ve stopped noticing can run for years.</p>
+        <p>Looking harder won’t help, because you and everyone who works for you are inside the business every day. It takes someone who is walking in for the first time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--pale" aria-labelledby="test-title">
+  <div class="wrap">
+    <div class="halves">
+      <div class="stack">
+        <h2 id="test-title">What would happen to your business if you switched off your phone for ten days?</h2>
+        <p class="lead soft">It’s an uncomfortable question if you’ve built a company with your own hands. Here are seven more that your accounts can’t answer. Go through them without calling anybody, and count how often you have to guess.</p>
+      </div>
+      <div class="quiz" id="test" data-quiz>
+        <ol class="quiz__list">
+          <li>How many people are waiting for your approval right now?</li>
+          <li>Who was the last person to bring you bad news before you found out yourself?</li>
+          <li>How much of last month’s salary bill went on work that had to be done twice?</li>
+          <li>Which of your contracts renewed themselves this year?</li>
+          <li>When did someone last get a second price on something you buy every month?</li>
+          <li>Which customer takes the most time and leaves the least money?</li>
+          <li>If your best person resigned this evening, what would go with them?</li>
+        </ol>
+        <p class="quiz__end">If you guessed more than three, that’s where we’d begin.</p>
+        <a class="btn" href="contact.html#write">Get my answers in rupees <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="chairs-title">
+  <div class="wrap">
+    <h2 class="section-head" id="chairs-title">Which chair are you sitting in?</h2>
+    <div class="rail chairs" data-rail>
+      <article class="chair">
+        <img src="assets/img/chair-built.webp" width="388" height="664" alt="An old wooden workshop chair with a cane seat" loading="lazy">
+        <h3>You built it</h3>
+        <p>You know every machine by its sound and every customer by name, and for years that was enough to keep an eye on the whole place. Now it’s too big for one person to watch, and people have started telling you what they think you want to hear.</p>
+        <p>Nobody needs to teach you your business. But you could use a second pair of eyes that doesn’t report to you.</p>
+      </article>
+      <article class="chair">
+        <img src="assets/img/chair-taking-over.webp" width="388" height="664" alt="A plain wooden chair from a family dining table" loading="lazy">
+        <h3>You’re taking it over</h3>
+        <p>Every change you suggest sounds like a complaint about the last generation, and the senior staff still remember you in school uniform. You’re right about half of it and they’re right about the rest, but nobody at the dinner table can prove which half.</p>
+        <p>A number from outside can settle it without anybody having to lose. And you’re not the only one: in PwC’s 2026 survey, 52% of the Indian family business leaders who took part named resistance from the senior generation as the biggest barrier to the next one. Worldwide it was 29%.</p>
+        <p class="source">Source: <a href="https://www.pwc.in/press-releases/2026/indian-family-businesses-optimistic-on-growth-but-they-remain-cautious-about-investing-in-technology-pwcs-12th-family-business-survey.html" target="_blank" rel="noopener">PwC India, 12th Family Business Survey, February 2026</a>. About 40 Indian leaders took part.</p>
+      </article>
+      <article class="chair">
+        <img src="assets/img/chair-running.webp" width="388" height="664" alt="A black leather boardroom chair" loading="lazy">
+        <h3>You run it for someone else</h3>
+        <p>The promoter wants growth, the board wants proof, and your name is on both. Whatever you bring them has to stand up in a room full of people who weren’t there. We write every report for the most doubtful person in that room, with all our working shown.</p>
+      </article>
+      <article class="chair">
+        <img src="assets/img/chair-doctor.webp" width="388" height="664" alt="A round steel doctor’s stool" loading="lazy">
+        <h3>You’re a doctor who owns a hospital</h3>
+        <p>You spent years learning to read a patient. Nobody taught you to read a service contract, and some afternoons the hospital needs you to do both. We’ll take on the contract so you can get back to the patient.</p>
+        <p><a class="go" href="hospitals.html">For hospitals and clinics <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band band--pale close-up" aria-labelledby="elephant-title">
+  <div class="close-up__art" aria-hidden="true"><svg class="elephant" data-show="all" viewBox="330 48 262 236" preserveAspectRatio="xMinYMid meet"><path class="p-far" d="M197 296H197.1M197 305H233.1M287 305H323.1M197 314H233.1M287 314H323.1M197 323H233.1M287 323H323.1M188 332H233.1M287 332H323.1M188 341H233.1M287 341H323.1M188 350H233.1M287 350H323.1M197 359H233.1M287 359H323.1M197 368H233.1M287 368H323.1M197 377H233.1M287 377H323.1"/><path class="p-body" d="M413 53H431.1M386 62H449.1M377 71H458.1M206 80H305.1M368 80H467.1M179 89H368.1M386 89H476.1M161 98H341.1M404 98H476.1M143 107H332.1M413 107H476.1M134 116H197.1M251 116H332.1M422 116H476.1M125 125H170.1M269 125H332.1M422 125H440.1M458 125H476.1M116 134H161.1M287 134H332.1M422 134H476.1M107 143H143.1M296 143H323.1M422 143H476.1M107 152H143.1M305 152H332.1M422 152H476.1M107 161H134.1M305 161H332.1M422 161H467.1M98 170H134.1M314 170H332.1M422 170H467.1M98 179H134.1M314 179H332.1M413 179H467.1M98 188H134.1M314 188H341.1M413 188H458.1M98 197H134.1M314 197H350.1M404 197H458.1M98 206H134.1M314 206H350.1M395 206H449.1M98 215H134.1M305 215H368.1M386 215H440.1M98 224H143.1M305 224H422.1M107 233H152.1M296 233H395.1M107 242H161.1M278 242H395.1M107 251H179.1M260 251H395.1M107 260H386.1M107 269H386.1M107 278H386.1M116 287H386.1M116 296H188.1M206 296H323.1M116 305H188.1M116 314H188.1M116 323H179.1M125 332H179.1M125 341H179.1M125 350H179.1M125 359H179.1M125 368H179.1M125 377H179.1M125 386H179.1"/><path class="p-side" d="M206 116H242.1M179 125H260.1M170 134H278.1M152 143H287.1M152 152H296.1M143 161H296.1M143 170H305.1M143 179H305.1M143 188H305.1M143 197H305.1M143 206H305.1M143 215H296.1M152 224H296.1M161 233H287.1M170 242H269.1M188 251H251.1"/><path class="p-ear" d="M368 98H377.1M350 107H395.1M350 116H404.1M341 125H404.1M341 134H404.1M341 143H404.1M341 152H404.1M341 161H404.1M350 170H404.1M350 179H404.1M359 188H395.1M368 197H386.1M377 206H377.1"/><path class="p-tail" d="M89 170H89.1M89 179H89.1M80 188H89.1M80 197H89.1M80 206H80.1M71 215H80.1M71 224H80.1M71 233H71.1M71 242H71.1M71 251H71.1M71 260H71.1M62 269H80.1M62 278H80.1M62 287H80.1M62 296H71.1M71 305H71.1"/><path class="p-leg" d="M332 296H386.1M332 305H386.1M332 314H386.1M332 323H386.1M332 332H386.1M332 341H386.1M332 350H386.1M332 359H386.1M332 368H386.1M332 377H386.1M332 386H395.1"/><path class="p-trunk" d="M485 116H485.1M485 125H494.1M485 134H494.1M485 143H503.1M485 152H503.1M476 161H503.1M476 170H503.1M476 179H503.1M467 188H512.1M467 197H512.1M476 206H512.1M485 215H512.1M485 224H512.1M485 233H512.1M485 242H512.1M485 251H512.1M485 260H512.1M485 269H512.1M494 278H512.1M494 287H512.1M494 296H512.1M494 305H512.1M503 314H521.1M503 323H521.1M557 323H566.1M512 332H566.1M521 341H557.1M530 350H548.1"/></svg>
+</div>
+  <div class="wrap">
+    <div class="close-up__copy stack">
+      <h2 class="huge" id="elephant-title">Everyone you pay is holding one part of the elephant.</h2>
+      <p class="lead">Your chartered accountant sees the books, HR sees the people and the service engineer sees the machine. They may all be good at their work, but each of them can only tell you about their own part, and the loss is usually somewhere in between.</p>
+      <a class="btn" href="how-we-work.html">How we work <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="band band--ink on-dark" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="halves section-head">
+      <h2 id="services-title">Don’t just grow the business. Engineer it.</h2>
+      <p class="lead soft">When a machine slows down, nobody asks it to try harder. You open it up and find the part that’s slipping.</p>
+    </div>
+    <div class="rail cards" data-rail data-cards>
+      <article class="card" data-card>
+        <img class="card__art" src="assets/img/card-audit.webp" width="800" height="1192" alt="A stethoscope resting on a red cloth-bound ledger" loading="lazy">
+        <p class="card__label">Performance Audit</p>
+        <h3 class="card__title">When did your business last have a full body <span class="nb">check-up</span>?</h3>
+        <p class="card__text">We check the whole business from outside and give you a report in plain language within 27 to 37 days.</p>
+        <a class="card__open" href="audit-and-partner.html"><span>Expand</span> <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></a>
+        <div class="card__full"><p>We go through the whole business from outside: strategy, costs, people, equipment and service contracts, technology, power and maintenance, and finances. Then we work out how each one is affecting the others.</p><p>The report reaches you within 27 to 37 days. It’s in plain language, and it tells you what’s wrong, what it’s costing you and what to do first.</p><p>If the report is clean, we’ll say so and our work ends there.</p><p><a class="btn" href="audit-and-partner.html">Ask for an audit</a></p></div>
+      </article>
+      <article class="card" data-card>
+        <img class="card__art" src="assets/img/card-partner.webp" width="800" height="1192" alt="Four glasses of tea in one steel carrier" loading="lazy">
+        <p class="card__label">THC Partner</p>
+        <h3 class="card__title">You need a strategist, an engineer, an HR head and a technology manager, but not four more salaries.</h3>
+        <p class="card__text">THC Partner works like one of your own people, with our whole team behind them, for one monthly fee.</p>
+        <a class="card__open" href="audit-and-partner.html#partner"><span>Expand</span> <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></a>
+        <div class="card__full"><p>THC Partner works like one of your own people, with our whole team behind them. Every month we move strategy, people, costs, technology and business development forward, and you pay one fee.</p><p>The audit is included. On day 90 you get the audit report and a plan for developing the business. Then you decide whether to carry on with us or shake hands and keep both documents.</p><p><a class="btn" href="audit-and-partner.html#partner">Ask about THC Partner</a></p></div>
+      </article>
+      <article class="card" data-card>
+        <img class="card__art" src="assets/img/card-humetrics.webp" width="800" height="1192" alt="A desk calendar showing 30, with loose blank pages around it" loading="lazy">
+        <p class="card__label">THC-Humetrics</p>
+        <h3 class="card__title">You paid for thirty days of work last month. How many did you get?</h3>
+        <p class="card__text">We keep accounts of the time, energy and skill you pay for, just as you do for money.</p>
+        <a class="card__open" href="humetrics.html"><span>Expand</span> <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></a>
+        <div class="card__full"><p>THC-Humetrics keeps a ledger of the time, energy and skill your business pays for, the way your accounts do for money. We call it human capital bookkeeping, and it gives you three statements.</p><p>The ledger shows where the days went, team by team.</p><p>The flow statement shows whether skill is building up in your company or leaving it.</p><p>The statement of return shows what you get back for every rupee you spend on people.</p><p><a class="btn" href="humetrics.html">See what my payroll brings back</a></p></div>
+      </article>
+      <article class="card" data-card>
+        <img class="card__art" src="assets/img/card-engineer.webp" width="800" height="1192" alt="A circuit board with one burnt part, held by tweezers" loading="lazy">
+        <p class="card__label">Engineer At Your Side</p>
+        <h3 class="card__title">“The company engineer will come tomorrow.”</h3>
+        <p class="card__text">A senior biomedical engineer, at manager level, who works in your building and thinks about your money.</p>
+        <a class="card__open" href="engineer-at-your-side.html"><span>Expand</span> <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></a>
+        <div class="card__full"><p>We put a senior biomedical engineer, at manager level, in your building to work for your hospital and think about your money. Behind them is a lab that repairs boards at component level, buyers who know what things really cost, and specialists for each kind of machine.</p><p>You deal with one person and pay one fixed monthly fee, like a salary, while the engineer stays on our rolls.</p><p>This service is only for hospitals and healthcare groups.</p><p><a class="btn" href="engineer-at-your-side.html">Show us one machine that worries you</a></p></div>
+      </article>
+      <article class="card" data-card>
+        <img class="card__art" src="assets/img/card-costs.webp" width="800" height="1192" alt="A steel pressure cooker with a blank price tag" loading="lazy">
+        <p class="card__label">Costs and buying</p>
+        <h3 class="card__title">You’d never accept the first price in a shop, but your business does it every month.</h3>
+        <p class="card__text">We go through everything you order again and again, starting with whatever costs you the most.</p>
+        <a class="card__open" href="costs-and-buying.html"><span>Expand</span> <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></a>
+        <div class="card__full"><p>We’re a country that bargains. We’ll visit three shops to save a little on a pressure cooker, then go to work and sign the monthly order without a glance, because it’s the same as last month’s.</p><p>We go through everything you order again and again, starting with whatever costs you the most. Does it need to be this expensive to do the job? Is there something just as good for less? Could your own team make it? By the end, every line is marked keep, change or make.</p><p><a class="btn" href="costs-and-buying.html">Check one of my repeat orders</a></p></div>
+      </article>
+      <article class="card" data-card>
+        <img class="card__art" src="assets/img/card-people.webp" width="800" height="1192" alt="Two steel tumblers joined by a string, like a toy telephone" loading="lazy">
+        <p class="card__label">People and training</p>
+        <h3 class="card__title">“It will be done, sir.”</h3>
+        <p class="card__text">Sometimes it means yes. Sometimes it means “this is going wrong and I don’t know how to tell you”.</p>
+        <a class="card__open" href="people-and-training.html"><span>Expand</span> <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></a>
+        <div class="card__full"><p>You hear it ten times a day. Sometimes it means yes. Sometimes it means “this is going wrong and I don’t know how to tell you”.</p><p>We set up a simple, safe way for anyone on the floor to say “this is going wrong” while the problem is still small, and we name the person who has to answer. Then we train your managers in the harder part, which is hearing it and staying calm.</p><p><a class="btn" href="people-and-training.html">Plan training for my team</a></p></div>
+      </article>
+      <article class="card" data-card>
+        <img class="card__art" src="assets/img/card-growth.webp" width="800" height="1192" alt="Water dripping into a brass pot beside an unopened tin of paint" loading="lazy">
+        <p class="card__label">Growth and brand</p>
+        <h3 class="card__title">Nobody paints a house while the roof is leaking.</h3>
+        <p class="card__text">We repair first. After that we help you decide what to stand for, what to say and where to grow.</p>
+        <a class="card__open" href="growth-and-technology.html"><span>Expand</span> <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></a>
+        <div class="card__full"><p>Every June, the monsoon tells us which roofs were repaired and which were only painted.</p><p>A new brand, a bigger branch or a large campaign will bring more people to your door, and if the roof is still leaking, more people get wet. So we repair first. After that we help you decide what to stand for, what to say and where to grow, because by then you’ll have something solid to say.</p><p><a class="btn" href="growth-and-technology.html">See whether my business is ready to grow</a></p></div>
+      </article>
+      <article class="card" data-card>
+        <img class="card__art" src="assets/img/card-technology.webp" width="800" height="1192" alt="A closed laptop used as a tray for a notebook and a glass of tea" loading="lazy">
+        <p class="card__label">Technology</p>
+        <h3 class="card__title">You bought the software in April. By August everybody was back on Excel and WhatsApp.</h3>
+        <p class="card__text">We look at the need first, then the tool, then the people who’ll use it every day.</p>
+        <a class="card__open" href="growth-and-technology.html#technology"><span>Expand</span> <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></a>
+        <div class="card__full"><p>The software may well have been good. But nobody stopped to ask whether it was a software problem in the first place, and nobody asked the people who’d have to type into it.</p><p>We look at the need first, then the tool, then the people who’ll use it every day. Sometimes all you need is a new rule, which costs nothing. If you do need software or AI, we stay until it’s part of the working day.</p><p><a class="btn" href="growth-and-technology.html#technology">Check a tool before I buy it</a></p></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="band" id="industries" aria-labelledby="industries-title">
+  <div class="wrap">
+    <h2 class="section-head" id="industries-title" style="max-inline-size:22em">Every owner tells us their business is different. Then we ask where the money goes, and the answers start to sound alike.</h2>
+    <ul class="lines nav-list">
+      <li><h3 class="statement">Manufacturing</h3><p class="soft">The line stopped for forty minutes and the report calls it a “minor stoppage”. Add up a month of those, plus the rework and the spare part somebody bought in a hurry, and it’s a number worth calling a meeting for.</p></li>
+      <li><h3 class="statement">Shops and distribution</h3><p class="soft">The shelves are full but the bank account isn’t. Slow stock, easy credit and orders placed out of habit can hold more of your money than your best-selling line does.</p></li>
+      <li><h3 class="statement">Hotels and restaurants</h3><p class="soft">You were full on Saturday, and by Tuesday the money has gone on wastage, a roster planned for the busiest night, and supplier prices that creep up every month.</p></li>
+      <li><h3 class="statement">Construction</h3><p class="soft">The cement is late, so thirty people are standing around on site and you’re paying all of them.</p></li>
+      <li><h3 class="statement">Schools and colleges</h3><p class="soft">Admissions are steady, but maintenance, transport and yearly contracts keep going up, and there’s only so much you can raise the fee.</p></li>
+      <li><h3 class="statement">Offices and professional firms</h3><p class="soft">Everybody is busy, and nobody can tell you how much of it was billed.</p></li>
+      <li><h3 class="statement">Hospitals and clinics</h3><div class="stack stack--tight"><p class="soft">The beds are full and the EBITDA is still thin. This is the field we know best.</p><p><a class="go" href="hospitals.html">For hospitals and clinics <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band band--grey" id="trust" aria-labelledby="trust-title">
+  <div class="wrap">
+    <div class="halves halves--mid">
+      <div class="stack">
+        <h2 id="trust-title">You may be too polite to ask what we earn from this, so here it is.</h2>
+        <p class="lead">We charge a fee. We don’t take a commission on anything we buy for you, on equipment that hospitals share or sell to each other, or on repairs our partners carry out. So when your bill comes down, nobody at THC loses a rupee.</p>
+        <p class="soft">There’s one exception. Group purchasing for hospitals will carry a small commission, and you’ll see it written in that contract.</p>
+      </div>
+      <div class="bill" aria-hidden="true">
+        <div class="bill__paper">
+          <dl>
+            <div><dt>Commission on what we buy for you</dt><dd>₹0</dd></div>
+            <div><dt>On equipment hospitals share or sell to each other</dt><dd>₹0</dd></div>
+            <div><dt>On repairs our partners carry out</dt><dd>₹0</dd></div>
+            <div class="bill__total"><dt>What we earn</dt><dd>A fee</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <p class="statement" style="max-inline-size:56rem;margin-block-start:var(--s-6)">We won’t recommend anything before we’ve looked, and we won’t start with headcount. Nor will we hand you a thick report and disappear, or tell you something is broken when it isn’t.</p>
+  </div>
+</section>
+
+<section class="band band--deep on-dark" aria-labelledby="talk-title">
+  <div class="wrap">
+    <div class="halves halves--mid">
+      <div class="stack">
+        <h2 id="talk-title">Ninety minutes with people who don’t report to you</h2>
+        <p class="lead">When did someone last ask you a hard question without worrying about their job?</p>
+        <p>Keep 60 to 90 minutes free for a Strategic Diagnostic Session, online or at your place. You do the talking first. Then we’ll ask about money, people, buying and the problem that keeps coming back, and before we finish we’ll tell you what we’d look at first and why. If we don’t think you need us, we’ll say so.</p>
+        <div class="cluster">
+          <a class="btn" href="https://zcal.co/happinesscompany/client" target="_blank" rel="noopener">Book a Strategic Diagnostic Session <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--outline" href="contact.html">Prefer to write or call? <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="papers" aria-hidden="true">
+          <div class="paper" style="--n:0">A bill<svg viewBox="0 0 100 100"><path d="M0 8h100M0 26h70M0 44h84M0 62h58"/><path class="hot" d="M64 84h36"/></svg></div>
+          <div class="paper" style="--n:1">A quotation<svg viewBox="0 0 100 100"><path d="M0 8h60M0 30h100M0 48h100M0 66h100"/><path class="hot" d="M58 84h42"/></svg></div>
+          <div class="paper" style="--n:2">A resignation letter<svg viewBox="0 0 100 100"><path d="M0 8h34M0 32h100M0 50h92M0 68h100"/><path class="hot" d="M0 88c8-12 14 8 22-4s10 6 20-2"/></svg></div>
+        </div>
+        <p class="soft">Bring one thing that’s been bothering you. A bill, a quotation or a resignation letter will do.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="footer on-dark" id="footer">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <img class="footer__logo" src="assets/img/logo.svg" width="432" height="35" alt="The Happiness Company" loading="lazy">
+        <p class="footer__line">Don’t just grow the business. Engineer it.</p>
+      </div>
+      <nav aria-labelledby="foot-services">
+        <h2 id="foot-services">What we do</h2>
+        <ul class="nav-list">
+          <li><a href="audit-and-partner.html">Audit and Partner</a></li>
+          <li><a href="humetrics.html">THC-Humetrics</a></li>
+          <li><a href="engineer-at-your-side.html">Engineer At Your Side</a></li>
+          <li><a href="costs-and-buying.html">Costs and buying</a></li>
+          <li><a href="people-and-training.html">People and training</a></li>
+          <li><a href="growth-and-technology.html">Growth</a></li>
+          <li><a href="growth-and-technology.html#technology">Technology</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="foot-company">
+        <h2 id="foot-company">The company</h2>
+        <ul class="nav-list">
+          <li><a href="how-we-work.html">How we work</a></li>
+          <li><a href="hospitals.html">Hospitals</a></li>
+          <li><a href="index.html#industries">Industries</a></li>
+          <li><a href="science.html">The science</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="questions.html">Questions</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Talk to us</h2>
+        <address class="stack stack--tight">
+          <p><a href="mailto:business@happinesscompany.in">business@happinesscompany.in</a></p>
+          <p><a href="tel:+919481369078">+91 94813 69078</a></p>
+          <p>The Happiness Company Business Solutions Private Limited, Kollam, Kerala 691601</p>
+        </address>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p>© 2026 The Happiness Company Business Solutions Private Limited. Kollam, Kerala 691601.</p>
+      <p>You’ll look us up anyway, so here’s our CIN. U70200KL2026PTC106724</p>
+    </div>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="Quick">
+  <a href="index.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Home</a>
+  <a href="index.html#services" data-sheet="sheet-services"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>Services</a>
+  <a href="index.html#test" data-tab="test"><svg class="i" aria-hidden="true"><use href="#i-test"/></svg>Test</a>
+  <a href="contact.html"><svg class="i" aria-hidden="true"><use href="#i-talk"/></svg>Talk</a>
+  <a href="#footer" data-sheet="sheet-more"><svg class="i" aria-hidden="true"><use href="#i-more"/></svg>More</a>
+</nav>
+
+<dialog class="sheet" id="sheet-services" aria-labelledby="sheet-services-t">
+  <div class="sheet__grip"><h2 class="sheet__title" id="sheet-services-t">What we do</h2><button class="sheet__close" type="button" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="sheet__body rows">
+    <a href="audit-and-partner.html"><b>Performance Audit</b><small>A full check of the business, from outside</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="audit-and-partner.html#partner"><b>THC Partner</b><small>Our whole team for one monthly fee</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="humetrics.html"><b>THC-Humetrics</b><small>What your payroll brings back</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="engineer-at-your-side.html"><b>Engineer At Your Side</b><small>Only for hospitals and healthcare groups</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="costs-and-buying.html"><b>Costs and buying</b><small>Repeat orders, contracts and prices</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="people-and-training.html"><b>People and training</b><small>Training, and a safe way to report problems</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="growth-and-technology.html"><b>Growth</b><small>Repair first, then grow</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="growth-and-technology.html#technology"><b>Technology</b><small>Software and AI your team will keep using</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="sheet-more" aria-labelledby="sheet-more-t">
+  <div class="sheet__grip"><h2 class="sheet__title" id="sheet-more-t">More</h2><button class="sheet__close" type="button" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="sheet__body rows">
+    <a href="how-we-work.html"><b>How we work</b><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="hospitals.html"><b>Hospitals</b><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="index.html#industries"><b>Industries</b><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="science.html"><b>The science</b><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="about.html"><b>About</b><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="questions.html"><b>Questions</b><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="tel:+919481369078"><b>Call +91 94813 69078</b><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="mailto:business@happinesscompany.in"><b>Write to business@happinesscompany.in</b><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+  </div>
+</dialog>
+</body>
+</html>
