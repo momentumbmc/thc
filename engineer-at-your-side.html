@@ -55,6 +55,14 @@ addEventListener('pagereveal', function (e) {
   <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 7v10M15 7v10"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M9 6.5v11l8.5-5.5z"/></symbol>
+  <symbol id="p-audit" viewBox="0 0 64 64"><path d="M24 11h-8a3 3 0 0 0-3 3v40a3 3 0 0 0 3 3h32a3 3 0 0 0 3-3V14a3 3 0 0 0-3-3h-8"/><path d="M24 8h16v7H24zM20 37h6l3.5-9 6 16 3-7h2.5M20 24h10M20 51h14"/><circle cx="45" cy="37" r="3.25" fill="#FCA701" stroke="none"/></symbol>
+  <symbol id="p-partner" viewBox="0 0 64 64"><circle cx="32" cy="32" r="11.5"/><path d="M24 14.5v-3a3.5 3.5 0 0 1 3.5-3.5h9a3.5 3.5 0 0 1 3.5 3.5v3M24 49.5v3a3.5 3.5 0 0 0 3.5 3.5h9a3.5 3.5 0 0 0 3.5-3.5v-3M14.5 24h-3A3.5 3.5 0 0 0 8 27.5v9a3.5 3.5 0 0 0 3.5 3.5h3M49.5 24h3a3.5 3.5 0 0 1 3.5 3.5v9a3.5 3.5 0 0 1-3.5 3.5h-3"/><circle cx="32" cy="32" r="3.25" fill="#FCA701" stroke="none"/></symbol>
+  <symbol id="p-humetrics" viewBox="0 0 64 64"><path d="M10 16a3 3 0 0 1 3-3h38a3 3 0 0 1 3 3v36a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3zM10 24h44M21 8v9M43 8v9"/><path d="M19 32h4M30 32h4M41 32h4M19 40h4M41 40h4M19 48h4M30 48h4"/><circle cx="32" cy="40" r="3.25" fill="#FCA701" stroke="none"/></symbol>
+  <symbol id="p-engineer" viewBox="0 0 64 64"><path d="M19 16h26a3 3 0 0 1 3 3v26a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3V19a3 3 0 0 1 3-3zM23 16V8M32 16V8M41 16V8M23 56v-8M32 56v-8M41 56v-8M16 23H8M16 32H8M16 41H8M56 23h-8M56 32h-8M56 41h-8"/><path d="M23 29v-6h6M23 36h8v5"/><circle cx="39" cy="39" r="3.25" fill="#FCA701" stroke="none"/></symbol>
+  <symbol id="p-costs" viewBox="0 0 64 64"><path d="M10 12.5v19a4 4 0 0 0 1.2 2.8l20.5 20.5a4 4 0 0 0 5.6 0l17.5-17.5a4 4 0 0 0 0-5.6L34.3 11.2A4 4 0 0 0 31.5 10h-19a2.5 2.5 0 0 0-2.5 2.5z"/><path d="m30 28 9.5 9.5M25.5 32.5l9.5 9.5"/><circle cx="20" cy="20" r="3.25" fill="#FCA701" stroke="none"/></symbol>
+  <symbol id="p-people" viewBox="0 0 64 64"><path d="m7 21 15 4v14L7 43a14 14 0 0 1 0-22zM57 21l-15 4v14l15 4a14 14 0 0 0 0-22zM22 32c3 0 3.5 4 7 4M42 32c-3 0-3.5 4-6 4"/><circle cx="32.5" cy="36" r="3.25" fill="#FCA701" stroke="none"/></symbol>
+  <symbol id="p-growth" viewBox="0 0 64 64"><path d="M7 31 32 11l25 20M13 26.5V54h38V26.5M27 54V44h10v10"/><path d="m39 16.7-3 4.3 4 2.5-2 3.5"/><circle cx="38" cy="34" r="3.25" fill="#FCA701" stroke="none"/></symbol>
+  <symbol id="p-technology" viewBox="0 0 64 64"><path d="M13 15a3 3 0 0 1 3-3h32a3 3 0 0 1 3 3v26H13zM7 46h50l-2.5 5a2.5 2.5 0 0 1-2.2 1.4H11.7A2.5 2.5 0 0 1 9.5 51zM20 21h12M20 28h18M20 35h9"/><circle cx="44" cy="20" r="3.25" fill="#FCA701" stroke="none"/></symbol>
 </svg>
 <header class="masthead">
   <div class="masthead__bar">
@@ -88,7 +96,7 @@ addEventListener('pagereveal', function (e) {
   </div>
 </nav>
 <main id="main">
-<section class="leadspace on-dark" style="--top:#011021" aria-labelledby="page-title">
+<section class="leadspace on-dark" style="--top:#011021;--room:94vw" aria-labelledby="page-title">
   <picture class="leadspace__art"><source media="(min-width: 37.5rem)" srcset="assets/img/wide-engineer.webp"><img src="assets/img/card-engineer.webp" width="800" height="1192" alt="A circuit board with one burnt part, held by tweezers" fetchpriority="high"></picture>
   <div class="wrap">
     <div class="leadspace__copy">
@@ -100,20 +108,20 @@ addEventListener('pagereveal', function (e) {
   </div>
 </section>
 
-<section class="band band--tall" aria-labelledby="board-title">
+<section class="band" aria-labelledby="board-title">
   <div class="wrap">
-    <div class="twelve">
-      <h2 class="huge" id="board-title" style="--span:11">When the engineer does come, the whole board may be replaced because of one small part.</h2>
-      <p class="lead soft" style="--from:9;--span:4">And you’d never know, because nobody in that room was on your side of the machine.</p>
+    <div class="halves">
+      <h2 id="board-title">When the engineer does come, the whole board may be replaced because of one small part.</h2>
+      <p class="lead soft at-foot">And you’d never know, because nobody in that room was on your side of the machine.</p>
     </div>
   </div>
 </section>
 
 <section class="band band--join" aria-labelledby="side-title">
   <div class="wrap">
-    <div class="twelve">
-      <h2 id="side-title" style="--span:5">Put an engineer on your side</h2>
-      <div class="stack" style="--from:7;--span:6">
+    <div class="halves">
+      <h2 id="side-title">Put an engineer on your side</h2>
+      <div class="stack">
         <p class="lead">We put a senior biomedical engineer, at manager level, in your building to work for your hospital and think about your money.</p>
         <p>Behind them is a lab that repairs boards at component level, buyers who know what things really cost, and specialists for each kind of machine.</p>
         <p>You deal with one person and pay one fixed monthly fee, like a salary, while the engineer stays on our rolls. This service is only for hospitals and healthcare groups.</p>
@@ -124,12 +132,12 @@ addEventListener('pagereveal', function (e) {
 
 <section class="band band--ink on-dark" aria-labelledby="doors-title">
   <div class="wrap">
-    <div class="twelve">
-      <div class="stack" style="--span:4">
+    <div class="halves">
+      <div class="stack">
         <h2 id="doors-title">Five doors the money leaves by</h2>
         <p class="lead soft">We watch all five.</p>
       </div>
-      <ul class="lines nav-list" style="--from:6;--span:7">
+      <ul class="lines nav-list">
         <li><h3>Repairs</h3><p class="soft">When a whole board is replaced for one failed part.</p></li>
         <li><h3>Service contracts</h3><p class="soft">Renewed every year for machines that no longer need the manufacturer.</p></li>
         <li><h3>Handling</h3><p class="soft">When a machine is shut down the wrong way or run beyond its limits.</p></li>
@@ -142,9 +150,9 @@ addEventListener('pagereveal', function (e) {
 
 <section class="band" aria-labelledby="scale-title">
   <div class="wrap">
-    <div class="twelve section-head">
-      <h2 id="scale-title" style="--span:8">How common is this?</h2>
-      <p class="lead" style="--span:7">When a national programme counted 7,56,750 machines in government health facilities, between 13 and 34 of every hundred weren’t working, depending on the state.</p>
+    <div class="halves section-head">
+      <h2 id="scale-title">How common is this?</h2>
+      <p class="lead">When a national programme counted 7,56,750 machines in government health facilities, between 13 and 34 of every hundred weren’t working, depending on the state.</p>
     </div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
       <g id="mon"><rect x="6" y="7" width="28" height="20" rx="1.5"/><path fill="none" d="M10 18h4.5l2.5-5 4 9 2.500-4H30M20 27v5M13 33h14"/></g>
@@ -158,9 +166,9 @@ addEventListener('pagereveal', function (e) {
       <li style="--key:#FCA701;--edge:#051C2C">Not working in the state with the fewest: 13 of every hundred</li>
       <li style="--key:#FFE7B8;--edge:#A56A00">Not working in the state with the most: these as well, 34 of every hundred</li>
     </ul>
-    <div class="twelve push">
-      <p class="source" style="--span:4">Source: <a href="https://nhsrcindia.org/bemmp" target="_blank" rel="noopener">National Health Systems Resource Centre, Biomedical Equipment Management and Maintenance Program</a></p>
-      <p class="lead" style="--from:7;--span:6">A machine that’s down still takes up a room, and you still pay the insurance and the loan.</p>
+    <div class="halves push">
+      <p class="source">Source: <a href="https://nhsrcindia.org/bemmp" target="_blank" rel="noopener">National Health Systems Resource Centre, Biomedical Equipment Management and Maintenance Program</a></p>
+      <p class="lead">A machine that’s down still takes up a room, and you still pay the insurance and the loan.</p>
     </div>
   </div>
 </section>
@@ -174,15 +182,17 @@ addEventListener('pagereveal', function (e) {
       <li style="--a:20;--b:30;--n:2"><p>Spare parts can cost 20 to 30% less when you plan for them instead of buying in a panic.</p><div class="ranges__bar" aria-hidden="true"><i></i><span>20 to 30%</span></div></li>
       <li style="--a:10;--b:15;--n:3"><p>Electricity can come down by 10 to 15% when machines are run the way they were designed to run.</p><div class="ranges__bar" aria-hidden="true"><i></i><span>10 to 15%</span></div></li>
     </ul>
-    <p class="ranges__axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></p>
+    <p class="ranges__axis" aria-hidden="true"><span style="--at:0">0</span><span style="--at:25">25</span><span style="--at:50">50</span><span style="--at:75">75</span><span style="--at:100">100%</span></p>
     <p class="source" style="margin-block-start:1.5rem">These are THC’s planning ranges, worked out for a 500-bed hospital. After your audit you’ll have your own figures.</p>
   </div>
 </section>
 
 <section class="band" aria-labelledby="none-title">
   <div class="wrap">
-    <h2 id="none-title" style="max-inline-size:20ch">If you don’t have a biomedical department</h2>
-    <p class="lead soft" style="margin-block-start:1.25rem">Small hospitals usually give one of three reasons for not having an engineer.</p>
+    <div class="halves">
+      <h2 id="none-title">If you don’t have a biomedical department</h2>
+      <p class="lead soft at-foot">Small hospitals usually give one of three reasons for not having an engineer.</p>
+    </div>
     <div class="replies">
       <h3 class="statement">“We’re a small hospital.”</h3>
       <p class="lead">Then you may have only one ventilator. When it stops, there isn’t another one in the next room.</p>
@@ -196,11 +206,11 @@ addEventListener('pagereveal', function (e) {
 
 <section class="band band--pale" aria-labelledby="life-title">
   <div class="wrap">
-    <div class="twelve">
-      <h2 class="title" id="life-title" style="--span:3">Think about how a hospital comes to life.</h2>
-      <div style="--from:5;--span:8">
-        <p class="huge">The power, the gas, the lights and the machines come first, and only then the doctor.</p>
-        <p class="lead soft" style="margin-block-start:var(--s-4)">The engineer’s work is done before the first patient walks in, and it deserves a name on the door.</p>
+    <div class="halves">
+      <h2 id="life-title">Think about how a hospital comes to life.</h2>
+      <div>
+        <p class="statement">The power, the gas, the lights and the machines come first, and only then the doctor.</p>
+        <p class="lead soft" style="margin-block-start:var(--s-3)">The engineer’s work is done before the first patient walks in, and it deserves a name on the door.</p>
       </div>
     </div>
   </div>
@@ -208,9 +218,9 @@ addEventListener('pagereveal', function (e) {
 
 <section class="band" aria-labelledby="have-title">
   <div class="wrap">
-    <div class="twelve">
-      <h2 id="have-title" style="--span:4">If you already have one</h2>
-      <div class="stack" style="--from:6;--span:7">
+    <div class="halves">
+      <h2 id="have-title">If you already have one</h2>
+      <div class="stack">
         <p class="lead">Your engineers know your machines, your doctors and every corner of the building. What they rarely get is a bench to repair on, the real market price of a part, and a chair when the budget is being discussed. We bring all three, and your team stays.</p>
         <p>Together we rank every machine by what it’s worth, whether it needs the maker’s contract, and whether it can be repaired here.</p>
         <p>Then we change the contracts that aren’t giving you much. If you’re paying for unlimited visits and used two last year, four planned visits and a phone line that’s always open may suit you better.</p>
@@ -222,19 +232,19 @@ addEventListener('pagereveal', function (e) {
 
 <section class="band band--grey" aria-labelledby="box-title">
   <div class="wrap">
-    <h2 id="box-title" style="max-inline-size:22ch">The box looks original, but did anyone check what’s inside?</h2>
+    <h2 id="box-title" style="max-inline-size:24ch">The box looks original, but did anyone check what’s inside?</h2>
   </div>
   <figure class="shelf" style="margin-block:var(--s-5)">
-    <svg viewBox="0 0 2000 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A storeroom shelf with rows of glove boxes that all look the same."><defs><g id="glove-box"><path fill="#fff" stroke="#1B3F8F" stroke-width="1.5" d="M0 0h148v118H0z"/><path fill="#CFE1FA" stroke="#1B3F8F" stroke-width="1.5" d="M0 0h148v20H0z"/><path fill="#1868DB" d="M0 62h148v26H0z"/><path fill="none" stroke="#1B3F8F" stroke-width="1.2" stroke-dasharray="4 3" d="M52 10a22 5 0 0 1 44 0 22 5 0 0 1-44 0z"/><path stroke="#051C2C" stroke-width="2" d="M12 98v12M16 98v12M22 98v12M25 98v12M31 98v12M35 98v12M38 98v12M44 98v12"/><g font-family="IBM Plex Sans, Arial, sans-serif"><text x="12" y="42" font-size="14" fill="#051C2C">Surgical gloves</text><text x="12" y="56" font-size="10" fill="#44525E">Powder-free, size 7</text><text x="12" y="80" font-size="14" font-weight="600" letter-spacing="1" fill="#fff">STERILE</text></g></g></defs><use href="#glove-box" x="-60" y="172"/><use href="#glove-box" x="-60" y="53"/><use href="#glove-box" x="93" y="172"/><use href="#glove-box" x="93" y="53"/><use href="#glove-box" x="246" y="172"/><use href="#glove-box" x="399" y="172"/><use href="#glove-box" x="396" y="53"/><use href="#glove-box" x="552" y="172"/><use href="#glove-box" x="549" y="53"/><use href="#glove-box" x="705" y="172"/><use href="#glove-box" x="705" y="53"/><use href="#glove-box" x="858" y="172"/><use href="#glove-box" x="861" y="53"/><use href="#glove-box" x="1011" y="172"/><use href="#glove-box" x="1164" y="172"/><use href="#glove-box" x="1164" y="53"/><use href="#glove-box" x="1317" y="172"/><use href="#glove-box" x="1320" y="53"/><use href="#glove-box" x="1470" y="172"/><use href="#glove-box" x="1467" y="53"/><use href="#glove-box" x="1623" y="172"/><use href="#glove-box" x="1776" y="172"/><use href="#glove-box" x="1776" y="53"/><use href="#glove-box" x="1929" y="172"/><use href="#glove-box" x="1932" y="53"/><path fill="#1B3F8F" d="M-20 290h2040v10H-20z"/></svg>
+    <svg viewBox="0 0 2000 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A storeroom shelf with rows of glove boxes that all look the same."><defs><g id="glove-box"><path fill="#fff" stroke="#1B3F8F" stroke-width="1.5" d="M0 0h148v118H0z"/><path fill="#CFE1FA" stroke="#1B3F8F" stroke-width="1.5" d="M0 0h148v20H0z"/><path fill="#1868DB" d="M0 62h148v26H0z"/><path fill="none" stroke="#1B3F8F" stroke-width="1.2" stroke-dasharray="4 3" d="M52 10a22 5 0 0 1 44 0 22 5 0 0 1-44 0z"/><path stroke="#051C2C" stroke-width="2" d="M12 98v12M16 98v12M22 98v12M25 98v12M31 98v12M35 98v12M38 98v12M44 98v12"/><g font-family="IBM Plex Sans, Arial, sans-serif"><text x="12" y="42" font-size="14" fill="#051C2C">Surgical gloves</text><text x="12" y="56" font-size="10" fill="#44525E">Powder-free, size 7</text><text x="12" y="80" font-size="14" font-weight="600" letter-spacing="1" fill="#fff">STERILE</text></g></g></defs><use href="#glove-box" x="-60" y="172"/><use href="#glove-box" x="-60" y="53"/><use href="#glove-box" x="93" y="172"/><use href="#glove-box" x="93" y="53"/><use href="#glove-box" x="246" y="172"/><use href="#glove-box" x="399" y="172"/><use href="#glove-box" x="396" y="53"/><use href="#glove-box" x="552" y="172"/><use href="#glove-box" x="549" y="53"/><use href="#glove-box" x="705" y="172"/><use href="#glove-box" x="705" y="53"/><use href="#glove-box" x="858" y="172"/><use href="#glove-box" x="861" y="53"/><use href="#glove-box" x="1011" y="172"/><use href="#glove-box" x="1164" y="172"/><use href="#glove-box" x="1164" y="53"/><use href="#glove-box" x="1317" y="172"/><use href="#glove-box" x="1320" y="53"/><use href="#glove-box" x="1470" y="172"/><use href="#glove-box" x="1473" y="53"/><use href="#glove-box" x="1623" y="172"/><use href="#glove-box" x="1776" y="172"/><use href="#glove-box" x="1776" y="53"/><use href="#glove-box" x="1929" y="172"/><use href="#glove-box" x="1932" y="53"/><path fill="#1B3F8F" d="M-20 290h2040v10H-20z"/></svg>
     <figcaption class="wrap"><p>One of these isn’t sterile. Can you tell which?</p></figcaption>
   </figure>
   <div class="wrap">
-    <div class="twelve">
-      <div class="stack stack--tight" style="--span:5">
+    <div class="halves">
+      <div class="stack stack--tight">
         <p>In June 2026, officials in Maharashtra raided suppliers over medical goods worth more than ₹2 crore. They suspected that non-sterile surgical gloves had been labelled as sterile and supplied to government hospitals.</p>
         <p class="source">Source: <a href="https://www.freepressjournal.in/mumbai/maharashtra-fda-uncovers-217-crore-medical-device-supply-violations-linked-to-government-hospitals-surgical-gloves-gauze-seized" target="_blank" rel="noopener">Free Press Journal, June 2026</a></p>
       </div>
-      <div class="stack" style="--from:7;--span:6">
+      <div class="stack">
         <p class="lead">The label is the easiest part to copy, so we check consumables batch by batch. We also check the work of every outside service partner we use.</p>
         <a class="btn" href="contact.html?about=engineer#write">Show us one machine that worries you <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
@@ -242,26 +252,62 @@ addEventListener('pagereveal', function (e) {
   </div>
 </section>
 
-<section class="band band--deep on-dark" aria-labelledby="talk-title">
+<section class="band" aria-labelledby="related-title">
   <div class="wrap">
-    <div class="halves halves--mid">
+    <h2 class="section-head" id="related-title">Machines are only one part of a hospital</h2>
+    <div class="rail cards" data-rail data-cards>
+      <article class="card" data-card data-icon="costs">
+        <img class="card__art" src="assets/img/card-costs.webp" width="800" height="1192" alt="A steel pressure cooker with a blank price tag" loading="lazy">
+        <p class="card__label">Costs and buying</p>
+        <h3 class="card__title">You’d never accept the first price in a shop, but your business does it every month.</h3>
+        <p class="card__text">We go through everything you order again and again, starting with whatever costs you the most.</p>
+        <a class="card__open" href="costs-and-buying.html"><span>Expand</span> <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></a>
+        <div class="card__full"><p>We’re a country that bargains. We’ll visit three shops to save a little on a pressure cooker, then go to work and sign the monthly order without a glance, because it’s the same as last month’s.</p><p>We go through everything you order again and again, starting with whatever costs you the most. Does it need to be this expensive to do the job? Is there something just as good for less? Could your own team make it? By the end, every line is marked keep, change or make.</p><p><a class="btn" href="costs-and-buying.html">Check one of my repeat orders</a></p></div>
+      </article>
+      <article class="card" data-card data-icon="humetrics">
+        <img class="card__art" src="assets/img/card-humetrics.webp" width="800" height="1192" alt="A desk calendar showing 30, with loose blank pages around it" loading="lazy">
+        <p class="card__label">THC-Humetrics</p>
+        <h3 class="card__title">You paid for thirty days of work last month. How many did you get?</h3>
+        <p class="card__text">We keep accounts of the time, energy and skill you pay for, just as you do for money.</p>
+        <a class="card__open" href="humetrics.html"><span>Expand</span> <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></a>
+        <div class="card__full"><p>THC-Humetrics keeps a ledger of the time, energy and skill your business pays for, the way your accounts do for money. We call it human capital bookkeeping, and it gives you three statements.</p><p>The ledger shows where the days went, team by team.</p><p>The flow statement shows whether skill is building up in your company or leaving it.</p><p>The statement of return shows what you get back for every rupee you spend on people.</p><p><a class="btn" href="humetrics.html">See what my payroll brings back</a></p></div>
+      </article>
+      <article class="card" data-card data-icon="people">
+        <img class="card__art" src="assets/img/card-people.webp" width="800" height="1192" alt="Two steel tumblers joined by a string, like a toy telephone" loading="lazy">
+        <p class="card__label">People and training</p>
+        <h3 class="card__title">“It will be done, sir.”</h3>
+        <p class="card__text">Sometimes it means yes. Sometimes it means “this is going wrong and I don’t know how to tell you”.</p>
+        <a class="card__open" href="people-and-training.html"><span>Expand</span> <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></a>
+        <div class="card__full"><p>You hear it ten times a day. Sometimes it means yes. Sometimes it means “this is going wrong and I don’t know how to tell you”.</p><p>We set up a simple, safe way for anyone on the floor to say “this is going wrong” while the problem is still small, and we name the person who has to answer. Then we train your managers in the harder part, which is hearing it and staying calm.</p><p><a class="btn" href="people-and-training.html">Plan training for my team</a></p></div>
+      </article>
+      <article class="card" data-card data-icon="audit">
+        <img class="card__art" src="assets/img/card-audit.webp" width="800" height="1192" alt="A stethoscope resting on a red cloth-bound ledger" loading="lazy">
+        <p class="card__label">Performance Audit</p>
+        <h3 class="card__title">When did your business last have a full body <span class="nb">check-up</span>?</h3>
+        <p class="card__text">We check the whole business from outside and give you a report in plain language within 27 to 37 days.</p>
+        <a class="card__open" href="audit-and-partner.html"><span>Expand</span> <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></a>
+        <div class="card__full"><p>We go through the whole business from outside: strategy, costs, people, equipment and service contracts, technology, power and maintenance, and finances. Then we work out how each one is affecting the others.</p><p>The report reaches you within 27 to 37 days. It’s in plain language, and it tells you what’s wrong, what it’s costing you and what to do first.</p><p>If the report is clean, we’ll say so and our work ends there.</p><p><a class="btn" href="audit-and-partner.html">Ask for an audit</a></p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band band--tight band--deep on-dark talk" aria-labelledby="talk-title">
+  <div class="wrap">
+    <div class="halves">
       <div class="stack">
         <h2 id="talk-title">Thirty minutes with people who don’t report to you</h2>
-        <p class="lead">When did someone last ask you a hard question without worrying about their job?</p>
-        <p>Keep 30 minutes free for a Strategic Diagnostic Session, online or at your place. You do the talking first. Then we’ll ask about money, people, buying and the problem that keeps coming back, and before we finish we’ll tell you what we’d look at first and why. If we don’t think you need us, we’ll say so.</p>
+        <p class="lead">It’s called a Strategic Diagnostic Session, online or at your place. Bring one thing that’s been bothering you, like the breakdown register, a purchase order or a service contract that’s about to renew. Before we finish, we’ll tell you what we’d look at first and why.</p>
         <div class="cluster">
           <a class="btn" href="https://zcal.co/happinesscompany/client" target="_blank" rel="noopener">Book a Strategic Diagnostic Session <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="btn btn--outline" href="contact.html">Prefer to write or call? <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
-      <div class="stack">
-        <div class="papers" aria-hidden="true">
-          <div class="paper" style="--n:0">A bill<svg viewBox="0 0 100 100"><path d="M0 8h100M0 26h70M0 44h84M0 62h58"/><path class="hot" d="M64 84h36"/></svg></div>
-          <div class="paper" style="--n:1">A quotation<svg viewBox="0 0 100 100"><path d="M0 8h60M0 30h100M0 48h100M0 66h100"/><path class="hot" d="M58 84h42"/></svg></div>
-          <div class="paper" style="--n:2">A resignation letter<svg viewBox="0 0 100 100"><path d="M0 8h34M0 32h100M0 50h92M0 68h100"/><path class="hot" d="M0 88c8-12 14 8 22-4s10 6 20-2"/></svg></div>
+      <div class="papers" aria-hidden="true">
+          <div class="paper" style="--n:0"><p class="paper__head"><b>Breakdown register</b><span>Sample</span></p><table><tr><th>Date</th><th>Machine</th><th>Fault</th></tr><tr><td>3 Jan</td><td>Press 2</td><td>Motor trips</td></tr><tr><td>17 Jan</td><td>Press 2</td><td>Motor trips</td></tr><tr><td>2 Feb</td><td>Press 2</td><td>Motor trips</td></tr><tr class="hot"><td>21 Feb</td><td>Press 2</td><td>Motor trips</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></table></div>
+          <div class="paper" style="--n:1"><p class="paper__head"><b>Purchase order</b><span>Sample</span></p><p>No. 417, repeat of no. 389</p><table><tr><th>Item</th><th>Quantity</th><th>Rate</th></tr><tr><td>Packing tape</td><td>600</td><td>₹42</td></tr><tr><td>Cartons</td><td>2,400</td><td>₹31</td></tr><tr><td>Hand gloves</td><td>900</td><td>₹18</td></tr></table><p><mark>Rates as last month. No second price taken.</mark></p><p>Approved by</p><svg viewBox="0 0 120 40"><path d="M4 28c8-14 16-24 21-20 6 5-12 24-6 25 7 1 11-18 18-17 5 1-3 14 3 14 7 0 9-13 15-12 4 1 0 11 5 11 6 0 8-9 14-8 5 1 6 8 40 3"/></svg></div>
+          <div class="paper" style="--n:2"><p class="paper__head"><b>Service contract</b><span>Sample</span></p><table><tr><td>Machines covered</td><td>24</td></tr><tr><td>Visits included</td><td>12</td></tr><tr class="hot"><td>Visits used</td><td>2</td></tr><tr><td>Yearly charge</td><td>₹4,80,000</td></tr><tr><td>Renews on</td><td>1 April</td></tr></table><p>Renews by itself unless it is cancelled 60 days before.</p><svg viewBox="0 0 120 40"><path d="M4 28c8-14 16-24 21-20 6 5-12 24-6 25 7 1 11-18 18-17 5 1-3 14 3 14 7 0 9-13 15-12 4 1 0 11 5 11 6 0 8-9 14-8 5 1 6 8 40 3"/></svg></div>
         </div>
-        <p class="soft">Bring one thing that’s been bothering you. A bill, a quotation or a resignation letter will do.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -282,8 +328,7 @@ addEventListener('pagereveal', function (e) {
           <li><a href="engineer-at-your-side.html">Engineer At Your Side</a></li>
           <li><a href="costs-and-buying.html">Costs and buying</a></li>
           <li><a href="people-and-training.html">People and training</a></li>
-          <li><a href="growth-and-technology.html">Growth</a></li>
-          <li><a href="growth-and-technology.html#technology">Technology</a></li>
+          <li><a href="growth-and-technology.html">Growth and technology</a></li>
         </ul>
       </nav>
       <nav aria-labelledby="foot-company">
@@ -324,14 +369,14 @@ addEventListener('pagereveal', function (e) {
 <dialog class="sheet" id="sheet-services" aria-labelledby="sheet-services-t">
   <div class="sheet__grip"><h2 class="sheet__title" id="sheet-services-t">What we do</h2><button class="sheet__close" type="button" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
   <div class="sheet__body rows">
-    <a href="audit-and-partner.html"><b>Performance Audit</b><small>A full check of the business, from outside</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
-    <a href="audit-and-partner.html#partner"><b>THC Partner</b><small>Our whole team for one monthly fee</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
-    <a href="humetrics.html"><b>THC-Humetrics</b><small>What your payroll brings back</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
-    <a href="engineer-at-your-side.html"><b>Engineer At Your Side</b><small>Only for hospitals and healthcare groups</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
-    <a href="costs-and-buying.html"><b>Costs and buying</b><small>Repeat orders, contracts and prices</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
-    <a href="people-and-training.html"><b>People and training</b><small>Training, and a safe way to report problems</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
-    <a href="growth-and-technology.html"><b>Growth</b><small>Repair first, then grow</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
-    <a href="growth-and-technology.html#technology"><b>Technology</b><small>Software and AI your team will keep using</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="audit-and-partner.html"><svg class="pict" aria-hidden="true"><use href="#p-audit"/></svg><b>Performance Audit</b><small>A full check of the business, from outside</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="audit-and-partner.html#partner"><svg class="pict" aria-hidden="true"><use href="#p-partner"/></svg><b>THC Partner</b><small>Our whole team for one monthly fee</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="humetrics.html"><svg class="pict" aria-hidden="true"><use href="#p-humetrics"/></svg><b>THC-Humetrics</b><small>What your payroll brings back</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="engineer-at-your-side.html"><svg class="pict" aria-hidden="true"><use href="#p-engineer"/></svg><b>Engineer At Your Side</b><small>Only for hospitals and healthcare groups</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="costs-and-buying.html"><svg class="pict" aria-hidden="true"><use href="#p-costs"/></svg><b>Costs and buying</b><small>Repeat orders, contracts and prices</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="people-and-training.html"><svg class="pict" aria-hidden="true"><use href="#p-people"/></svg><b>People and training</b><small>Training, and a safe way to report problems</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="growth-and-technology.html"><svg class="pict" aria-hidden="true"><use href="#p-growth"/></svg><b>Growth</b><small>Repair first, then grow</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="growth-and-technology.html#technology"><svg class="pict" aria-hidden="true"><use href="#p-technology"/></svg><b>Technology</b><small>Software and AI your team will keep using</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
   </div>
 </dialog>
 

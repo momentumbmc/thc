@@ -66,7 +66,7 @@
     box.setAttribute('aria-labelledby', 'peek-title');
     box.innerHTML = `<button class="peek__close" type="button">Close ${icon('i-close')}</button>
       <div class="peek__grid"><div class="peek__art"><img alt="" width="800" height="1192"></div>
-      <div class="peek__body"><p class="card__label"></p><h2 id="peek-title" tabindex="-1"></h2><div class="stack"></div></div></div>`;
+      <div class="peek__body"><svg class="pict" aria-hidden="true"><use/></svg><p class="card__label"></p><h2 id="peek-title" tabindex="-1"></h2><div class="stack"></div></div></div>`;
     document.body.append(box);
     const picture = $('img', box);
     const small = matchMedia('(width < 52rem)');
@@ -85,6 +85,7 @@
       const art = $('.card__art', card);
       picture.src = art.currentSrc || art.src;
       picture.alt = art.alt;
+      $('use', $('.peek__body', box)).setAttribute('href', `#p-${card.dataset.icon}`);
       $('.card__label', box).textContent = $('.card__label', card).textContent;
       $('#peek-title', box).textContent = $('.card__title', card).textContent;
       $('.stack', box).innerHTML = $('.card__full', card).innerHTML;
@@ -151,8 +152,8 @@
     const buttons = $$('button', list);
     let next = 0, timer = 0, done = calm.matches;
     const show = b => { elephant.dataset.show = b.dataset.part; buttons.forEach(x => x.setAttribute('aria-pressed', x === b)); };
-    const tick = () => { show(buttons[next]); next += 1; if (next < buttons.length) timer = setTimeout(tick, 1500); else done = true; };
-    watch(elephant, on => { clearTimeout(timer); if (on && !done) timer = setTimeout(tick, 500); }, { threshold: .45 });
+    const tick = () => { show(buttons[next]); next += 1; if (next < buttons.length) timer = setTimeout(tick, 1000); else done = true; };
+    watch(elephant, on => { clearTimeout(timer); if (on && !done) timer = setTimeout(tick, 400); }, { threshold: .45 });
     buttons.forEach(b => {
       const hold = () => { done = true; clearTimeout(timer); show(b); };
       b.addEventListener('click', hold);

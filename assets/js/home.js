@@ -1,30 +1,30 @@
-/* Home page: the ceiling fan and the seven-question test. */
+/* Home page: the empty office and the seven-question test. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- fan ---------- */
+  /* ---------- the empty office ---------- */
   const room = $('[data-room]');
   if (room) {
-    const button = $('[data-switch]', room), words = $('[data-switch-text]', room), blades = $('.fan__blades', room);
-    const spin = calm || !blades.animate ? null : blades.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 820, iterations: Infinity });
+    const button = $('[data-switch]', room), words = $('[data-switch-text]', room);
+    const fans = calm ? [] : [...room.querySelectorAll('.fan__blades')].map((el, i) => el.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 980 + i * 130, iterations: Infinity }));
     let rate = 1, goal = 1, frame = 0;
     const turn = () => {
-      rate += (goal - rate) * (goal < rate ? .02 : .045);
+      rate += (goal - rate) * (goal < rate ? .018 : .045);
       if (Math.abs(goal - rate) < .006) rate = goal;
-      spin.playbackRate = rate;
+      for (const f of fans) f.playbackRate = rate;
       frame = rate === goal ? 0 : requestAnimationFrame(turn);
     };
     button.addEventListener('click', () => {
       const on = !room.hasAttribute('data-on');
       room.toggleAttribute('data-on', on);
       button.setAttribute('aria-pressed', on);
-      words.textContent = on ? 'Switch off the fan' : 'Switch it on again';
+      words.textContent = on ? 'Switch it all off' : 'Switch it on again';
       goal = on ? 1 : 0;
-      if (spin && !frame) frame = requestAnimationFrame(turn);
+      if (fans.length && !frame) frame = requestAnimationFrame(turn);
     });
-    if (spin) new IntersectionObserver(([e]) => e.isIntersecting ? spin.play() : spin.pause()).observe(room);
+    if (fans.length) new IntersectionObserver(([e]) => fans.forEach(f => e.isIntersecting ? f.play() : f.pause())).observe(room);
   }
 
   /* ---------- seven questions ---------- */

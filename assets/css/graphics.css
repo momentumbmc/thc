@@ -26,11 +26,12 @@
   /* --- chart --- */
   .chart {
     inset: calc(30 * var(--u)) auto auto 0;
-    inline-size: calc(240 * var(--u)); block-size: calc(210 * var(--u));
-    padding: calc(13 * var(--u)) calc(14 * var(--u)) calc(10 * var(--u));
+    inline-size: calc(240 * var(--u)); block-size: calc(240 * var(--u));
+    /* the empty foot is where the heads in the photo come up in front of the board */
+    padding: calc(13 * var(--u)) calc(14 * var(--u)) calc(40 * var(--u));
     display: grid; grid-template-rows: auto 1fr auto; row-gap: calc(8 * var(--u));
-    background: var(--white); box-shadow: var(--lift);
-    font-size: max(10px, calc(11 * var(--u))); line-height: 1.3;
+    background: var(--white); box-shadow: 1px 1px #E3EAF1, 2px 2px #D6E0EA, 3px 3px #CAD6E3, 4px 4px #BECDDC, var(--lift);
+    font-size: max(11px, calc(11 * var(--u))); line-height: 1.3;
   }
   .chart p { max-inline-size: none; }
   .chart__head { display: flex; align-items: center; white-space: nowrap; gap: calc(12 * var(--u)); }
@@ -66,18 +67,17 @@
   .chart__tip::after { content: ""; position: absolute; inset: 50% auto auto 100%; inline-size: calc(14.8 * var(--u)); block-size: calc(42 * var(--u)); border-block-start: 1.5px solid var(--amber); border-inline-end: 1.5px solid var(--amber); }
 
   /* --- four engines --- */
-  .engines { inset: calc(34 * var(--u)) auto auto calc(278 * var(--u)); inline-size: calc(167.4 * var(--u)); overflow: visible; }
+  .engines { inset: calc(30 * var(--u)) auto auto calc(270 * var(--u)); inline-size: calc(151.2 * var(--u)); overflow: visible; }
   .engines .names { display: none; }
-  .engines text { font: 400 12.5px var(--font); fill: var(--text-soft); }
+  .engines text { font: 400 14.5px var(--font); fill: var(--text-soft); }
   .engines__all { animation: float 6s ease-in-out infinite var(--play); }
   .slab { animation: slab var(--T) calc(var(--n) * .3s) infinite both var(--play); }
-  .slab .t { fill: var(--c1); } .slab .l { fill: var(--c2); } .slab .r { fill: var(--c3); }
   .slip { animation: slip var(--T) infinite both var(--play); }
   .slip__amber { opacity: 0; animation: found var(--T) infinite both var(--play); }
 
   /* --- the rocket. It lights up, leans back and goes. It comes home trailing amber while there is a leak,
          cruises on white once the leak is shut, goes again and leaves a smile behind. --- */
-  .launch { z-index: 1; inset: calc(150 * var(--u)) auto auto calc(270 * var(--u)); inline-size: calc(90 * var(--u)); aspect-ratio: 1; background: var(--blue); color: var(--white); }
+  .launch { z-index: 1; inset: calc(180 * var(--u)) auto auto calc(270 * var(--u)); inline-size: calc(90 * var(--u)); aspect-ratio: 1; background: var(--blue); color: var(--white); }
   .launch svg { inline-size: 100%; block-size: 100%; fill: none; stroke: currentColor; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
   .ship { animation: fly var(--T) infinite both var(--play); }
   .jet { stroke-dasharray: 1.02 3; stroke-dashoffset: 1.04; transform-origin: calc(var(--side) * 7px) 22px; animation: jet var(--T) infinite both var(--play), spread var(--T) infinite both var(--play); }
@@ -88,11 +88,10 @@
   .smile__eyes { opacity: 0; fill: currentColor; stroke: none; transform-origin: 17px 24px; animation: eyes var(--T) infinite both var(--play); }
   .smile__grin { opacity: 0; stroke-dasharray: 1.02 3; animation: grin var(--T) infinite both var(--play); }
 
-  /* --- the people, heads above the frame --- */
-  .photo { inset: auto auto 0 calc(-40 * var(--u)); inline-size: calc(440 * var(--u)); aspect-ratio: 1600 / 827; }
-  .photo img { position: absolute; max-inline-size: none; }
-  .photo__wall { inset: auto 0 0; inline-size: 100%; block-size: calc(150 * var(--u)); object-fit: cover; }
-  .photo__people { z-index: 2; inset: 0; inline-size: 100%; }
+  /* --- the people, heads above the frame and in front of the chart --- */
+  .photo { --p: 470; z-index: 2; inset: auto auto 0 calc(-60 * var(--u)); inline-size: calc(var(--p) * var(--u)); block-size: calc(var(--p) * 827 / 1600 * var(--u)); overflow: clip; }
+  .photo img { position: absolute; inset: auto auto 0 0; inline-size: calc(var(--p) * var(--u)); max-inline-size: none; }
+  .photo .photo__wall { block-size: calc(150 * var(--u)); object-fit: cover; }
 
   @container hero (inline-size >= 36rem) {
     /* The chart's left edge, one cell in, lands on the page margin. */
@@ -100,26 +99,27 @@
     .dots { clip-path: inset(0 0 0 4%); }
     .dots__wide { display: block; } .dots__small { display: none; }
     .chart {
-      inset: calc(60 * var(--u)) auto auto calc(30 * var(--u)); inline-size: calc(360 * var(--u)); block-size: calc(270 * var(--u));
-      padding: calc(17 * var(--u)) calc(20 * var(--u)) calc(13 * var(--u)); row-gap: calc(12 * var(--u)); font-size: max(10px, calc(12.5 * var(--u)));
+      inset: calc(60 * var(--u)) auto auto calc(30 * var(--u)); inline-size: calc(360 * var(--u)); block-size: calc(300 * var(--u));
+      padding: calc(17 * var(--u)) calc(20 * var(--u)) calc(43 * var(--u)); row-gap: calc(12 * var(--u)); font-size: max(11px, calc(12.5 * var(--u)));
     }
     .chart__plot { column-gap: calc(8 * var(--u)); }
     .chart .chart__tip { inline-size: calc(178 * var(--u)); padding: calc(9 * var(--u)) calc(12 * var(--u)); }
     .chart__tip::after { inline-size: calc(49.4 * var(--u)); block-size: calc(59 * var(--u)); }
     .engines { inset: calc(60 * var(--u)) auto auto calc(450 * var(--u)); inline-size: calc(270 * var(--u)); }
     .engines .names { display: block; }
-    .launch { inset: calc(360 * var(--u)) auto auto calc(90 * var(--u)); inline-size: calc(120 * var(--u)); }
-    .photo { inset: auto 0 0 auto; inline-size: calc(570 * var(--u)); }
-    .photo__wall { block-size: calc(210 * var(--u)); }
+    .launch { z-index: 3; inset: calc(390 * var(--u)) auto auto calc(90 * var(--u)); inline-size: calc(120 * var(--u)); }
+    .photo { --p: 630; inset: auto 0 0 auto; inline-size: calc(570 * var(--u)); }
+    .photo .photo__wall { block-size: calc(210 * var(--u)); }
   }
   @container hero (inline-size >= 60rem) { .stage { margin-inline: 0; } .dots { clip-path: none; } }
+  @container hero (60rem <= inline-size < 68rem) { .engines text { font-size: 15.5px; } }
 
   @keyframes bar { 0% { transform: scaleY(0); opacity: 1; animation-timing-function: cubic-bezier(.2, 0, .1, 1); } 5% { transform: none; } 82% { transform: none; opacity: 1; } 86.5% { transform: none; opacity: 0; } 86.6%, 100% { transform: scaleY(0); opacity: 0; } }
   @keyframes gain { 0%, 41% { transform: scaleY(0); opacity: 1; animation-timing-function: cubic-bezier(.2, 0, .1, 1); } 49% { transform: none; } 82% { transform: none; opacity: 1; } 86.5% { transform: none; opacity: 0; } 86.6%, 100% { transform: scaleY(0); opacity: 0; } }
   @keyframes found { 0%, 26% { opacity: 0; transform: translateY(.5rem); } 28.5%, 45% { opacity: 1; transform: none; } 47%, 100% { opacity: 0; transform: none; } }
   @keyframes ping { to { transform: scale(2.6); opacity: 0; } }
   @keyframes slab { 0%, 11% { opacity: 0; transform: translateY(-30px); } 14.5%, 83% { opacity: 1; transform: none; } 87%, 100% { opacity: 0; transform: translateY(-16px); } }
-  @keyframes slip { 0%, 24% { transform: none; animation-timing-function: cubic-bezier(.85, 0, 0, 1); } 28%, 45% { transform: translate(30px, 15px); animation-timing-function: cubic-bezier(.85, 0, 0, 1); } 49%, 100% { transform: none; } }
+  @keyframes slip { 0%, 24% { transform: none; animation-timing-function: cubic-bezier(.85, 0, 0, 1); } 28%, 45% { transform: translate(32px, 16px); animation-timing-function: cubic-bezier(.85, 0, 0, 1); } 49%, 100% { transform: none; } }
   @keyframes float { 50% { transform: translateY(-4px); } }
   @keyframes fly {
     0%, 4% { transform: none; }
@@ -160,39 +160,36 @@
      37 DAY STRIP
      ========================================================== */
   .days { margin-block-start: auto; padding-block-start: 1.5rem; }
-  .days svg { inline-size: 100%; block-size: auto; overflow: visible; }
-  .days text { font: 400 8.5px var(--font); fill: var(--text-soft); }
-  .days .on { fill: var(--blue); font-weight: 600; }
-  @container (inline-size < 38rem) { .days text { font-size: 10px; } }
-  @container (inline-size < 28rem) { .days text { font-size: 14px; } }
+  .days svg { inline-size: 100%; block-size: auto; }
+  .days__at { max-inline-size: none; display: grid; grid-template-columns: 1fr max(106 / 366 * 100%, 5.25rem); margin-block-start: .5rem; font-size: .8125rem; line-height: 1.4; color: var(--text-soft); }
+  .days__at b { display: flex; justify-content: space-between; color: var(--blue); font-weight: 600; }
+  @container (inline-size < 28rem) { .days__at { font-size: .75rem; } }
 
   /* ==========================================================
-     CEILING FAN IN AN EMPTY OFFICE
+     AN EMPTY OFFICE, everything left on. One unit of the drawing
+     is 1/656 of its width. The switch puts the desks out one by
+     one and the fans run down.
      ========================================================== */
-  .room { position: relative; overflow: clip; }
-  .room__glow { position: absolute; inset: 0; background: radial-gradient(58rem 40rem at 74% -6%, rgb(252 167 1 / .3), transparent 70%); transition: opacity 1.4s; }
-  .room .wrap { position: relative; }
-  .room__scene { position: relative; container-type: inline-size; aspect-ratio: 5 / 4.5; }
-  @container (inline-size < 50rem) { .room__scene { order: -1; } }
-  /* seen from below: the blade nearest to you is the highest one */
-  .fan { position: absolute; inset: calc(-1 * var(--s-7)) 0 auto; block-size: calc(var(--s-7) + 42cqi); perspective: 130cqi; }
-  .fan__rod { position: absolute; inset: 0 auto auto 50%; inline-size: 1.3cqi; block-size: calc(var(--s-7) + 23cqi); translate: -50%; background: linear-gradient(90deg, #5B7383, #DDE8F0 45%, #6B8495); }
-  .fan__rod::after { content: ""; position: absolute; inset: auto auto 0 50%; inline-size: 11cqi; block-size: 5cqi; translate: -50%; border-radius: 44% 44% 12% 12% / 80% 80% 12% 12%; background: linear-gradient(90deg, #4E6575, #C9D8E3 42%, #5F7889); }
-  .fan__disc { position: absolute; inset: auto auto 0 50%; inline-size: 84cqi; block-size: 84cqi; margin: 0 0 -26cqi -42cqi; transform: rotateX(-74deg); }
-  .fan__blades { position: absolute; inset: 0; }
-  .fan__blades i { position: absolute; inset: 50% auto auto 50%; inline-size: 50%; block-size: 13%; margin-block-start: -6.5%; transform-origin: 0 50%; rotate: calc(var(--n) * 120deg + 24deg); background: linear-gradient(180deg, #F6FAFD, #B9CBD8 60%, #8BA2B2); clip-path: polygon(12% 38%, 26% 34%, 34% 6%, 96% 0, 99% 8%, 100% 90%, 98% 99%, 34% 94%, 26% 66%, 12% 62%); }
-  .fan__blur { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, transparent 17%, rgb(205 222 234 / .2) 18% 97%, transparent 98%), repeating-conic-gradient(from 10deg, transparent 0 34deg, rgb(230 240 248 / .13) 60deg, transparent 90deg); transition: opacity 1.6s; }
-  .fan__hub { position: absolute; inset: auto auto 12.2cqi 50%; inline-size: 14cqi; block-size: 7.6cqi; translate: -50%; border-radius: 50%; background: radial-gradient(ellipse at 42% 62%, #F4F9FC 0 16%, #C4D4DF 40%, #7890A0 78%, #5B7383); }
-  .room__office { position: absolute; inset: auto 0 0; inline-size: 100%; fill: none; stroke: #7F9DB2; stroke-width: 1.4; stroke-linecap: square; transition: stroke 1.4s; }
-  .room:not([data-on]) .room__glow, .room:not([data-on]) .fan__blur { opacity: 0; }
-  .room:not([data-on]) .room__office { stroke: #46627A; }
-  .switch { position: absolute; inset: auto 0 calc(6cqi) auto; z-index: 1; display: flex; flex-direction: column-reverse; align-items: center; gap: .625rem; font-size: var(--t-xs); font-weight: 500; }
+  .room { overflow: clip; }
+  .room__scene { position: relative; container-type: inline-size; align-self: center; }
+  @container (inline-size < 44rem) { .room__scene { order: -1; margin-block: -1.5rem 3.5rem; } }
+  .office { inline-size: 100%; block-size: auto; overflow: visible; }
+  .lit { transition: opacity .3s calc(var(--n) * .17s); }
+  .room:not([data-on]) .lit { opacity: 0; }
+  .fan { --u: calc(100cqi / 656); position: absolute; inset: calc((var(--y) + 132) * var(--u)) auto auto calc((var(--x) + 300) * var(--u)); }
+  .fan__disc { position: absolute; inline-size: calc(110 * var(--u)); aspect-ratio: 1; margin: calc(-55 * var(--u)); transform: matrix(1, .5, -1, .5, 0, 0); }
+  .fan__blur, .fan__blades { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+  .fan__blur { border-radius: 50%; background: radial-gradient(closest-side, transparent 15%, rgb(205 222 234 / .16) 18%, rgb(230 240 248 / .26) 95%, transparent 97%); transition: opacity 1.6s; }
+  .fan__rod { position: absolute; inline-size: calc(24 * var(--u)); margin: calc(-142 * var(--u)) 0 0 calc(-12 * var(--u)); max-inline-size: none; }
+  .room:not([data-on]) .fan__blur { opacity: 0; }
+  .switch { position: absolute; inset: auto 0 0 auto; z-index: 1; display: flex; flex-direction: column-reverse; align-items: center; gap: .625rem; font-size: var(--t-xs); font-weight: 500; }
   .switch__plate { display: grid; place-items: center; inline-size: 3.5rem; block-size: 4.5rem; background: linear-gradient(160deg, #FFFFFF, #DCE5EC); border-radius: .25rem; box-shadow: 0 .5rem 1.25rem rgb(0 0 0 / .35); }
   .switch__plate i { inline-size: 1.5rem; block-size: 2.5rem; border-radius: .1875rem; background: linear-gradient(180deg, #C9D5DE, #FFFFFF 55%); box-shadow: inset 0 0 0 1px #A9B8C4, 0 .25rem .25rem -.125rem rgb(5 28 44 / .35); position: relative; }
   .switch__plate i::after { content: ""; position: absolute; inset: auto 0 .375rem; margin-inline: auto; inline-size: .375rem; block-size: .375rem; border-radius: 50%; background: var(--amber); transition: background .2s; }
   .switch[aria-pressed="false"] .switch__plate i { rotate: 180deg; }
   .switch[aria-pressed="false"] .switch__plate i::after { background: #9FB0BD; }
   .switch:active .switch__plate i { scale: .95; }
+  @container (inline-size < 30rem) { .switch { inset-block-end: -4rem; flex-direction: row; gap: .875rem; } .switch__plate { inline-size: 2.75rem; block-size: 3.5rem; } .switch__plate i { inline-size: 1.25rem; block-size: 2rem; } }
 
   /* ==========================================================
      THE ELEPHANT, in dots
@@ -211,27 +208,60 @@
   .parts button[aria-pressed="true"]::before { background: var(--blue); scale: 1.3; }
   .parts > li:last-child button { font-weight: 600; }
 
-  /* ==========================================================
-     THREE SHEETS OF PAPER: bring one thing
-     ========================================================== */
-  .papers { display: grid; justify-items: center; }
-  .papers > * { grid-area: 1 / 1; }
-  .paper {
-    inline-size: min(56cqi, 15rem); aspect-ratio: 210 / 297; padding: 1.25rem; background: var(--white); color: var(--ink);
-    box-shadow: 0 1rem 2.5rem rgb(0 0 0 / .28); font-size: var(--t-xs); font-weight: 600;
-    rotate: calc((var(--n) - 1) * 9deg); translate: calc((var(--n) - 1) * 46%) calc((var(--n) - 1) * (var(--n) - 1) * 6%);
-    transition: translate .5s var(--ease-sheet), rotate .5s var(--ease-sheet);
-  }
-  .paper svg { inline-size: 100%; margin-block-start: 1rem; fill: none; stroke: #C3CFD9; stroke-width: 3; }
-  .paper svg .hot { stroke: var(--amber); }
-  .paper:nth-child(2) { z-index: 1; }
-  @media (hover: hover) { .paper:hover { translate: calc((var(--n) - 1) * 46%) -6%; rotate: calc((var(--n) - 1) * 6deg); z-index: 2; } }
+  /* words inside a drawing; --say keeps them readable when the drawing gets small */
+  .says text { font: 500 var(--say, 13px) var(--font); fill: var(--text); }
 
-  .papers + p { margin-inline: auto; padding-block-start: 1rem; text-align: center; text-wrap: balance; }
+  /* ==========================================================
+     THREE PAPERS from somebody's desk, cut off by the edge of
+     the band. The page's own paper lies in front; the two behind
+     it keep their titles clear. Real writing, marked as samples.
+     ========================================================== */
+  .talk { overflow: clip; }
+  @container (inline-size >= 44rem) { .talk .halves > :first-child { padding-inline-end: 1.5rem; } }
+  @container (inline-size >= 62rem) { .talk .halves > :first-child { padding-inline-end: 3.5rem; } }
+  .papers { container-type: inline-size; position: relative; align-self: end; block-size: 23.5rem; margin-block-end: calc(-1 * var(--foot, var(--s-6))); }
+  .meet .papers { --foot: var(--s-7); }
+  .paper {
+    --w: clamp(13.5rem, 47cqi, 19.5rem); --line: #D3D9DE; --text: var(--ink); --text-soft: #44525E;
+    position: absolute; inset-block-start: calc((2 - var(--n)) * .75rem); inset-inline-start: calc((100cqi - var(--w)) * var(--at, var(--n) / 2));
+    inline-size: var(--w); block-size: 32rem; padding: 1.125rem clamp(1rem, calc(var(--w) * .064), 1.25rem); background: var(--white); color: var(--ink);
+    font-size: clamp(.75rem, calc(var(--w) / 22), .875rem); line-height: 1.5;
+    box-shadow: 0 .75rem 2.25rem rgb(0 0 0 / .3);
+    rotate: calc((var(--n) - 1.5) * 3.5deg); transform-origin: 50% 100%;
+    transition: translate .5s var(--ease-sheet);
+  }
+  .paper > * + * { margin-block-start: .75em; }
+  .paper__head { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; padding-block-end: .5em; border-block-end: 1.5px solid var(--ink); white-space: nowrap; }
+  .paper__head b { font-size: 1.1em; }
+  .paper__head span { color: var(--text-soft); }
+  .paper__big { font-size: 1.6em; font-weight: 300; line-height: 1.25; }
+  .paper mark { padding: .1em .25em; margin-inline: -.25em; background: #FFDB91; color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .paper table { inline-size: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .paper .paper__head + table { margin-block-start: 0; }
+  .paper :is(th, td) { padding: .5em .25em; border-block-end: 1px solid var(--line); text-align: end; font-weight: 400; vertical-align: baseline; }
+  .paper :is(th, td):first-child { text-align: start; }
+  .paper th { color: var(--text-soft); }
+  .paper .hot td { background: #FFDB91; }
+  .paper .hot td:first-child, .paper .hot td:last-child { font-weight: 600; }
+  .paper__grid :is(th, td) { text-align: center; padding-inline: 0; }
+  .paper :is(ul, ol) { display: grid; gap: .625em; list-style: none; padding: 0; }
+  .paper ol { list-style: decimal; padding-inline-start: 1.5em; }
+  .paper ul li { display: grid; grid-template-columns: 1.1em auto; justify-content: start; gap: .7em; }
+  .paper ul li::before { content: ""; inline-size: 1em; block-size: 1em; margin-block-start: .22em; border: 1px solid var(--ink); }
+  .paper ul .is-ticked::before { background: linear-gradient(var(--ink), var(--ink)) 50% / .5em .5em no-repeat; }
+  .paper svg { inline-size: 7em; block-size: auto; fill: none; stroke: #1B3F8F; stroke-width: 1.6; stroke-linecap: round; }
+  @media (hover: hover) { .paper:hover { translate: 0 -.75rem; } }
+  @container (inline-size < 30rem) {
+    .paper:first-child { display: none; }
+    .paper:nth-child(2) { --at: 0; }
+  }
+  /* two lines less on a phone, so the marked one stays in sight */
+  @media (width < 44rem) { .papers { block-size: 16.5rem; } .paper__grid tr:nth-last-child(-n + 2) { display: none; } }
 
   /* ---------- reduced motion: every scene shows its finished picture ---------- */
   @media (prefers-reduced-motion: reduce) {
     .stage:not([data-play]) *, .stage:not([data-play]) *::before, .stage:not([data-play]) *::after { animation: none !important; }
   }
-  @media print { .stage *, .stage *::before, .stage *::after { animation: none !important; } }
+  /* the same on paper, and without a script, where nothing could pause it */
+  @media print, (scripting: none) { .stage *, .stage *::before, .stage *::after { animation: none !important; } }
 }
