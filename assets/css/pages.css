@@ -283,7 +283,111 @@
   @container (inline-size < 26rem) { .art > .tower { --say: 16px; inline-size: min(100%, 18.5rem); } .night { --say: 20px; } .machine { --say: 15.5px; } }
   @container (inline-size < 19rem) { .night { --say: 21.5px; } .machine { --say: 16.4px; } }
 
-  /* ---------- growth and technology ---------- */
+  /* ---------- technology implementation: one room, and the text beside it takes it from cords on the floor to a blueprint, and from there to work that
+     goes by itself. The room as drawn is the last of the four, so paper and a page without a script show how it ends ---------- */
+  .works__list--steps { counter-reset: step; }
+  .works__list--steps > li { counter-increment: step; }
+  .works__list--steps h3::before { content: counter(step); inline-size: auto; block-size: auto; background: none; color: var(--blue); }
+  .works__view .plan { inline-size: min(100%, 19rem); }
+  .plan__name text { font: 500 10.5px var(--font); }
+  .plan__word text { font: 600 14px var(--font); text-anchor: middle; }
+  .plan > g { transition: opacity .7s; }
+  .plan__is, .plan__word, .laden { opacity: 0; }
+  @media screen {
+    [data-on="follow"] .plan__is, [data-on="choose"] .plan__word { opacity: 1; }
+    [data-on="follow"] :is(.plan__sheet, .plan__pick, .plan__live, .plan__set), [data-on="draw"] :is(.plan__pick, .plan__live), [data-on="choose"] .plan__live { opacity: 0; }
+  }
+  /* before: four people carry the order from desk to desk, go back for the next one and put it down again */
+  .handed, .brings, .treads, .laden, .unladen { animation: handed 7s ease-in-out infinite var(--play); }
+  .handed--in { animation-name: handed-in; }
+  .handed--out { animation-name: handed-out; }
+  .brings { animation-name: brings; }
+  .treads { animation-name: treads; animation-timing-function: ease; }
+  .laden { animation-name: laden; animation-timing-function: step-end; }
+  .unladen { animation-name: unladen; animation-timing-function: step-end; }
+  @keyframes handed { 0%, 4% { transform: none; } 9% { transform: translateY(-11px); } 44% { transform: translate(66px, 22px); } 49%, 100% { transform: translate(66px, 33px); } }
+  @keyframes handed-in { 0%, 50% { opacity: 0; transform: translate(-32px, -16px); } 58% { opacity: 1; transform: translate(-32px, -16px); } 90%, 100% { opacity: 1; transform: none; } }
+  @keyframes handed-out { 0%, 6% { opacity: 1; transform: none; } 20%, 100% { opacity: 0; transform: scale(.4); } }
+  @keyframes brings { 0%, 9% { transform: none; } 44%, 55% { transform: translate(66px, 33px); } 92%, 100% { transform: none; } }
+  @keyframes treads { 0%, 9%, 16%, 23%, 30%, 37%, 44%, 55%, 62.4%, 69.8%, 77.2%, 84.6%, 92%, 100% { transform: none; } 12.5%, 19.5%, 26.5%, 33.5%, 40.5%, 58.7%, 66.1%, 73.5%, 80.9%, 88.3% { transform: translateY(-1.1px); } }
+  @keyframes laden { 0% { opacity: 1; } 51% { opacity: 0; } 96%, 100% { opacity: 1; } }
+  @keyframes unladen { 0% { opacity: 0; } 51% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  /* after: the orders run along by themselves, and so does what's behind the screens */
+  .flows, .wired { animation: flows 3.6s linear infinite var(--play); }
+  .flows--in { animation-name: flows-in; }
+  .flows--out { animation-name: flows-out; }
+  .wired { animation-name: wired; }
+  .plan .talks { animation: phones 9s ease-in-out infinite var(--play); }
+  @keyframes flows { to { transform: translate(66px, 33px); } }
+  @keyframes flows-in { 0% { opacity: 0; transform: translate(-66px, -33px); } 48% { opacity: 0; } 58% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+  @keyframes flows-out { 0%, 12% { opacity: 1; } 34% { opacity: 0; } 100% { opacity: 0; transform: translate(66px, 33px); } }
+  @keyframes wired { to { transform: translateX(66px); } }
+  @keyframes phones { 0%, 100% { transform: rotate(-128deg); } 30% { transform: rotate(-134deg); } 60% { transform: rotate(-126deg); } }
+  /* words in a picture are never under 11px: the names need a wide drawing, the three answers get larger in a small one */
+  @container (inline-size < 28rem) { .plan__name { display: none; } .plan__word text { font-size: 16px; } }
+  @container (inline-size >= 44rem) { .works__view .plan { inline-size: 100%; } }
+
+  /* a key that is part of the text */
+  .legend--text { gap: .5rem; margin-block-start: .75rem; font-size: inherit; line-height: inherit; }
+  .legend--text > li::before { margin-block-start: .45rem; }
+
+  /* ---------- AI adoption ---------- */
+  /* two bars on one scale, in the colours of the two halves below */
+  .versus figcaption { max-inline-size: 34rem; }
+  .versus dl { display: grid; gap: 1rem; margin-block: 1.25rem; }
+  .versus dd { display: flex; align-items: center; gap: .75rem; margin-block-start: .375rem; font-size: var(--t-lead); line-height: 1; white-space: nowrap; }
+  .versus dd::before { content: ""; flex: none; inline-size: calc((100% - 7rem) * var(--v)); block-size: 1.5rem; background: var(--key); }
+
+  /* the blueprint for one job. What the AI does is on one half, what people have decided on the other, and each half has
+     its part of a plus cut out of the edge. They close up while the sheet comes into view. The first half runs a pixel
+     under the second, or a hairline shows between them on some screens */
+  .blueprint { margin-block: var(--s-4) var(--s-6); }
+  .blueprint__half { --arm: 1.375rem; --thin: 2px; padding: 1.75rem 1.25rem 2.25rem; background: var(--blue); color: var(--white); }
+  .blueprint__half h3 { font-size: var(--t-head); font-weight: 300; line-height: 1.17; }
+  .blueprint__half dl { margin-block-start: 1.25rem; }
+  .blueprint__half dl > div { padding-block: .875rem; border-block-start: 1px solid rgb(255 255 255 / .45); }
+  .blueprint__half dt { font-size: var(--t-xs); font-weight: 600; }
+  .blueprint__half dd { margin-block-start: .125rem; font-size: var(--t-lead); line-height: 1.4; }
+  .blueprint__half:first-child { --seam: calc(100% - 1px); margin-block-end: -1px; clip-path: polygon(0 0, 100% 0, 100% 100%,
+    calc(50% + var(--arm)) 100%, calc(50% + var(--arm)) calc(var(--seam) - var(--thin)), calc(50% + var(--thin)) calc(var(--seam) - var(--thin)), calc(50% + var(--thin)) calc(var(--seam) - var(--arm)),
+    calc(50% - var(--thin)) calc(var(--seam) - var(--arm)), calc(50% - var(--thin)) calc(var(--seam) - var(--thin)), calc(50% - var(--arm)) calc(var(--seam) - var(--thin)), calc(50% - var(--arm)) 100%, 0 100%); }
+  .blueprint__half:last-child { background: #7A35A6; padding-block-start: 2.5rem; clip-path: polygon(0 0,
+    calc(50% - var(--arm)) 0, calc(50% - var(--arm)) var(--thin), calc(50% - var(--thin)) var(--thin), calc(50% - var(--thin)) var(--arm),
+    calc(50% + var(--thin)) var(--arm), calc(50% + var(--thin)) var(--thin), calc(50% + var(--arm)) var(--thin), calc(50% + var(--arm)) 0, 100% 0, 100% 100%, 0 100%); }
+  .blueprint figcaption { max-inline-size: none; margin-block-start: 1rem; }
+  @container (inline-size >= 44rem) {
+    .blueprint__halves { display: grid; grid-template: repeat(5, auto) / repeat(2, minmax(0, 1fr)); }
+    .blueprint__half { --y: calc(2.25rem + var(--t-head) * .6); display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; padding: 2.25rem 2.75rem 1.5rem 2rem; }
+    .blueprint__half dl { display: grid; grid-row: 2 / -1; grid-template-rows: subgrid; margin-block-start: 1.75rem; }
+    .blueprint__half:first-child { margin-block-end: 0; margin-inline-end: -1px; clip-path: polygon(0 0, 100% 0,
+      100% calc(var(--y) - var(--arm)), calc(var(--seam) - var(--thin)) calc(var(--y) - var(--arm)), calc(var(--seam) - var(--thin)) calc(var(--y) - var(--thin)), calc(var(--seam) - var(--arm)) calc(var(--y) - var(--thin)),
+      calc(var(--seam) - var(--arm)) calc(var(--y) + var(--thin)), calc(var(--seam) - var(--thin)) calc(var(--y) + var(--thin)), calc(var(--seam) - var(--thin)) calc(var(--y) + var(--arm)), 100% calc(var(--y) + var(--arm)), 100% 100%, 0 100%); }
+    .blueprint__half:last-child { --away: 4rem; padding-block-start: 2.25rem; padding-inline: 2.75rem 2rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%,
+      0 calc(var(--y) + var(--arm)), var(--thin) calc(var(--y) + var(--arm)), var(--thin) calc(var(--y) + var(--thin)), var(--arm) calc(var(--y) + var(--thin)),
+      var(--arm) calc(var(--y) - var(--thin)), var(--thin) calc(var(--y) - var(--thin)), var(--thin) calc(var(--y) - var(--arm)), 0 calc(var(--y) - var(--arm))); }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) { .blueprint__half { animation: closes cubic-bezier(.3, 0, .3, 1) both; animation-timeline: view(); animation-range: entry 20% cover 34%; } }
+    }
+  }
+  @container (inline-size >= 62rem) {
+    .blueprint__half { --arm: 1.75rem; --thin: 2.5px; padding: 2.25rem 3.5rem 1.5rem 2.5rem; }
+    .blueprint__half:last-child { padding-inline: 3.5rem 2.5rem; }
+    .blueprint__half dl > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.25rem; align-items: baseline; padding-block: 1.125rem; }
+    .blueprint__half dd { margin: 0; }
+  }
+  @keyframes closes { from { transform: translateX(var(--away, -4rem)); } }
+
+  /* numbered stages in place of the line drawings */
+  .statement:has(+ .blueprint) { max-inline-size: 50rem; }
+  .statement + .trades { margin-block-start: var(--s-4); }
+  .trades--count { counter-reset: stage; }
+  .trades--count > li { counter-increment: stage; grid-template-columns: 1.75rem 1fr; column-gap: .5rem; }
+  .trades--count > li::before { content: counter(stage); grid-row: span 2; font-size: var(--t-large); font-weight: 300; line-height: 1; color: var(--blue); }
+  .trades--count > li > * { grid-column: 2; }
+  .trades--count h4 { margin-block-end: .25rem; font-size: var(--t-title); font-weight: 400; line-height: 1.32; }
+  @container (inline-size >= 62rem) { .trades--count > li::before { margin-block-end: 1.25rem; } }
+
+  /* ---------- hospitals: what we look at, in this order ---------- */
   .order-of-work { counter-reset: step; }
   .order-of-work > li { counter-increment: step; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: .5rem 0; padding-block: var(--s-4); border-block-start: 1px solid var(--line); }
   .order-of-work > li:first-child { padding-block-start: 0; border: 0; }

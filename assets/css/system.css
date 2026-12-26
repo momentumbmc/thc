@@ -217,6 +217,7 @@
   .title { font-size: var(--t-title); line-height: 1.32; font-weight: 400; }
   .small { font-size: var(--t-xs); line-height: 1.45; }
   .nb { white-space: nowrap; }
+  .sentence { display: inline-block; } /* a sentence in a headline that isn’t split while there is room for it on a line of its own */
 
   /* A source always sits beside its fact. */
   .source { max-inline-size: 33rem; font-size: var(--t-xs); line-height: 1.45; color: var(--text-soft); }
@@ -275,7 +276,7 @@
   .folds h3 button::before, .folds h3 button::after { display: none; }
   .morning { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
-  .tile, .slides, .art, .street { break-inside: avoid; }
+  .leadspace, .tile, .slides, .art, .street, .versus, .blueprint__half, .works__list > li, .trades > li { break-inside: avoid; }
   /* small enough to stay on one sheet with its headline */
   .slides { --size: 2.75rem; }
   .slides__cards { grid-template-columns: repeat(auto-fill, minmax(max(8.5rem, 21%), 1fr)); gap: .75rem; }

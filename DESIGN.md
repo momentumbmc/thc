@@ -11,6 +11,8 @@ Mid-sized and larger companies, technology firms, startups, and hospitals and he
 - Examples come from factories, software teams, warehouses, building sites, campuses and hospitals. No shops, hotels or restaurants as customers, and nothing that only fits a family firm.
 - The sample figures belong to one company with a turnover of about ₹190 crore: ₹28 crore in salaries, 96 machines under contract, 450 paid users of one piece of software. Keep a new sample in proportion, and mark it as a sample.
 - Pictures from home stay, like the pressure cooker, the roof in the monsoon and the dinner table. They explain an idea and say nothing about the size of the customer.
+- Software is bought for one main job and does it. What gets lost is the work between two programs, because nobody planned it. Don't write that software lies unused.
+- AI is a tool without a job of its own. What's missing is the strategy, so the page talks about vacancies, job descriptions and probation.
 
 ## Where things are
 
@@ -42,7 +44,7 @@ The header, menus, footer and icons are written out in every page, so a change t
 
 Amber always means a loss. If it turns up as decoration, the drawings stop making sense.
 
-Three colours live outside the table: `#7A35A6` is the purple card and the purple door on the home page, dark enough for white words. `#FFDB91` marks a line on a paper, and `#1B3F8F` is the ink of the signatures.
+Three colours live outside the table: `#7A35A6` is the purple card and the purple door on the home page and the people's half of the AI blueprint, dark enough for white words. `#FFDB91` marks a line on a paper, and `#1B3F8F` is the ink of the signatures.
 
 ## Type
 
@@ -87,6 +89,7 @@ There's a dot in the middle of every cell, and each shape covers whole cells. Ke
 - At most one or two things move as you scroll.
 - On a phone a picture is only as tall as it has to be, with the words right under it and one thing moving in it. If a page gets long there, cut the picture and leave the words.
 - At the top of a page, `--room` is the part of the photo that stays clear of the words on a phone and `--foot` is the empty foreground cut off below it. Both belong to the photo, so set them again when you change it.
+- Growth, technology and AI is three services on one page. The second and the third open with a photo of their own, like the top of a page. `.leadspace--hung` is for a photo of something that hangs: on a phone it comes out from under the button and not from an edge.
 
 ## Monday morning
 
@@ -100,11 +103,17 @@ Four doors on the home page, one for each kind of reader. The section before it 
 
 A photo lies in `.live__plate`, and everything that moves in it is placed in pixels of the photo, 800 by 1192. `--zoom` and `--at` set how near the camera stands. In a frame wider than it is tall, on phones and in an opened card, `--look-x` and `--look-y` name the point that sits in the middle.
 
+AI adoption is the ninth card. From 62rem up it runs across the whole row, with its words on the dark side of the photo and all of them there from the start. That's why its photo is a wide one, 1840 by 840. In every other frame you see the part around the staff card.
+
 While the cards are swiped, the photo is on top and all of the words stand below it. In a row of four the photo fills the card and the text comes when you point at it.
 
 ## Block drawings
 
 Every place and thing is built from blocks seen from the same corner, two steps across for one step down. The top face is the lightest and the right one the darkest. White and pale blue make the setting, blue the business, purple the one thing you should look at, amber the loss and green the repair. People are small and plain.
+
+The room on Growth, technology and AI is one drawing in four states: `follow`, `draw`, `choose` and `install`. The step you're reading puts its name in `data-on` on the box around the drawing, and `pages.css` shows and hides the parts. `data-steps` names the state it starts in, and that one has to make sense on paper too.
+
+The AI blueprint under it is type on two coloured halves. Each half has its part of a plus cut out of the edge, and from 44rem up they slide together as the sheet comes into view.
 
 ## The closing band
 
@@ -125,7 +134,7 @@ One soft shadow, `--lift`, for things that float above the page.
 - On wide screens both rows of the header stay on top, and the name closes up in the first one. `--bars` is the room they take. Whatever waits near the top, and every jump to a section, counts from it. Phones and tablets have one row and the tab bar.
 - The hero tells one 20 second story, round and round. A leak shows up in the chart, the rocket burns amber until it's closed, then profit climbs and the rocket takes off.
 - From 44rem up, "What changes once the leak is closed" waits near the top while its four cards come up to it, then they move on together. The cards never cover the words. `--stop` is where the headline waits, and `--from` is how far below its place each card starts.
-- Whatever moves could move like that in a room. Hot tea steams and a cooker in a shop doesn't. A tag turns on its string, a page lifts in a draught, and somebody in the back row holds a laser pointer.
+- Whatever moves could move like that in a room. Hot tea steams and a cooker in a shop doesn't. A tag turns on its string, a page lifts in a draught, a staff card swings on its strap, the lamp on an overloaded extension board flickers, and somebody in the back row holds a laser pointer.
 - Every drawing keeps moving, and nobody should see it start again. A part turns, moves on by exactly one repeat, or goes there and back. Give the parts different speeds, so the picture as a whole never looks the same twice.
 - Put `data-scene` on the box around a drawing and end each `animation` with `var(--play)`. `site.js` then runs it while it's on screen, rests it when it isn't, and stops all of them with the page's one pause button. Behind a closed door of Monday morning a drawing rests too.
 - In an endless loop only `transform` and `opacity` change, and the moving parts come last in the SVG, so everything that stands still stays one picture. That's what keeps older phones smooth.
@@ -146,7 +155,8 @@ Card pictures are everyday Indian objects on a plain coloured backdrop, lit blue
 | `card-…-plain.webp` | 800 × 1192 | Cards. The cooker without its tag, the pot without the splash and the tumblers without the string, because the page draws those itself |
 | `steam-1.webp`, `steam-2.webp` | 256 × 512 | Cards, two veils of steam that repeat from top to bottom |
 | `splash.webp` | 380 × 190 | The Growth card, where the drop lands |
-| `wide-….webp` | 1840 × 840 | Page tops on wide screens |
+| `wide-….webp` | 1840 × 840 | Page tops on wide screens, and the openings of Technology implementation and AI adoption |
+| `wide-ai-plain.webp`, `ai-tag.webp` | 1840 × 840, 440 × 840 cut out | The AI adoption card: the wall, and the staff card with its strap and shadow, which swings |
 | `chair-….webp` | 388 × 664, on white | Not in use. Home had four chairs where Monday morning is now |
 | `dinner-table.webp` | 1200 × 896 | About |
 | `share.jpg` | 1200 × 630 | Shown when a link is shared |

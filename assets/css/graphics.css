@@ -463,7 +463,7 @@
      and only what would move in the room: tea steams, a page
      lifts in the draught, a drop falls. The photo is cut a hair
      larger than its frame. Positions are pixels of the photo,
-     800 by 1192.
+     800 by 1192. The staff card has a wide one, see below.
      ========================================================== */
   .live { overflow: hidden; container: art / size; }
   .live__plate { position: absolute; inset-block-end: -1px; inset-inline-start: 50%; inline-size: max(100cqi, 67.12cqb + 2px); aspect-ratio: 800 / 1192; translate: -50% 0; container-type: inline-size; transform: scale(var(--zoom, 1)); transform-origin: var(--at, 50% 100%); }
@@ -475,7 +475,7 @@
   .live--costs { --zoom: 1.08; --at: 40% 100%; }
   .live--people { --zoom: 1.1; --at: 62% 84%; }
   .live--growth { --zoom: 1.24; --at: 22% 92%; }
-  .live--technology { --zoom: 1.12; --at: 58% 88%; }
+  .live--technology { --zoom: 1.1; --at: 46% 78%; }
   /* in a frame wider than it is tall, the point --look sits in the middle and the photo is --near times as wide as the frame. Its foot never comes up into view */
   @container art (aspect-ratio > 1) {
     .live__plate { --tall: calc(var(--near, 1) * 149cqi); inset: 50% auto auto 50%; inline-size: calc(var(--near, 1) * 100cqi); transform: none; translate: calc(var(--look-x, 400) / -8 * 1%) calc(-1 * min(var(--look-y, 850) / 1192 * var(--tall), var(--tall) - 50cqb)); }
@@ -485,9 +485,9 @@
   .live--humetrics { --look-y: 740; }
   .live--engineer { --near: 1.3; --look-x: 420; --look-y: 730; }
   .live--growth { --near: 1.1; --look-x: 366; }
-  .live--technology { --look-y: 830; }
+  .live--technology { --near: 1.12; --look-x: 412; --look-y: 772; }
 
-  /* --- partner and technology: hot tea. Two veils climb at different speeds, each by exactly one repeat --- */
+  /* --- partner: hot tea. Two veils climb at different speeds, each by exactly one repeat --- */
   .steam { overflow: hidden; opacity: var(--o); -webkit-mask-image: radial-gradient(50% 50% at 50% 58%, #000 10%, transparent); mask-image: radial-gradient(50% 50% at 50% 58%, #000 10%, transparent); }
   .steam::before, .steam::after { content: ""; position: absolute; inset: 0 0 auto; aspect-ratio: 1 / 6; background: url(../img/steam-1.webp) 50% 0 / 100% auto; animation: climbs var(--t) calc(var(--n) * -2.3s) linear infinite var(--play); }
   .steam::after { inset-inline: -12%; background-image: url(../img/steam-2.webp); opacity: .7; animation-duration: calc(var(--t) * 1.55); }
@@ -557,6 +557,24 @@
   @keyframes leak-falls { 0%, 8% { opacity: 0; transform: translateY(-246px); animation-timing-function: cubic-bezier(.4, .22, .85, .72); } 11% { opacity: 1; } 25% { opacity: 1; transform: none; } 25.1%, 100% { opacity: 0; transform: none; } }
   @keyframes leak-splash { 0%, 25% { opacity: 0; transform: scaleY(.35); } 28.5%, 34% { opacity: 1; transform: none; } 47%, 100% { opacity: 0; transform: scaleY(.75); } }
   @keyframes leak-rings { 0% { opacity: 0; transform: scale(.12); } 6% { opacity: .9; } 63%, 100% { opacity: 0; transform: none; } }
+
+  /* --- technology: the lamp on the overloaded board flickers. A glow lies over it, and a dark cap for the moments when it's out --- */
+  .neon { background: radial-gradient(closest-side, rgb(255 176 40 / .85), rgb(255 150 20 / .32) 45%, transparent); mix-blend-mode: screen; animation: neon 5.6s step-end infinite var(--play); }
+  .neon + .neon { background: radial-gradient(closest-side, rgb(74 38 52 / .88) 62%, transparent); mix-blend-mode: normal; opacity: 0; animation-name: neon-out; }
+  @keyframes neon { 0%, 100% { opacity: 1; } 38% { opacity: .2; } 40% { opacity: .9; } 48% { opacity: 0; } 55% { opacity: 1; } 81% { opacity: .35; } 83.5% { opacity: 1; } }
+  @keyframes neon-out { 0%, 100% { opacity: 0; } 38% { opacity: .7; } 40% { opacity: 0; } 48% { opacity: 1; } 55% { opacity: 0; } 81% { opacity: .5; } 83.5% { opacity: 0; } }
+
+  /* --- AI: the staff card swings on its strap. It hangs from a point far above the picture, and its shadow on the wall goes with it. The photo is 1840 by 840
+         because on Home this card runs across the whole row; strap and card lie at 1135 from the left --- */
+  .live--ai .live__plate { --zoom: 1.03; --at: 70.5% 100%; aspect-ratio: 1840 / 840; inline-size: max(100cqi, 219.05cqb + 2px); translate: -70.5% 0; }
+  .live__plate > .badge { inset: 0 auto auto 61.685%; inline-size: 23.913%; transform-origin: 37.5% -59.5%; animation: badge-swings 4.7s ease-in-out infinite alternate var(--play); }
+  @keyframes badge-swings { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+  @container art (aspect-ratio > 1) {
+    .live--ai .live__plate { --near: 2.3; --tall: calc(var(--near) * 45.65cqi); inline-size: calc(var(--near) * 100cqi); translate: -70.5% calc(-1 * min(.553 * var(--tall), var(--tall) - 50cqb)); }
+  }
+  @container art (inline-size >= 60rem) {
+    .live--ai .live__plate { inset: auto 0 0 auto; inline-size: max(86cqi, 232cqb); translate: none; transform: none; -webkit-mask: linear-gradient(90deg, transparent, #000 14%); mask: linear-gradient(90deg, transparent, #000 14%); }
+  }
 
   /* ==========================================================
      THREE PAPERS from somebody's desk, cut off by the edge of

@@ -185,6 +185,7 @@
   /* ---------- a drawing that follows the text beside it ---------- */
   $$("[data-steps]").forEach(box => {
     const view = $(".works__view", box);
+    if (box.dataset.steps) view.dataset.on = box.dataset.steps;
     $$("[data-step]", box).forEach(step => {
       const show = () => { view.dataset.on = step.dataset.step; };
       watch(step, on => on && show(), { rootMargin: "-55% 0px -40% 0px" });

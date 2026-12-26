@@ -91,7 +91,7 @@
   }
   .localnav__cta:hover { background: var(--blue-hover); }
   .localnav__cta:focus-visible { outline-color: var(--white); outline-offset: -6px; }
-  @media (68rem <= width < 79rem) { .localnav ul { gap: 1rem; } .localnav li a { font-size: .8125rem; } }
+  @media (68rem <= width < 80rem) { .localnav ul { gap: 1rem; } .localnav li a { font-size: .8125rem; } }
   @media (68rem <= width < 73rem) { .localnav ul { gap: .75rem; } .localnav__cta .i { display: none; } }
 
   @media (width >= 68rem) {
@@ -275,6 +275,7 @@
   .leadspace .lead { max-inline-size: 34rem; }
   .leadspace .cluster { margin-block-start: 1.75rem; }
   .leadspace .small { margin-block-start: 1rem; }
+  .leadspace .small a { padding-block: .7rem; }
   @media (37.5rem <= width < 62rem) {
     .leadspace__copy { padding-block-end: 25rem; }
     .leadspace__art img { block-size: 26rem; object-fit: cover; object-position: 100% 100%; }
@@ -287,6 +288,17 @@
     .leadspace__art img { block-size: 100%; object-fit: cover; object-position: 100% 100%; -webkit-mask: none; mask: none; }
     .leadspace__art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 12 40 / var(--shade)), rgb(0 12 40 / calc(var(--shade) * .8)) 34%, transparent 60%); }
   }
+
+  /* a picture that hangs down from above. On a phone the button covers the place where it begins, and --top is the colour of its wall; from tablets up
+     the words stand beside it */
+  .leadspace--hung .leadspace__art img { -webkit-mask: linear-gradient(transparent 38%, #000 42%); mask: linear-gradient(transparent 38%, #000 42%); }
+  @media (width < 62rem) { .leadspace--hung .crumbs { color: inherit; } }
+  @media (37.5rem <= width < 62rem) {
+    .leadspace--hung .leadspace__copy { max-inline-size: 57%; padding-block-end: 3rem; }
+    .leadspace--hung .leadspace__art img { block-size: 100%; object-position: 57% 0; -webkit-mask: none; mask: none; }
+    .leadspace--hung .cluster .btn { inline-size: auto; }
+  }
+  @media (width >= 62rem) { .leadspace--hung .leadspace__art img { -webkit-mask: none; mask: none; } }
 
   /* light version, with a drawing in place of the picture */
   .openspace { background: var(--pale); overflow: clip; }
@@ -351,6 +363,7 @@
   }
   /* each photo runs out into a ground of its own colour */
   .card:is([data-icon="partner"], [data-icon="technology"]) { --ground: #2A1257; }
+  .card[data-icon="ai"] { --ground: #0F3F86; }
   .card:is([data-icon="engineer"], [data-icon="costs"]) { --ground: #0B2A47; }
   .card[data-icon="people"] { --ground: #0B4FB0; }
   .card__art { position: relative; flex: none; block-size: 11.5rem; margin: 0 -1.25rem 1.125rem; }
@@ -382,6 +395,17 @@
       .card:is(:hover, :has(:focus-visible)) :is(.card__text, .card__open > *) { opacity: 1; translate: 0 0; }
     }
     @media (hover: none) { .card__text { position: absolute; inset-inline: 0; pointer-events: none; } }
+
+    /* the ninth one runs across the row. There's room beside the photo, so all its words are there from the start */
+    .card--wide { grid-column: 1 / -1; aspect-ratio: auto; min-block-size: 25rem; background: #050F26; }
+    .card--wide .card__title { max-inline-size: 19em; font-size: var(--t-large); font-weight: 300; line-height: 1.25; text-wrap: balance; }
+    .card--wide .card__text { position: static; max-inline-size: 28rem; font-size: 1rem; }
+    .card--wide .card__open { align-self: flex-start; margin-inline-end: 0; }
+    .card--wide:is(.card, :hover) :is(.card__text, .card__open > *) { opacity: 1; translate: none; }
+    @media (hover: hover) and (pointer: fine) {
+      .card--wide:is(:hover, :has(:focus-visible)) { scale: 1.012; }
+      .card--wide:is(:hover, :has(:focus-visible)) .card__art { opacity: 1; }
+    }
   }
 
   .rail-dots { display: flex; justify-content: center; gap: .5rem; margin-block-start: 1.25rem; }
@@ -700,7 +724,7 @@
   .footer address a { color: var(--white); }
   .footer__legal { display: grid; gap: .5rem 2rem; margin-block-start: var(--s-5); padding-block-start: 1.5rem; border-block-start: 1px solid var(--line); font-size: .8125rem; color: var(--text-soft); }
   .footer__legal p { max-inline-size: none; }
-  @container (inline-size >= 20rem) { .footer__cols { grid-template-columns: 1fr 1fr; } .footer__cols > div { grid-column: 1 / -1; } }
+  @container (inline-size >= 20rem) { .footer__cols { grid-template-columns: minmax(11.5rem, 1fr) minmax(0, 1fr); } .footer__cols > div { grid-column: 1 / -1; } }
   @container (inline-size >= 44rem) { .footer__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } .footer__cols > :last-child { grid-column: auto; } }
   @container (inline-size >= 62rem) {
     .footer__cols { grid-template-columns: repeat(4, minmax(0, 1fr)); }

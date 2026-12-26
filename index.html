@@ -66,6 +66,7 @@ addEventListener('pagereveal', function (e) {
   <symbol id="p-people" viewBox="0 0 64 64"><path d="m7 21 15 4v14L7 43a14 14 0 0 1 0-22zM57 21l-15 4v14l15 4a14 14 0 0 0 0-22zM22 32c3 0 3.5 4 7 4M42 32c-3 0-3.5 4-6 4"/><circle cx="32.5" cy="36" r="3.25" fill="#FCA701" stroke="none"/></symbol>
   <symbol id="p-growth" viewBox="0 0 64 64"><path d="M7 31 32 11l25 20M13 26.5V54h38V26.5M27 54V44h10v10"/><path d="m39 16.7-3 4.3 4 2.5-2 3.5"/><circle cx="38" cy="34" r="3.25" fill="#FCA701" stroke="none"/></symbol>
   <symbol id="p-technology" viewBox="0 0 64 64"><path d="M13 15a3 3 0 0 1 3-3h32a3 3 0 0 1 3 3v26H13zM7 46h50l-2.5 5a2.5 2.5 0 0 1-2.2 1.4H11.7A2.5 2.5 0 0 1 9.5 51zM20 21h12M20 28h18M20 35h9"/><circle cx="44" cy="20" r="3.25" fill="#FCA701" stroke="none"/></symbol>
+<symbol id="p-ai" viewBox="0 0 64 64"><path d="M20 7l7.5 11M44 7l-7.5 11M28 18h8v7h-8zM18 22h10M36 22h10a3 3 0 0 1 3 3v29a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V25a3 3 0 0 1 3-3M20.5 43.500c0-3.600 2.500-6 5.500-6s5.500 2.400 5.500 6M37 33.500h6M37 40h6M21 50h22"/><circle cx="26" cy="33" r="3.25" fill="#FCA701" stroke="none"/></symbol>
   <symbol id="p-factory" viewBox="0 0 64 64"><path d="M8 55V29l13 8v-8l13 8v-8l10 6.2L46 11h7l3 44zM45 18h8.7"/><path d="M8 55h48M15 45h5M25 45h5"/><circle cx="39" cy="45.5" r="3.25" fill="#FCA701" stroke="none"/></symbol>
   <symbol id="p-code" viewBox="0 0 64 64"><path d="M7 15a3 3 0 0 1 3-3h44a3 3 0 0 1 3 3v34a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3zM7 21.5h50M12.5 16.8h.1M17 16.8h.1M21.5 16.8h.1M24 29.5 16.5 37l7.5 7.5M40 29.5l7.5 7.5-7.5 7.5"/><circle cx="32" cy="37" r="3.25" fill="#FCA701" stroke="none"/></symbol>
   <symbol id="p-startup" viewBox="0 0 64 64"><path d="M32 7c7 5.5 10.5 13 10.5 22v14h-21V29C21.5 20 25 12.5 32 7zM21.5 31.5 13 39.5v11l8.5-5M42.5 31.5l8.5 8v11l-8.5-5M24.5 15.5h15M27 48v4M32 48v9M37 48v4"/><circle cx="32" cy="26.5" r="3.25" fill="#FCA701" stroke="none"/></symbol>
@@ -108,7 +109,7 @@ addEventListener('pagereveal', function (e) {
       <li><a href="engineer-at-your-side.html">Engineer At Your Side</a></li>
       <li><a href="costs-and-buying.html">Costs and buying</a></li>
       <li><a href="people-and-training.html">People and training</a></li>
-      <li><a href="growth-and-technology.html">Growth and technology</a></li>
+      <li><a href="growth-and-technology.html">Growth, technology and AI</a></li>
       <li><a href="hospitals.html">Hospitals</a></li>
     </ul>
     <a class="localnav__cta" href="https://zcal.co/happinesscompany/client" target="_blank" rel="noopener">Book a session <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -592,15 +593,28 @@ addEventListener('pagereveal', function (e) {
       <article class="card" data-card data-icon="technology">
         <div class="card__art live live--technology" data-scene>
           <div class="live__plate">
-            <img src="assets/img/card-technology.webp" width="800" height="1192" alt="A closed laptop used as a tray for a notebook and a glass of tea" loading="lazy">
-            <i class="steam" style="--x:450;--y:370;--w:190;--h:350;--n:2;--t:9.5s;--o:.5"></i>
+            <img src="assets/img/card-technology.webp" width="800" height="1192" alt="A white extension board with every socket taken, a second adaptor stacked on it and cables running off on all sides" loading="lazy">
+            <i class="neon" style="--x:404;--y:738;--w:110;--h:84"></i><i class="neon" style="--x:443;--y:769;--w:32;--h:22"></i>
           </div>
         </div>
-        <p class="card__label">Technology</p>
-        <h3 class="card__title">You bought the software in April. By August everybody was back on Excel and WhatsApp.</h3>
-        <p class="card__text">We look at the need first, then the tool, then the people who’ll use it every day.</p>
+        <p class="card__label">Technology implementation</p>
+        <h3 class="card__title">When nobody plans the plug points, the house runs on extension boards.</h3>
+        <p class="card__text">We draw your exact workflow first. Then you buy or build the software that fits it.</p>
         <a class="card__open" href="growth-and-technology.html#technology"><span>Expand</span> <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></a>
-        <div class="card__full"><p>The software may well have been good. But nobody stopped to ask whether it was a software problem in the first place, and nobody asked the people who’d have to type into it.</p><p>We look at the need first, then the tool, then the people who’ll use it every day. Sometimes all you need is a new rule, which costs nothing. If you do need software or AI, we stay until it’s part of the working day.</p><p><a class="btn" href="growth-and-technology.html#technology">Check a tool before I buy it</a></p></div>
+        <div class="card__full"><p>Software comes into a company the same way. Accounts buys a package for accounts, sales buys one for sales, and each does the job it was bought for. What nobody drew is how an order gets from one to the next, so your people carry it across.</p><p>We start as your UX designer and your software engineer, and put your exact workflow on paper. Every step on that blueprint is marked keep, buy or build. Only then does anybody talk to a vendor.</p><p><a class="btn" href="growth-and-technology.html#technology">Plan my workflow first</a></p></div>
+      </article>
+      <article class="card card--wide" data-card data-icon="ai">
+        <div class="card__art live live--ai" data-scene>
+          <div class="live__plate">
+            <img src="assets/img/wide-ai-plain.webp" width="1840" height="840" alt="A staff card on a violet strap. The name on it is AI and the login is active. The lines for its job and for the person it reports to are empty." loading="lazy">
+            <img class="badge" src="assets/img/ai-tag.webp" width="440" height="840" alt="" loading="lazy">
+          </div>
+        </div>
+        <p class="card__label">AI adoption</p>
+        <h3 class="card__title">Everyone you hire gets a job description. Your AI got a login.</h3>
+        <p class="card__text">One sheet says what the AI does and what your people have decided, before anything is switched on.</p>
+        <a class="card__open" href="growth-and-technology.html#ai"><span>Expand</span> <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></a>
+        <div class="card__full"><p>Payroll software knows its job the day you install it. AI can do a thousand jobs and waits to be told which one. So it gets connected to everything, and ends up writing emails.</p><p>What’s missing is the strategy. Before anything is switched on we join two halves on one sheet: Applied AI, which is the work the AI does, and Human Strategic Clarity, which is what your people have decided. Then it starts with one job, on probation, like anybody else you’d take on.</p><p><a class="btn" href="growth-and-technology.html#ai">Give my AI a proper job</a></p></div>
       </article>
 
     </div>
@@ -616,7 +630,7 @@ addEventListener('pagereveal', function (e) {
     <ul class="trades nav-list" data-fold>
       <li><svg class="pict" aria-hidden="true"><use href="#p-factory"/></svg><h3>Manufacturing</h3><div class="fold" id="trade-1"><p class="soft">The line stopped for forty minutes and the report calls it a “minor stoppage”. Add up a month of those on every line, plus the rework and the spare part somebody bought in a hurry, and it’s a number worth calling a meeting for.</p></div></li>
       <li><svg class="pict" aria-hidden="true"><use href="#p-code"/></svg><h3>Technology and IT services</h3><div class="fold" id="trade-2"><p class="soft">Everybody is busy, and nobody can tell you how much of it was billed. The cloud bill is higher than last month, and nobody can tell you why either.</p></div></li>
-      <li><svg class="pict" aria-hidden="true"><use href="#p-startup"/></svg><h3>Startups</h3><div class="fold" id="trade-3"><p class="soft">You raised the money to grow faster. Some of it is going on tools nobody opens, hires made in a hurry and customers who cost more than they bring in.</p></div></li>
+      <li><svg class="pict" aria-hidden="true"><use href="#p-startup"/></svg><h3>Startups</h3><div class="fold" id="trade-3"><p class="soft">You raised the money to grow faster. Some of it is going on a separate tool for every team, hires made in a hurry and customers who cost more than they bring in.</p></div></li>
       <li><svg class="pict" aria-hidden="true"><use href="#p-truck"/></svg><h3>Distribution and retail chains</h3><div class="fold" id="trade-4"><p class="soft">The warehouse is full but the bank account isn’t. Slow stock, easy credit and orders placed out of habit can hold more of your money than your best-selling line does.</p></div></li>
       <li><svg class="pict" aria-hidden="true"><use href="#p-site"/></svg><h3>Construction and infrastructure</h3><div class="fold" id="trade-5"><p class="soft">The steel is late, so three hundred people are standing around on site and you’re paying all of them.</p></div></li>
       <li><svg class="pict" aria-hidden="true"><use href="#p-school"/></svg><h3>Education groups</h3><div class="fold" id="trade-6"><p class="soft">Admissions are steady, but maintenance, transport and yearly contracts keep going up on every campus, and there’s only so much you can raise the fee.</p></div></li>
@@ -670,7 +684,7 @@ addEventListener('pagereveal', function (e) {
       </div>
       <div class="papers" aria-hidden="true">
           <div class="paper" style="--n:0"><p class="paper__head"><b>Electricity bill</b><span>Sample</span></p><table><tr><td>Day units</td><td>2,14,600</td></tr><tr class="hot"><td>Night units, 10 to 6</td><td>1,52,300</td></tr><tr><td>Energy charge</td><td>₹27,88,440</td></tr><tr><td>Fixed charge</td><td>₹4,06,000</td></tr><tr><td><b>Amount due</b></td><td><b>₹31,94,440</b></td></tr></table><p>Pay by the 15th to avoid a surcharge.</p></div>
-          <div class="paper" style="--n:1"><p class="paper__head"><b>Software renewal</b><span>Sample</span></p><table><tr><td>Users paid for</td><td>450</td></tr><tr class="hot"><td>Logged in last month</td><td>71</td></tr><tr><td>Yearly charge</td><td>₹81,00,000</td></tr><tr><td>Due on</td><td>1 April</td></tr></table><p>Please renew before the due date to keep your data.</p></div>
+          <div class="paper" style="--n:1"><p class="paper__head"><b>Software renewal</b><span>Sample</span></p><table><tr><td>Users</td><td>450</td></tr><tr><td>Last year</td><td>₹67,50,000</td></tr><tr class="hot"><td>This year</td><td>₹81,00,000</td></tr><tr><td>Due on</td><td>1 April</td></tr></table><p>Please renew before the due date to keep your data.</p></div>
           <div class="paper" style="--n:2"><p class="paper__head"><b>Resignation</b><span>Sample</span></p><p>To the Managing Director</p><p>Respected Sir or Madam,</p><p>After nine years in production planning, I am writing to resign. My last working day will be 31 March.</p><p><mark>I did raise the matter of the evening shift in June.</mark></p><p>I am grateful for everything I have learned here.</p><p>Yours faithfully,</p><svg viewBox="0 0 120 40"><path d="M4 28c8-14 16-24 21-20 6 5-12 24-6 25 7 1 11-18 18-17 5 1-3 14 3 14 7 0 9-13 15-12 4 1 0 11 5 11 6 0 8-9 14-8 5 1 6 8 40 3"/></svg></div>
         </div>
     </div>
@@ -693,7 +707,7 @@ addEventListener('pagereveal', function (e) {
           <li><a href="engineer-at-your-side.html">Engineer At Your Side</a></li>
           <li><a href="costs-and-buying.html">Costs and buying</a></li>
           <li><a href="people-and-training.html">People and training</a></li>
-          <li><a href="growth-and-technology.html">Growth and technology</a></li>
+          <li><a href="growth-and-technology.html">Growth, technology and AI</a></li>
         </ul>
       </nav>
       <nav aria-labelledby="foot-company">
@@ -741,7 +755,8 @@ addEventListener('pagereveal', function (e) {
     <a href="costs-and-buying.html"><svg class="pict" aria-hidden="true"><use href="#p-costs"/></svg><b>Costs and buying</b><small>Repeat orders, contracts and prices</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
     <a href="people-and-training.html"><svg class="pict" aria-hidden="true"><use href="#p-people"/></svg><b>People and training</b><small>Training, and a safe way to report problems</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
     <a href="growth-and-technology.html"><svg class="pict" aria-hidden="true"><use href="#p-growth"/></svg><b>Growth</b><small>Repair first, then grow</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
-    <a href="growth-and-technology.html#technology"><svg class="pict" aria-hidden="true"><use href="#p-technology"/></svg><b>Technology</b><small>Software and AI your team will keep using</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="growth-and-technology.html#technology"><svg class="pict" aria-hidden="true"><use href="#p-technology"/></svg><b>Technology implementation</b><small>The workflow first, then the software</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a href="growth-and-technology.html#ai"><svg class="pict" aria-hidden="true"><use href="#p-ai"/></svg><b>AI adoption</b><small>A job description before the login</small><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
   </div>
 </dialog>
 

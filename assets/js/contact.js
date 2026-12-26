@@ -14,7 +14,7 @@
   const topics = {
     audit: 'the Business Performance Audit', partner: 'THC Partner', humetrics: 'THC-Humetrics',
     engineer: 'Engineer At Your Side', costs: 'costs and buying', people: 'people and training',
-    growth: 'growth', technology: 'technology', hospitals: 'hospitals'
+    growth: 'growth', technology: 'technology implementation', ai: 'AI adoption', hospitals: 'hospitals'
   };
   const topic = topics[new URLSearchParams(location.search).get('about')];
   if (topic) {
