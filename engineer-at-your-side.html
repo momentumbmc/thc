@@ -96,7 +96,7 @@ addEventListener('pagereveal', function (e) {
   </div>
 </nav>
 <main id="main">
-<section class="leadspace on-dark" style="--top:#011021;--room:94vw" aria-labelledby="page-title">
+<section class="leadspace on-dark" style="--top:#011021;--room:74vw;--foot:18vw" aria-labelledby="page-title">
   <picture class="leadspace__art"><source media="(min-width: 37.5rem)" srcset="assets/img/wide-engineer.webp"><img src="assets/img/card-engineer.webp" width="800" height="1192" alt="A circuit board with one burnt part, held by tweezers" fetchpriority="high"></picture>
   <div class="wrap">
     <div class="leadspace__copy">
@@ -176,13 +176,16 @@ addEventListener('pagereveal', function (e) {
 <section class="band band--grey" aria-labelledby="save-title">
   <div class="wrap">
     <h2 class="section-head" id="save-title">What it can save you</h2>
-    <ul class="ranges nav-list" data-see>
-      <li style="--a:35;--b:75;--n:0"><p>Board repair can cost 35 to 75% less than a new original part.</p><div class="ranges__bar" aria-hidden="true"><i></i><span>35 to 75%</span></div></li>
-      <li style="--a:20;--b:30;--n:1"><p>Maintenance contracts can come down by 20 to 30%. For a 500-bed hospital, that is ₹20 to 50 lakh a year.</p><div class="ranges__bar" aria-hidden="true"><i></i><span>20 to 30%</span></div></li>
-      <li style="--a:20;--b:30;--n:2"><p>Spare parts can cost 20 to 30% less when you plan for them instead of buying in a panic.</p><div class="ranges__bar" aria-hidden="true"><i></i><span>20 to 30%</span></div></li>
-      <li style="--a:10;--b:15;--n:3"><p>Electricity can come down by 10 to 15% when machines are run the way they were designed to run.</p><div class="ranges__bar" aria-hidden="true"><i></i><span>10 to 15%</span></div></li>
-    </ul>
-    <p class="ranges__axis" aria-hidden="true"><span style="--at:0">0</span><span style="--at:25">25</span><span style="--at:50">50</span><span style="--at:75">75</span><span style="--at:100">100%</span></p>
+    <div class="saving" data-scene>
+      <ul class="ranges nav-list">
+        <li style="--a:35;--b:75;--n:0"><p>Board repair can cost 35 to 75% less than a new original part.</p><div class="ranges__bar" aria-hidden="true"><i></i><span>35 to 75%</span></div></li>
+        <li style="--a:20;--b:30;--n:1"><p>Maintenance contracts can come down by 20 to 30%. For a 500-bed hospital, that is ₹20 to 50 lakh a year.</p><div class="ranges__bar" aria-hidden="true"><i></i><span>20 to 30%</span></div></li>
+        <li style="--a:20;--b:30;--n:2"><p>Spare parts can cost 20 to 30% less when you plan for them instead of buying in a panic.</p><div class="ranges__bar" aria-hidden="true"><i></i><span>20 to 30%</span></div></li>
+        <li style="--a:10;--b:15;--n:3"><p>Electricity can come down by 10 to 15% when machines are run the way they were designed to run.</p><div class="ranges__bar" aria-hidden="true"><i></i><span>10 to 15%</span></div></li>
+      </ul>
+      <p class="ranges__axis" aria-hidden="true"><span style="--at:0">0</span><span style="--at:25">25</span><span style="--at:50">50</span><span style="--at:75">75</span><span style="--at:100">100%</span></p>
+      <button class="scene-toggle scene-toggle--quiet" type="button" data-toggle aria-pressed="false" aria-label="Pause the moving pictures"><svg class="i i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
+    </div>
     <p class="source" style="margin-block-start:1.5rem">These are THC’s planning ranges, worked out for a 500-bed hospital. After your audit you’ll have your own figures.</p>
   </div>
 </section>
@@ -191,11 +194,11 @@ addEventListener('pagereveal', function (e) {
   <div class="wrap">
     <div class="halves">
       <h2 id="none-title">If you don’t have a biomedical department</h2>
-      <p class="lead soft at-foot">Small hospitals usually give one of three reasons for not having an engineer.</p>
+      <p class="lead soft at-foot">Hospitals usually give one of three reasons for not having an engineer.</p>
     </div>
     <div class="replies">
-      <h3 class="statement">“We’re a small hospital.”</h3>
-      <p class="lead">Then you may have only one ventilator. When it stops, there isn’t another one in the next room.</p>
+      <h3 class="statement">“We don’t have 500 beds.”</h3>
+      <p class="lead">Then you have fewer spare machines too. When a ventilator stops, there may not be another one in the next room.</p>
       <h3 class="statement">“It’s one more salary.”</h3>
       <p class="lead">Compare it with what you paid last year for repairs, parts and contracts. We’ll put both figures on one page and you can decide.</p>
       <h3 class="statement">“We call the vendor.”</h3>
@@ -257,7 +260,35 @@ addEventListener('pagereveal', function (e) {
     <h2 class="section-head" id="related-title">Machines are only one part of a hospital</h2>
     <div class="rail cards" data-rail data-cards>
       <article class="card" data-card data-icon="costs">
-        <img class="card__art" src="assets/img/card-costs.webp" width="800" height="1192" alt="A steel pressure cooker with a blank price tag" loading="lazy">
+        <div class="card__art live live--costs" data-scene>
+          <div class="live__plate">
+            <img src="assets/img/card-costs-plain.webp" width="800" height="1192" alt="A steel pressure cooker with a price tag on its handle" loading="lazy">
+            <svg viewBox="0 0 800 1192" aria-hidden="true">
+              <defs><linearGradient id="price-tag" x2="1" y2="1"><stop stop-color="#F8F2E1"/><stop offset=".55" stop-color="#EDE4CC"/><stop offset="1" stop-color="#D6CAAA"/></linearGradient></defs>
+              <g class="tag">
+                <g class="tag__turn">
+                  <g fill-opacity=".1"><path d="M234 838l46-46h74l44 46v212H234z"/><path d="M238 842l44-42h68l42 42v202H238z"/><path d="M242 846l42-40h64l40 42v192H242z"/></g>
+                  <path d="M220 818l44-48h72l44 48v214H220z" fill="url(#price-tag)"/>
+                  <circle cx="300" cy="796" r="12" fill="#0A1A26" stroke="#B8A67E" stroke-width="4"/>
+                  <g class="tag__front">
+                    <text class="tag__mrp" x="300" y="866">MRP</text>
+                    <text x="300" y="918">₹2,400</text>
+                    <path d="M250 944h100M250 958h100M250 972h64" stroke="#8F876F" stroke-width="4"/>
+                  </g>
+                  <g class="tag__back">
+                    <path class="tag__pen" transform="translate(241 854) scale(1.12)" d="M2 3h15M2 10h15M7 3c9 0 9 12 0 12h-4l11 14M23 8c1-7 14-8 13 1c-1 7-9 12-14 19c5-2 10-1 15 0M44 26c1 2 0 5-2 7M53 8c3-1 5-4 7-6c-1 8-2 18-3 27M80 3c-4 0-7 0-10 0c-1 4-2 7-2 11c5-4 13-2 12 6c-1 8-9 10-14 5M93 2c-8 1-10 26-1 26c9 0 10-25 1-26"/>
+                    <path class="tag__red" d="M236 878l124-8"/>
+                    <path class="tag__pen" transform="translate(241 930) scale(1.12)" d="M2 3h15M2 10h15M7 3c9 0 9 12 0 12h-4l11 14M24 8c3-1 5-4 7-6c-1 8-2 18-3 27M39 26c1 2 0 5-2 7M59 10c-1-9-13-8-12 0c1 7 11 5 12-2c0 7-2 14-4 21M73 2c-8 1-10 26-1 26c9 0 10-25 1-26M93 2c-8 1-10 26-1 26c9 0 10-25 1-26"/>
+                    <path class="tag__red" d="M232 948c-6-34 58-36 92-32s54 14 46 34s-64 26-100 20s-40-14-34-28"/>
+                  </g>
+                  <path class="tag__dim" d="M220 818l44-48h72l44 48v214H220z"/>
+                </g>
+                <path d="M297 744q-5 28 2 52" fill="none" stroke="#B99C6B" stroke-width="7"/>
+                <path d="M301 746q6 26-1 50" fill="none" stroke="#8E7348" stroke-width="3.5"/>
+              </g>
+            </svg>
+          </div>
+        </div>
         <p class="card__label">Costs and buying</p>
         <h3 class="card__title">You’d never accept the first price in a shop, but your business does it every month.</h3>
         <p class="card__text">We go through everything you order again and again, starting with whatever costs you the most.</p>
@@ -265,7 +296,12 @@ addEventListener('pagereveal', function (e) {
         <div class="card__full"><p>We’re a country that bargains. We’ll visit three shops to save a little on a pressure cooker, then go to work and sign the monthly order without a glance, because it’s the same as last month’s.</p><p>We go through everything you order again and again, starting with whatever costs you the most. Does it need to be this expensive to do the job? Is there something just as good for less? Could your own team make it? By the end, every line is marked keep, change or make.</p><p><a class="btn" href="costs-and-buying.html">Check one of my repeat orders</a></p></div>
       </article>
       <article class="card" data-card data-icon="humetrics">
-        <img class="card__art" src="assets/img/card-humetrics.webp" width="800" height="1192" alt="A desk calendar showing 30, with loose blank pages around it" loading="lazy">
+        <div class="card__art live live--humetrics" data-scene>
+          <div class="live__plate">
+            <img src="assets/img/card-humetrics.webp" width="800" height="1192" alt="A desk calendar showing 30, with loose blank pages around it" loading="lazy">
+            <i class="leaf-shade"></i><i class="leaf"></i>
+          </div>
+        </div>
         <p class="card__label">THC-Humetrics</p>
         <h3 class="card__title">You paid for thirty days of work last month. How many did you get?</h3>
         <p class="card__text">We keep accounts of the time, energy and skill you pay for, just as you do for money.</p>
@@ -273,7 +309,16 @@ addEventListener('pagereveal', function (e) {
         <div class="card__full"><p>THC-Humetrics keeps a ledger of the time, energy and skill your business pays for, the way your accounts do for money. We call it human capital bookkeeping, and it gives you three statements.</p><p>The ledger shows where the days went, team by team.</p><p>The flow statement shows whether skill is building up in your company or leaving it.</p><p>The statement of return shows what you get back for every rupee you spend on people.</p><p><a class="btn" href="humetrics.html">See what my payroll brings back</a></p></div>
       </article>
       <article class="card" data-card data-icon="people">
-        <img class="card__art" src="assets/img/card-people.webp" width="800" height="1192" alt="Two steel tumblers joined by a string, like a toy telephone" loading="lazy">
+        <div class="card__art live live--people" data-scene>
+          <div class="live__plate">
+            <img src="assets/img/card-people-plain.webp" width="800" height="1192" alt="Two steel tumblers joined by a string, like a toy telephone" loading="lazy">
+            <svg viewBox="0 0 800 1192" aria-hidden="true">
+              <g class="words" transform="translate(150 838) rotate(-7)"><path d="M-46-78q-34 78 0 156"/><path d="M-46-78q-34 78 0 156"/><path d="M-46-78q-34 78 0 156"/></g>
+              <g transform="translate(362 812.5) rotate(-8.3)"><path class="string" d="M0 0H153"/><path class="string string--hums" d="M0 0C44-9 109-9 153 0C109 9 44 9 0 0z"/></g>
+              <circle cx="513.5" cy="790.5" r="5" fill="#8D97A6"/>
+            </svg>
+          </div>
+        </div>
         <p class="card__label">People and training</p>
         <h3 class="card__title">“It will be done, sir.”</h3>
         <p class="card__text">Sometimes it means yes. Sometimes it means “this is going wrong and I don’t know how to tell you”.</p>
@@ -281,7 +326,15 @@ addEventListener('pagereveal', function (e) {
         <div class="card__full"><p>You hear it ten times a day. Sometimes it means yes. Sometimes it means “this is going wrong and I don’t know how to tell you”.</p><p>We set up a simple, safe way for anyone on the floor to say “this is going wrong” while the problem is still small, and we name the person who has to answer. Then we train your managers in the harder part, which is hearing it and staying calm.</p><p><a class="btn" href="people-and-training.html">Plan training for my team</a></p></div>
       </article>
       <article class="card" data-card data-icon="audit">
-        <img class="card__art" src="assets/img/card-audit.webp" width="800" height="1192" alt="A stethoscope resting on a red cloth-bound ledger" loading="lazy">
+        <div class="card__art live live--audit" data-scene>
+          <div class="live__plate">
+            <img src="assets/img/card-audit.webp" width="800" height="1192" alt="A stethoscope resting on a red cloth-bound ledger" loading="lazy">
+            <svg viewBox="0 0 800 1192" aria-hidden="true">
+              <clipPath id="ledger"><path d="M84 812L300 652L340 668L716 700L446 958z"/></clipPath>
+              <g clip-path="url(#ledger)"><g transform="translate(424 800) scale(1 .62)"><circle class="heard" r="150"/><circle class="heard" r="150"/></g></g>
+            </svg>
+          </div>
+        </div>
         <p class="card__label">Performance Audit</p>
         <h3 class="card__title">When did your business last have a full body <span class="nb">check-up</span>?</h3>
         <p class="card__text">We check the whole business from outside and give you a report in plain language within 27 to 37 days.</p>
@@ -304,9 +357,9 @@ addEventListener('pagereveal', function (e) {
         </div>
       </div>
       <div class="papers" aria-hidden="true">
-          <div class="paper" style="--n:0"><p class="paper__head"><b>Breakdown register</b><span>Sample</span></p><table><tr><th>Date</th><th>Machine</th><th>Fault</th></tr><tr><td>3 Jan</td><td>Press 2</td><td>Motor trips</td></tr><tr><td>17 Jan</td><td>Press 2</td><td>Motor trips</td></tr><tr><td>2 Feb</td><td>Press 2</td><td>Motor trips</td></tr><tr class="hot"><td>21 Feb</td><td>Press 2</td><td>Motor trips</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></table></div>
-          <div class="paper" style="--n:1"><p class="paper__head"><b>Purchase order</b><span>Sample</span></p><p>No. 417, repeat of no. 389</p><table><tr><th>Item</th><th>Quantity</th><th>Rate</th></tr><tr><td>Packing tape</td><td>600</td><td>₹42</td></tr><tr><td>Cartons</td><td>2,400</td><td>₹31</td></tr><tr><td>Hand gloves</td><td>900</td><td>₹18</td></tr></table><p><mark>Rates as last month. No second price taken.</mark></p><p>Approved by</p><svg viewBox="0 0 120 40"><path d="M4 28c8-14 16-24 21-20 6 5-12 24-6 25 7 1 11-18 18-17 5 1-3 14 3 14 7 0 9-13 15-12 4 1 0 11 5 11 6 0 8-9 14-8 5 1 6 8 40 3"/></svg></div>
-          <div class="paper" style="--n:2"><p class="paper__head"><b>Service contract</b><span>Sample</span></p><table><tr><td>Machines covered</td><td>24</td></tr><tr><td>Visits included</td><td>12</td></tr><tr class="hot"><td>Visits used</td><td>2</td></tr><tr><td>Yearly charge</td><td>₹4,80,000</td></tr><tr><td>Renews on</td><td>1 April</td></tr></table><p>Renews by itself unless it is cancelled 60 days before.</p><svg viewBox="0 0 120 40"><path d="M4 28c8-14 16-24 21-20 6 5-12 24-6 25 7 1 11-18 18-17 5 1-3 14 3 14 7 0 9-13 15-12 4 1 0 11 5 11 6 0 8-9 14-8 5 1 6 8 40 3"/></svg></div>
+          <div class="paper" style="--n:0"><p class="paper__head"><b>Breakdown register</b><span>Sample</span></p><table><tr><th>Date</th><th>Machine</th><th>Fault</th></tr><tr><td>3 Jan</td><td>C-arm 2</td><td>Power trips</td></tr><tr><td>17 Jan</td><td>C-arm 2</td><td>Power trips</td></tr><tr><td>2 Feb</td><td>C-arm 2</td><td>Power trips</td></tr><tr class="hot"><td>21 Feb</td><td>C-arm 2</td><td>Power trips</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></table></div>
+          <div class="paper" style="--n:1"><p class="paper__head"><b>Purchase order</b><span>Sample</span></p><p>No. 4417, repeat of no. 4389</p><table><tr><th>Item</th><th>Quantity</th><th>Rate</th></tr><tr><td>Gauze rolls</td><td>4,800</td><td>₹42</td></tr><tr><td>IV sets</td><td>14,400</td><td>₹31</td></tr><tr><td>Surgical gloves</td><td>36,000</td><td>₹18</td></tr></table><p><mark>Rates as last month. No second price taken.</mark></p><p>Approved by</p><svg viewBox="0 0 120 40"><path d="M4 28c8-14 16-24 21-20 6 5-12 24-6 25 7 1 11-18 18-17 5 1-3 14 3 14 7 0 9-13 15-12 4 1 0 11 5 11 6 0 8-9 14-8 5 1 6 8 40 3"/></svg></div>
+          <div class="paper" style="--n:2"><p class="paper__head"><b>Service contract</b><span>Sample</span></p><table><tr><td>Machines covered</td><td>96</td></tr><tr><td>Visits included</td><td>12</td></tr><tr class="hot"><td>Visits used</td><td>2</td></tr><tr><td>Yearly charge</td><td>₹28,80,000</td></tr><tr><td>Renews on</td><td>1 April</td></tr></table><p>Renews by itself unless it is cancelled 60 days before.</p><svg viewBox="0 0 120 40"><path d="M4 28c8-14 16-24 21-20 6 5-12 24-6 25 7 1 11-18 18-17 5 1-3 14 3 14 7 0 9-13 15-12 4 1 0 11 5 11 6 0 8-9 14-8 5 1 6 8 40 3"/></svg></div>
         </div>
     </div>
   </div>

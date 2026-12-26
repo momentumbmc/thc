@@ -1,19 +1,19 @@
-/* Home page: the empty office and the seven-question test. */
+/* Home page: the empty office, the seven-question test, Monday morning and the list of industries. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- the empty office ---------- */
+  /* ---------- the empty office: the fans turn by themselves, the switch lets them run down ---------- */
   const room = $('[data-room]');
   if (room) {
     const button = $('[data-switch]', room), words = $('[data-switch-text]', room);
-    const fans = calm ? [] : [...room.querySelectorAll('.fan__blades')].map((el, i) => el.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 980 + i * 130, iterations: Infinity }));
+    const blades = [...room.querySelectorAll('.fan__blades')];
     let rate = 1, goal = 1, frame = 0;
     const turn = () => {
       rate += (goal - rate) * (goal < rate ? .018 : .045);
       if (Math.abs(goal - rate) < .006) rate = goal;
-      for (const f of fans) f.playbackRate = rate;
+      blades.forEach(b => b.getAnimations().forEach(a => { a.playbackRate = rate; }));
       frame = rate === goal ? 0 : requestAnimationFrame(turn);
     };
     button.addEventListener('click', () => {
@@ -22,9 +22,8 @@
       button.setAttribute('aria-pressed', on);
       words.textContent = on ? 'Switch it all off' : 'Switch it on again';
       goal = on ? 1 : 0;
-      if (fans.length && !frame) frame = requestAnimationFrame(turn);
+      if (!frame) frame = requestAnimationFrame(turn);
     });
-    if (fans.length) new IntersectionObserver(([e]) => fans.forEach(f => e.isIntersecting ? f.play() : f.pause())).observe(room);
   }
 
   /* ---------- seven questions ---------- */
@@ -67,5 +66,82 @@
     });
     draw('');
     quiz.replaceChildren(live);
+  }
+
+  /* ---------- names that open the text under them ---------- */
+  const show = (item, yes) => { item.toggleAttribute('data-open', yes); $('h3 button', item).setAttribute('aria-expanded', yes); };
+  const opener = (item, press) => {
+    const name = $('h3', item), button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-controls', $('.fold', item).id);
+    button.append(...name.childNodes);
+    name.append(button);
+    button.addEventListener('click', press);
+    show(item, false);
+  };
+  /* The name just pressed stays under the finger, also while another text closes above it. The page only moves up if the new text would open below the screen. */
+  let held = null;
+  ['wheel', 'touchstart', 'keydown'].forEach(type => addEventListener(type, () => { held = null; }, { passive: true }));
+  const hold = (item, change) => {
+    const bar = $('.tabbar'), opens = !item.hasAttribute('data-open');
+    const roof = $('.masthead').offsetHeight + 8, floor = (bar.offsetHeight ? bar.getBoundingClientRect().top : innerHeight) - 8;
+    const from = item.getBoundingClientRect().top, tall = $('h3', item).offsetHeight + (opens ? $('.fold', item).scrollHeight : 0);
+    const way = Math.max(roof, Math.min(from, floor - tall)) - from, start = performance.now();
+    held = item;
+    document.body.style.overflowAnchor = 'none';
+    change();
+    const step = now => {
+      const part = calm ? 1 : Math.min(1, Math.max(0, now - start) / 560);
+      if (held === item) scrollBy({ top: item.getBoundingClientRect().top - from - way * (1 - (1 - part) ** 3), behavior: 'instant' });
+      if (held === item && part < 1) requestAnimationFrame(step);
+      else document.body.style.overflowAnchor = '';
+    };
+    requestAnimationFrame(step);
+  };
+
+  /* ---------- Monday morning: side by side one door is always open, one under the other each opens and closes ---------- */
+  const mornings = $('[data-mornings]');
+  if (mornings) {
+    const doors = [...mornings.children];
+    let last = doors[0], side = null;
+    const only = one => doors.forEach(door => show(door, door === one));
+    const press = one => {
+      last = one;
+      if (side) only(one);
+      else hold(one, () => only(one.hasAttribute('data-open') ? null : one));
+    };
+    doors.forEach(door => {
+      opener(door, () => press(door));
+      door.addEventListener('click', e => { if (side && !door.hasAttribute('data-open') && !e.target.closest('button')) press(door); });
+    });
+    const fit = () => {
+      const wide = mornings.getBoundingClientRect().width >= 70 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+      if (wide === side) return;
+      side = wide;
+      mornings.classList.toggle('doors', wide);
+      mornings.classList.toggle('folds', !wide);
+      if (wide || !doors.some(door => door.hasAttribute('data-open'))) only(last);
+    };
+    new ResizeObserver(fit).observe(mornings);
+    fit();
+    requestAnimationFrame(() => requestAnimationFrame(() => mornings.toggleAttribute('data-set', true)));
+  }
+
+  /* ---------- industries: on a phone the list shows eight names, and each opens its text ---------- */
+  const trades = $('[data-fold]');
+  if (trades) {
+    const narrow = matchMedia('(width < 44rem)');
+    const fold = () => {
+      if (trades.classList.contains('folds') === narrow.matches) return;
+      trades.classList.toggle('folds', narrow.matches);
+      [...trades.children].forEach(item => {
+        if (narrow.matches) { opener(item, () => hold(item, () => show(item, !item.hasAttribute('data-open')))); return; }
+        const button = $('h3 button', item);
+        button.replaceWith(...button.childNodes);
+        item.removeAttribute('data-open');
+      });
+    };
+    narrow.addEventListener('change', fold);
+    fold();
   }
 })();

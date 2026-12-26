@@ -7,18 +7,20 @@
   const watch = (el, fn, options) => new IntersectionObserver(list => list.forEach(e => fn(e.isIntersecting)), options).observe(el);
   const icon = id => `<svg class="i" aria-hidden="true"><use href="#${id}"/></svg>`;
 
-  /* ---------- moving scenes: stop off screen, stop on request ---------- */
-  $$('[data-scene]').forEach(scene => watch(scene, on => scene.toggleAttribute('data-off', !on), { rootMargin: '60px' }));
-  $$('[data-toggle]').forEach(button => {
-    const scene = document.getElementById(button.dataset.toggle);
-    const pause = yes => {
-      scene.toggleAttribute('data-paused', yes);
-      scene.toggleAttribute('data-play', !yes);
-      button.setAttribute('aria-pressed', yes);
-    };
-    if (calm.matches) pause(true);
-    button.addEventListener('click', () => pause(button.getAttribute('aria-pressed') !== 'true'));
-  });
+  /* ---------- moving drawings: each one rests off screen, isn't painted when it is a screen away, and the button stops them all ---------- */
+  const scenes = $$('[data-scene]'), stops = $$('[data-toggle]');
+  const pause = yes => {
+    scenes.forEach(scene => { scene.toggleAttribute('data-paused', yes); scene.toggleAttribute('data-play', !yes); });
+    stops.forEach(button => button.setAttribute('aria-pressed', yes));
+  };
+  const mark = (name, rootMargin) => {
+    const eye = new IntersectionObserver(seen => seen.forEach(e => e.target.toggleAttribute(name, !e.isIntersecting)), { rootMargin });
+    scenes.forEach(scene => eye.observe(scene));
+  };
+  mark('data-off', '60px');
+  mark('data-far', '100% 0px');
+  stops.forEach(button => button.addEventListener('click', () => pause(button.getAttribute('aria-pressed') !== 'true')));
+  if (calm.matches) pause(true);
 
   /* ---------- bottom sheets ---------- */
   $$('[data-sheet]').forEach(link => {
@@ -65,10 +67,10 @@
     box.className = 'peek on-dark';
     box.setAttribute('aria-labelledby', 'peek-title');
     box.innerHTML = `<button class="peek__close" type="button">Close ${icon('i-close')}</button>
-      <div class="peek__grid"><div class="peek__art"><img alt="" width="800" height="1192"></div>
+      <div class="peek__grid"><div class="peek__art"></div>
       <div class="peek__body"><svg class="pict" aria-hidden="true"><use/></svg><p class="card__label"></p><h2 id="peek-title" tabindex="-1"></h2><div class="stack"></div></div></div>`;
     document.body.append(box);
-    const picture = $('img', box);
+    const frame = $('.peek__art', box);
     const small = matchMedia('(width < 52rem)');
     let current = null;
 
@@ -82,17 +84,20 @@
     };
     const open = card => {
       current = card;
-      const art = $('.card__art', card);
-      picture.src = art.currentSrc || art.src;
-      picture.alt = art.alt;
+      /* the big picture is a copy of the small one, with everything that moves in it */
+      const art = $('.card__art', card), big = art.cloneNode(true), photo = $('img', big);
+      photo.loading = 'eager';
+      big.removeAttribute('data-off');
+      big.removeAttribute('data-far');
+      frame.replaceChildren(big);
       $('use', $('.peek__body', box)).setAttribute('href', `#p-${card.dataset.icon}`);
       $('.card__label', box).textContent = $('.card__label', card).textContent;
       $('#peek-title', box).textContent = $('.card__title', card).textContent;
       $('.stack', box).innerHTML = $('.card__full', card).innerHTML;
-      const show = () => morph(art, picture, () => { box.showModal(); box.scrollTop = 0; $('.peek__body', box).scrollTop = 0; });
-      (picture.decode ? picture.decode().catch(() => {}) : Promise.resolve()).then(show);
+      const show = () => morph(art, big, () => { box.showModal(); box.scrollTop = 0; $('.peek__body', box).scrollTop = 0; });
+      Promise.race([photo.decode().catch(() => {}), new Promise(late => setTimeout(late, 400))]).then(show);
     };
-    const close = () => { if (box.open) morph(picture, $('.card__art', current), () => { box.close(); box.removeAttribute('style'); }); };
+    const close = () => { if (box.open) morph(frame.firstChild, $('.card__art', current), () => { box.close(); box.removeAttribute('style'); }); };
 
     cards.forEach(card => {
       const link = $('.card__open', card);
@@ -143,29 +148,27 @@
       [...dots.children].forEach((dot, i) => dot.toggleAttribute('data-on', i === at));
     };
     rail.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+    /* somebody going through the cards with the keyboard gets the whole card, not only its edge */
+    rail.addEventListener('focusin', e => {
+      if (e.target.matches(':focus-visible')) [...rail.children].find(card => card.contains(e.target)).scrollIntoView({ inline: 'start', block: 'nearest', behavior: 'instant' });
+    });
     mark();
   });
 
-  /* ---------- the elephant: one pass through the parts, then the whole animal ---------- */
+  /* ---------- the elephant: from part to part, then the whole animal, and round again. It waits while somebody points at a part. ---------- */
   $$('[data-parts]').forEach(list => {
-    const elephant = $('[data-elephant]');
-    const buttons = $$('button', list);
-    let next = 0, timer = 0, done = calm.matches;
-    const show = b => { elephant.dataset.show = b.dataset.part; buttons.forEach(x => x.setAttribute('aria-pressed', x === b)); };
-    const tick = () => { show(buttons[next]); next += 1; if (next < buttons.length) timer = setTimeout(tick, 1000); else done = true; };
-    watch(elephant, on => { clearTimeout(timer); if (on && !done) timer = setTimeout(tick, 400); }, { threshold: .45 });
-    buttons.forEach(b => {
-      const hold = () => { done = true; clearTimeout(timer); show(b); };
-      b.addEventListener('click', hold);
-      b.addEventListener('focus', () => b.matches(':focus-visible') && hold());
-      b.addEventListener('pointerenter', e => e.pointerType === 'mouse' && hold());
+    const elephant = $('[data-elephant]'), scene = elephant.closest('[data-scene]');
+    const buttons = $$('button', list), whole = buttons.length - 1;
+    let at = whole, timer = 0;
+    const show = i => { at = i; elephant.dataset.show = buttons[i].dataset.part; buttons.forEach((b, n) => b.setAttribute('aria-pressed', n === i)); };
+    const wait = time => { clearTimeout(timer); timer = setTimeout(next, time ?? (at === whole ? 4200 : 1500)); };
+    const next = () => { if (!scene.matches('[data-off], [data-paused]') && !$(':is(:hover, :focus-visible)', list)) show((at + 1) % buttons.length); wait(); };
+    buttons.forEach((b, i) => {
+      b.addEventListener('click', () => { show(i); wait(5000); });
+      b.addEventListener('focus', () => b.matches(':focus-visible') && show(i));
+      b.addEventListener('pointerenter', e => e.pointerType === 'mouse' && show(i));
     });
-  });
-
-  /* ---------- drawings that play once, when they come into view ---------- */
-  $$('[data-see]').forEach(el => {
-    const eye = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.toggleAttribute("data-seen", true); eye.disconnect(); } }, { rootMargin: "0px 0px -22% 0px" });
-    eye.observe(el);
+    wait(1800);
   });
 
   /* ---------- a drawing that follows the text beside it ---------- */

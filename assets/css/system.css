@@ -69,8 +69,8 @@
     --s-3: 1.5rem;
     --s-4: clamp(1.5rem, 1.3rem + .8vw, 2rem);
     --s-5: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
-    --s-6: clamp(2.25rem, 1.75rem + 1.75vw, 3.5rem);
-    --s-7: clamp(3rem, 2.25rem + 2.9vw, 5.25rem);
+    --s-6: clamp(2rem, 1.53rem + 2vw, 3.5rem);
+    --s-7: clamp(2.5rem, 1.67rem + 3.55vw, 5.25rem);
     --gutter: clamp(1rem, .6rem + 1.7vw, 2rem);
     --gap: clamp(1.25rem, 1rem + 1vw, 2rem);
     --wide: 99rem;
@@ -159,7 +159,7 @@
   }
 
   /* Text on the left, one picture beside all of it. On a phone the picture comes after the first block. */
-  .art { container-type: inline-size; }
+  .art { container-type: inline-size; position: relative; }
   .art > svg { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
   @container (inline-size >= 44rem) {
     .halves--art { grid-template-rows: auto 1fr; row-gap: var(--row, var(--s-4)); }
@@ -258,10 +258,25 @@
 @media (scripting: none) { .scene-toggle, .switch { display: none !important; } }
 
 @media print {
-  .tabbar, .localnav, .promo, .scene-toggle, .switch, .sheet, .rail-dots { display: none !important; }
+  .skip, .tabbar, .localnav, .promo, .scene-toggle, .switch, .sheet, .rail-dots, .hero__actions { display: none !important; }
   .band { padding-block: 1.5rem; }
-  /* rows that swipe on a phone are printed in full */
-  .rail { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding-inline: 0; }
-  .card { padding: .75rem; break-inside: avoid; }
-  .card :is(.card__label, .card__title) { margin-block-start: .25rem; font-size: .75rem; }
+  /* rows that swipe on a phone are printed in full, with every card the same size */
+  .rail { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(max(8.5rem, 21%), 1fr)); overflow: visible; margin-inline: 0; padding-inline: 0; }
+  .card { aspect-ratio: auto; min-block-size: 0; padding: 0 .75rem .75rem; break-inside: avoid; }
+  .card .card__art { position: relative; inset: auto; z-index: 0; block-size: 7rem; margin: 0 -.75rem .5rem; }
+  .card :is(.card__label, .card__title, .card__text) { position: static; margin-block-start: .25rem; font-size: .75rem; opacity: 1; translate: none; }
+  .card .card__open { display: none; }
+  /* everything that folds is open on paper */
+  .folds > * { grid-template-rows: auto auto; }
+  .folds .fold { overflow: visible; visibility: visible; }
+  .folds h3 button::before, .folds h3 button::after { display: none; }
+  .morning { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .tile, .slides, .art, .street { break-inside: avoid; }
+  /* small enough to stay on one sheet with its headline */
+  .slides { --size: 2.75rem; }
+  .slides__cards { grid-template-columns: repeat(auto-fill, minmax(max(8.5rem, 21%), 1fr)); gap: .75rem; }
+  .slides__cards > li { min-block-size: 13rem; }
+  .slides__cards p { font-size: .875rem; }
+  .street { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

@@ -96,7 +96,7 @@ addEventListener('pagereveal', function (e) {
   </div>
 </nav>
 <main id="main">
-<section class="leadspace on-dark" style="--top:#00192e" aria-labelledby="page-title">
+<section class="leadspace on-dark" style="--top:#00192e;--room:68vw;--foot:14vw" aria-labelledby="page-title">
   <picture class="leadspace__art"><source media="(min-width: 37.5rem)" srcset="assets/img/wide-costs.webp"><img src="assets/img/card-costs.webp" width="800" height="1192" alt="A steel pressure cooker with a blank price tag" fetchpriority="high"></picture>
   <div class="wrap">
     <div class="leadspace__copy">
@@ -144,10 +144,10 @@ addEventListener('pagereveal', function (e) {
         <h2 id="again-title">We look at it again</h2>
         <p class="lead">We go through everything you order again and again, starting with whatever costs you the most.</p>
         <p>Does it need to be this expensive to do the job? Is there something just as good for less? Could your own team make it?</p>
-        <p>By the end, every line is marked keep, change or make. In a factory that list may be spares, tooling and packing. In a hotel it’s linen and the kitchen store, and in a hospital it’s the theatre and the sterile department.</p>
+        <p>By the end, every line is marked keep, change or make. In a factory that list may be spares, tooling and packing. In a technology firm it’s hosting, licences and contractors, and in a hospital it’s the theatre and the sterile department.</p>
       </div>
       <div class="orders" id="orders" data-on="factory">
-        <div class="seg" role="group" aria-label="Whose list" data-picker="orders"><button type="button" data-pick="factory" aria-pressed="true">Factory</button><button type="button" data-pick="hotel" aria-pressed="false">Hotel</button><button type="button" data-pick="hospital" aria-pressed="false">Hospital</button></div>
+        <div class="seg" role="group" aria-label="Whose list" data-picker="orders"><button type="button" data-pick="factory" aria-pressed="true">Factory</button><button type="button" data-pick="tech" aria-pressed="false">Tech firm</button><button type="button" data-pick="hospital" aria-pressed="false">Hospital</button></div>
         <table data-list="factory"><caption>Factory</caption><thead><tr><th scope="col">What you order</th><th scope="col">Money it takes</th><th scope="col">Verdict</th></tr></thead><tbody>
           <tr><th scope="row">Packing cartons</th><td style="--l:96%"></td><td class="is-change">Change</td></tr>
           <tr><th scope="row">Cutting tools</th><td style="--l:74%"></td><td>Keep</td></tr>
@@ -155,12 +155,12 @@ addEventListener('pagereveal', function (e) {
           <tr><th scope="row">Bearings and belts</th><td style="--l:37%"></td><td class="is-change">Change</td></tr>
           <tr><th scope="row">Cleaning cloth</th><td style="--l:19%"></td><td>Keep</td></tr>
         </tbody></table>
-        <table data-list="hotel"><caption>Hotel</caption><thead><tr><th scope="col">What you order</th><th scope="col">Money it takes</th><th scope="col">Verdict</th></tr></thead><tbody>
-          <tr><th scope="row">Kitchen dry stores</th><td style="--l:92%"></td><td class="is-change">Change</td></tr>
-          <tr><th scope="row">Bed linen and towels</th><td style="--l:81%"></td><td>Keep</td></tr>
-          <tr><th scope="row">Bread and desserts</th><td style="--l:49%"></td><td class="is-make">Make</td></tr>
-          <tr><th scope="row">Laundry chemicals</th><td style="--l:34%"></td><td class="is-change">Change</td></tr>
-          <tr><th scope="row">Room stationery</th><td style="--l:16%"></td><td>Keep</td></tr>
+        <table data-list="tech"><caption>Technology firm</caption><thead><tr><th scope="col">What you order</th><th scope="col">Money it takes</th><th scope="col">Verdict</th></tr></thead><tbody>
+          <tr><th scope="row">Cloud hosting</th><td style="--l:97%"></td><td class="is-change">Change</td></tr>
+          <tr><th scope="row">Contract developers</th><td style="--l:81%"></td><td>Keep</td></tr>
+          <tr><th scope="row">Outsourced testing</th><td style="--l:52%"></td><td class="is-make">Make</td></tr>
+          <tr><th scope="row">Software licences</th><td style="--l:44%"></td><td class="is-change">Change</td></tr>
+          <tr><th scope="row">Laptops</th><td style="--l:23%"></td><td>Keep</td></tr>
         </tbody></table>
         <table data-list="hospital"><caption>Hospital</caption><thead><tr><th scope="col">What you order</th><th scope="col">Money it takes</th><th scope="col">Verdict</th></tr></thead><tbody>
           <tr><th scope="row">Theatre consumables</th><td style="--l:98%"></td><td>Keep</td></tr>
@@ -212,9 +212,9 @@ addEventListener('pagereveal', function (e) {
 <section class="band band--grey" aria-labelledby="twenty-title">
   <div class="wrap">
     <div class="halves">
-      <h2 id="twenty-title">Twenty small hospitals, one buyer</h2>
+      <h2 id="twenty-title">Twenty hospitals, one buyer</h2>
       <div class="stack">
-        <p class="lead">A small hospital pays a small buyer’s price. Twenty of them buying together don’t have to.</p>
+        <p class="lead">A hospital that buys on its own pays a single buyer’s price. Twenty of them buying together don’t have to.</p>
         <p>We’re opening group purchasing for hospitals under a separate contract, and our commission is written into it.</p>
         <a class="btn" href="contact.html?about=costs#write">Check one of my repeat orders <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
@@ -224,10 +224,18 @@ addEventListener('pagereveal', function (e) {
 
 <section class="band" aria-labelledby="related-title">
   <div class="wrap">
-    <h2 class="section-head" id="related-title">Money leaves in other ways too</h2>
+    <div class="section-head">
+      <h2 id="related-title">Money leaves in other ways too</h2>
+      <button class="scene-toggle scene-toggle--quiet" type="button" data-toggle aria-pressed="false" aria-label="Pause the moving pictures"><svg class="i i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
+    </div>
     <div class="rail cards" data-rail data-cards>
       <article class="card" data-card data-icon="engineer">
-        <img class="card__art" src="assets/img/card-engineer.webp" width="800" height="1192" alt="A circuit board with one burnt part, held by tweezers" loading="lazy">
+        <div class="card__art live live--engineer" data-scene>
+          <div class="live__plate">
+            <img src="assets/img/card-engineer.webp" width="800" height="1192" alt="A circuit board with one burnt part, held by tweezers" loading="lazy">
+            <i class="lamp"><i><b></b></i></i>
+          </div>
+        </div>
         <p class="card__label">Engineer At Your Side</p>
         <h3 class="card__title">“The company engineer will come tomorrow.”</h3>
         <p class="card__text">A senior biomedical engineer, at manager level, who works in your building and thinks about your money.</p>
@@ -235,7 +243,12 @@ addEventListener('pagereveal', function (e) {
         <div class="card__full"><p>We put a senior biomedical engineer, at manager level, in your building to work for your hospital and think about your money. Behind them is a lab that repairs boards at component level, buyers who know what things really cost, and specialists for each kind of machine.</p><p>You deal with one person and pay one fixed monthly fee, like a salary, while the engineer stays on our rolls.</p><p>This service is only for hospitals and healthcare groups.</p><p><a class="btn" href="engineer-at-your-side.html">Show us one machine that worries you</a></p></div>
       </article>
       <article class="card" data-card data-icon="technology">
-        <img class="card__art" src="assets/img/card-technology.webp" width="800" height="1192" alt="A closed laptop used as a tray for a notebook and a glass of tea" loading="lazy">
+        <div class="card__art live live--technology" data-scene>
+          <div class="live__plate">
+            <img src="assets/img/card-technology.webp" width="800" height="1192" alt="A closed laptop used as a tray for a notebook and a glass of tea" loading="lazy">
+            <i class="steam" style="--x:450;--y:370;--w:190;--h:350;--n:2;--t:9.5s;--o:.5"></i>
+          </div>
+        </div>
         <p class="card__label">Technology</p>
         <h3 class="card__title">You bought the software in April. By August everybody was back on Excel and WhatsApp.</h3>
         <p class="card__text">We look at the need first, then the tool, then the people who’ll use it every day.</p>
@@ -243,7 +256,15 @@ addEventListener('pagereveal', function (e) {
         <div class="card__full"><p>The software may well have been good. But nobody stopped to ask whether it was a software problem in the first place, and nobody asked the people who’d have to type into it.</p><p>We look at the need first, then the tool, then the people who’ll use it every day. Sometimes all you need is a new rule, which costs nothing. If you do need software or AI, we stay until it’s part of the working day.</p><p><a class="btn" href="growth-and-technology.html#technology">Check a tool before I buy it</a></p></div>
       </article>
       <article class="card" data-card data-icon="audit">
-        <img class="card__art" src="assets/img/card-audit.webp" width="800" height="1192" alt="A stethoscope resting on a red cloth-bound ledger" loading="lazy">
+        <div class="card__art live live--audit" data-scene>
+          <div class="live__plate">
+            <img src="assets/img/card-audit.webp" width="800" height="1192" alt="A stethoscope resting on a red cloth-bound ledger" loading="lazy">
+            <svg viewBox="0 0 800 1192" aria-hidden="true">
+              <clipPath id="ledger"><path d="M84 812L300 652L340 668L716 700L446 958z"/></clipPath>
+              <g clip-path="url(#ledger)"><g transform="translate(424 800) scale(1 .62)"><circle class="heard" r="150"/><circle class="heard" r="150"/></g></g>
+            </svg>
+          </div>
+        </div>
         <p class="card__label">Performance Audit</p>
         <h3 class="card__title">When did your business last have a full body <span class="nb">check-up</span>?</h3>
         <p class="card__text">We check the whole business from outside and give you a report in plain language within 27 to 37 days.</p>
@@ -251,12 +272,20 @@ addEventListener('pagereveal', function (e) {
         <div class="card__full"><p>We go through the whole business from outside: strategy, costs, people, equipment and service contracts, technology, power and maintenance, and finances. Then we work out how each one is affecting the others.</p><p>The report reaches you within 27 to 37 days. It’s in plain language, and it tells you what’s wrong, what it’s costing you and what to do first.</p><p>If the report is clean, we’ll say so and our work ends there.</p><p><a class="btn" href="audit-and-partner.html">Ask for an audit</a></p></div>
       </article>
       <article class="card" data-card data-icon="partner">
-        <img class="card__art" src="assets/img/card-partner.webp" width="800" height="1192" alt="Four glasses of tea in one steel carrier" loading="lazy">
+        <div class="card__art live live--partner" data-scene>
+          <div class="live__plate">
+            <img src="assets/img/card-partner.webp" width="800" height="1192" alt="Four glasses of tea in one steel carrier" loading="lazy">
+            <i class="steam" style="--x:330;--y:300;--w:190;--h:400;--n:1;--t:11s;--o:.42"></i>
+            <i class="steam" style="--x:150;--y:330;--w:200;--h:410;--n:3;--t:9s;--o:.5"></i>
+            <i class="steam" style="--x:470;--y:330;--w:200;--h:410;--n:0;--t:10s;--o:.5"></i>
+            <i class="steam" style="--x:310;--y:390;--w:210;--h:400;--n:2;--t:8.4s;--o:.55"></i>
+          </div>
+        </div>
         <p class="card__label">THC Partner</p>
-        <h3 class="card__title">You need a strategist, an engineer, an HR head and a technology manager, but not four more salaries.</h3>
+        <h3 class="card__title">Every department has a head. Who looks after what falls between them?</h3>
         <p class="card__text">THC Partner works like one of your own people, with our whole team behind them, for one monthly fee.</p>
         <a class="card__open" href="audit-and-partner.html#partner"><span>Expand</span> <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></a>
-        <div class="card__full"><p>THC Partner works like one of your own people, with our whole team behind them. Every month we move strategy, people, costs, technology and business development forward, and you pay one fee.</p><p>The audit is included. On day 90 you get the audit report and a plan for developing the business. Then you decide whether to carry on with us or shake hands and keep both documents.</p><p><a class="btn" href="audit-and-partner.html#partner">Ask about THC Partner</a></p></div>
+        <div class="card__full"><p>THC Partner works like one of your own people, with a strategist, an engineer, an HR head and a technology manager behind them. Every month we move strategy, people, costs, technology and business development forward, and you pay one fee.</p><p>The audit is included. On day 90 you get the audit report and a plan for developing the business. Then you decide whether to carry on with us or shake hands and keep both documents.</p><p><a class="btn" href="audit-and-partner.html#partner">Ask about THC Partner</a></p></div>
       </article>
     </div>
   </div>
@@ -274,9 +303,9 @@ addEventListener('pagereveal', function (e) {
         </div>
       </div>
       <div class="papers" aria-hidden="true">
-          <div class="paper" style="--n:0"><p class="paper__head"><b>Service contract</b><span>Sample</span></p><table><tr><td>Machines covered</td><td>24</td></tr><tr><td>Visits included</td><td>12</td></tr><tr class="hot"><td>Visits used</td><td>2</td></tr><tr><td>Yearly charge</td><td>₹4,80,000</td></tr><tr><td>Renews on</td><td>1 April</td></tr></table><p>Renews by itself unless it is cancelled 60 days before.</p><svg viewBox="0 0 120 40"><path d="M4 28c8-14 16-24 21-20 6 5-12 24-6 25 7 1 11-18 18-17 5 1-3 14 3 14 7 0 9-13 15-12 4 1 0 11 5 11 6 0 8-9 14-8 5 1 6 8 40 3"/></svg></div>
-          <div class="paper" style="--n:1"><p class="paper__head"><b>Electricity bill</b><span>Sample</span></p><table><tr><td>Day units</td><td>8,420</td></tr><tr class="hot"><td>Night units, 10 to 6</td><td>5,960</td></tr><tr><td>Energy charge</td><td>₹1,09,288</td></tr><tr><td>Fixed charge</td><td>₹18,112</td></tr><tr><td><b>Amount due</b></td><td><b>₹1,27,400</b></td></tr></table><p>Pay by the 15th to avoid a surcharge.</p></div>
-          <div class="paper" style="--n:2"><p class="paper__head"><b>Purchase order</b><span>Sample</span></p><p>No. 417, repeat of no. 389</p><table><tr><th>Item</th><th>Quantity</th><th>Rate</th></tr><tr><td>Packing tape</td><td>600</td><td>₹42</td></tr><tr><td>Cartons</td><td>2,400</td><td>₹31</td></tr><tr><td>Hand gloves</td><td>900</td><td>₹18</td></tr></table><p><mark>Rates as last month. No second price taken.</mark></p><p>Approved by</p><svg viewBox="0 0 120 40"><path d="M4 28c8-14 16-24 21-20 6 5-12 24-6 25 7 1 11-18 18-17 5 1-3 14 3 14 7 0 9-13 15-12 4 1 0 11 5 11 6 0 8-9 14-8 5 1 6 8 40 3"/></svg></div>
+          <div class="paper" style="--n:0"><p class="paper__head"><b>Service contract</b><span>Sample</span></p><table><tr><td>Machines covered</td><td>96</td></tr><tr><td>Visits included</td><td>12</td></tr><tr class="hot"><td>Visits used</td><td>2</td></tr><tr><td>Yearly charge</td><td>₹28,80,000</td></tr><tr><td>Renews on</td><td>1 April</td></tr></table><p>Renews by itself unless it is cancelled 60 days before.</p><svg viewBox="0 0 120 40"><path d="M4 28c8-14 16-24 21-20 6 5-12 24-6 25 7 1 11-18 18-17 5 1-3 14 3 14 7 0 9-13 15-12 4 1 0 11 5 11 6 0 8-9 14-8 5 1 6 8 40 3"/></svg></div>
+          <div class="paper" style="--n:1"><p class="paper__head"><b>Electricity bill</b><span>Sample</span></p><table><tr><td>Day units</td><td>2,14,600</td></tr><tr class="hot"><td>Night units, 10 to 6</td><td>1,52,300</td></tr><tr><td>Energy charge</td><td>₹27,88,440</td></tr><tr><td>Fixed charge</td><td>₹4,06,000</td></tr><tr><td><b>Amount due</b></td><td><b>₹31,94,440</b></td></tr></table><p>Pay by the 15th to avoid a surcharge.</p></div>
+          <div class="paper" style="--n:2"><p class="paper__head"><b>Purchase order</b><span>Sample</span></p><p>No. 4417, repeat of no. 4389</p><table><tr><th>Item</th><th>Quantity</th><th>Rate</th></tr><tr><td>Packing tape</td><td>4,800</td><td>₹42</td></tr><tr><td>Cartons</td><td>36,000</td><td>₹31</td></tr><tr><td>Hand gloves</td><td>7,200</td><td>₹18</td></tr></table><p><mark>Rates as last month. No second price taken.</mark></p><p>Approved by</p><svg viewBox="0 0 120 40"><path d="M4 28c8-14 16-24 21-20 6 5-12 24-6 25 7 1 11-18 18-17 5 1-3 14 3 14 7 0 9-13 15-12 4 1 0 11 5 11 6 0 8-9 14-8 5 1 6 8 40 3"/></svg></div>
         </div>
     </div>
   </div>

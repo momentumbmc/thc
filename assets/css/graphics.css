@@ -5,6 +5,42 @@
 @layer graphics {
 
   /* ==========================================================
+     EVERY MOVING SCENE runs on without ever starting over. A part
+     goes round, moves on by exactly one repeat, or goes there and
+     back, and the parts of one drawing keep different time. A
+     scene rests while it is off the screen or behind a closed
+     door, and the round button on a page stops them all.
+     ========================================================== */
+  [data-scene] { --play: running; }
+  [data-scene]:is([data-paused], [data-off]), .folds > :not([data-open]) [data-scene] { --play: paused; }
+  /* more than a screen away it isn't painted either, which keeps phones quick */
+  @media screen { [data-far] svg:not(.i) > *, svg[data-far] > *, .stage[data-far] > *, .sixtysix[data-far] > i { visibility: hidden; } }
+
+  /* --- parts that several drawings share --- */
+  .turns, .whirls, .fan__blades { animation: turn 7.5s linear infinite var(--play); }
+  .turns--back { animation-duration: 6s; animation-direction: reverse; }
+  .turns--slow { animation-duration: 11s; }
+  .whirls { animation-duration: 1.3s; }
+  .trace { animation: trace 1.8s linear infinite var(--play); }
+  .window { animation: window 9s calc(var(--n, 0) * -1.7s) linear infinite var(--play); }
+  .blinks { animation: hum 1.4s infinite var(--play); }
+  .pings { transform-box: fill-box; transform-origin: 50% 50%; animation: pings 2s ease-out infinite var(--play); }
+  .smoke circle { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; animation: puff 6s calc(var(--n) * -1.5s) linear infinite var(--play); }
+
+  /* people move the arm nearer to us, from the shoulder */
+  .reaches, .tosses, .talks, .shields { transform-origin: 5.5px -31px; }
+  .talks { animation: talks 6.5s ease-in-out infinite var(--play); }
+  .talks--2 { animation-duration: 8s; animation-delay: -3s; }
+  @keyframes turn { to { transform: rotate(1turn); } }
+  @keyframes trace { to { transform: translateX(var(--by, -15px)); } }
+  @keyframes window { 0% { opacity: 1; animation-timing-function: step-end; } 40% { opacity: 1; } 44% { opacity: .2; animation-timing-function: step-end; } 70% { opacity: .2; } 74% { opacity: 1; animation-timing-function: step-end; } 100% { opacity: 1; } }
+  @keyframes hum { 50% { opacity: .15; } }
+  @keyframes pings { to { transform: scale(3); opacity: 0; } }
+  @keyframes puff { 0% { transform: scale(.4); opacity: 0; } 18% { opacity: .75; } 100% { transform: translate(17px, -46px) scale(2.2); opacity: 0; } }
+  @keyframes settles { to { transform: translateY(-3px); } }
+  @keyframes talks { 0%, 12% { transform: none; } 20% { transform: rotate(-52deg); } 27% { transform: rotate(-38deg); } 34%, 44% { transform: rotate(-56deg); } 60%, 100% { transform: none; } }
+
+  /* ==========================================================
      HOME HERO. One 20 second story on a board of square cells,
      30 units to a cell: 12 x 16 cells on phones, 25 x 21 on
      wider screens. --u is one unit. A dot sits in the middle of
@@ -12,12 +48,11 @@
      ever cuts through a dot.
      ========================================================== */
   .stage {
-    --w: 360; --u: calc(100cqw / var(--w)); --T: 20s; --play: running;
+    --w: 360; --u: calc(100cqw / var(--w)); --T: 20s;
     position: relative; justify-self: stretch; margin-inline: var(--gutter); aspect-ratio: 360 / 480;
     container-type: inline-size;
   }
   .stage > * { position: absolute; }
-  .stage[data-paused], .stage[data-off] { --play: paused; }
 
   /* --- the board --- */
   .dots { inset: 0 auto auto 0; inline-size: calc(750 * var(--u)); max-inline-size: none; overflow: visible; fill: none; stroke: #9AA6B2; stroke-width: 4; stroke-linecap: round; stroke-dasharray: .01 29.99; }
@@ -45,19 +80,19 @@
     border-block-end: 1px solid #8D9BA7;
     background: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), #E7ECF0 calc(25% - 1px) 25%);
   }
-  .chart__plot i { position: relative; }
+  /* The bars grow once, when the page opens. After that they sway like a field, and the profit drains and comes back with the leak. */
+  .chart__plot i { position: relative; transform-origin: 50% 100%; animation: sway 3.4s calc(var(--i) * -.45s) ease-in-out infinite alternate var(--play); }
   .chart__plot i::before, .chart__plot i::after, .chart__plot i b { content: ""; position: absolute; inset: auto 0 0; transform-origin: 50% 100%; }
-  .chart__plot i::before { block-size: calc(var(--t) * 100%); background: #C5D0DB; animation: bar var(--T) calc(.3s + var(--i) * .19s) infinite both var(--play); }
-  .chart__plot i::after { block-size: calc(var(--p) * 100%); background: var(--blue); animation: bar var(--T) calc(.4s + var(--i) * .19s) infinite both var(--play); }
-  .chart__plot i b { z-index: 1; inset-block-end: calc(var(--p) * 100% - 1px); block-size: calc(var(--g) * 100%); background: var(--blue); animation: gain var(--T) calc(.4s + var(--i) * .19s) infinite both var(--play); }
+  .chart__plot i::before { block-size: calc(var(--t) * 100%); background: #C5D0DB; animation: grow .9s calc(.2s + var(--i) * .07s) cubic-bezier(.2, 0, .1, 1) backwards var(--play); }
+  .chart__plot i::after { block-size: calc(var(--p) * 100%); background: var(--blue); animation: grow .9s calc(.3s + var(--i) * .07s) cubic-bezier(.2, 0, .1, 1) backwards var(--play); }
+  .chart__plot i b { z-index: 1; inset-block-end: calc(var(--p) * 100% - 1px); block-size: calc(var(--g) * 100%); background: var(--blue); animation: grow .9s calc(.7s + var(--i) * .07s) cubic-bezier(.2, 0, .1, 1) backwards var(--play), gain var(--T) calc((var(--i) - 7) * .19s) infinite both var(--play); }
   .chart__axis { display: grid; grid-template-columns: repeat(4, 1fr); color: var(--text-soft); }
-  .chart__leak {
+  .chart__leak, .chart__plot::after {
     position: absolute; z-index: 2; inset: 46% auto auto 70.8%; translate: -50% -50%;
-    inline-size: calc(11 * var(--u)); block-size: calc(11 * var(--u)); border-radius: 50%;
-    background: var(--amber); box-shadow: 0 0 0 calc(2 * var(--u)) var(--white);
-    opacity: 0; animation: found var(--T) infinite both var(--play);
+    inline-size: calc(11 * var(--u)); block-size: calc(11 * var(--u)); border-radius: 50%; opacity: 0;
   }
-  .chart__leak::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--amber); animation: ping 1.7s ease-out infinite var(--play); }
+  .chart__leak { background: var(--amber); box-shadow: 0 0 0 calc(2 * var(--u)) var(--white); animation: found var(--T) infinite both var(--play); }
+  .chart__plot::after { content: ""; border: 2px solid var(--amber); animation: ping var(--T) infinite both var(--play); }
   .chart .chart__tip {
     position: absolute; z-index: 2; inset: -4% auto auto 0; inline-size: calc(136 * var(--u));
     padding: calc(7 * var(--u)) calc(9 * var(--u)); background: var(--ink); color: var(--white);
@@ -71,7 +106,7 @@
   .engines .names { display: none; }
   .engines text { font: 400 14.5px var(--font); fill: var(--text-soft); }
   .engines__all { animation: float 6s ease-in-out infinite var(--play); }
-  .slab { animation: slab var(--T) calc(var(--n) * .3s) infinite both var(--play); }
+  .slab { animation: settles 2.9s calc(var(--n) * -.8s) ease-in-out infinite alternate var(--play); }
   .slip { animation: slip var(--T) infinite both var(--play); }
   .slip__amber { opacity: 0; animation: found var(--T) infinite both var(--play); }
 
@@ -80,13 +115,17 @@
   .launch { z-index: 1; inset: calc(180 * var(--u)) auto auto calc(270 * var(--u)); inline-size: calc(90 * var(--u)); aspect-ratio: 1; background: var(--blue); color: var(--white); }
   .launch svg { inline-size: 100%; block-size: 100%; fill: none; stroke: currentColor; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
   .ship { animation: fly var(--T) infinite both var(--play); }
-  .jet { stroke-dasharray: 1.02 3; stroke-dashoffset: 1.04; transform-origin: calc(var(--side) * 7px) 22px; animation: jet var(--T) infinite both var(--play), spread var(--T) infinite both var(--play); }
-  .fuel { animation: fuel var(--T) infinite both var(--play); }
-  .fuel path { stroke-dasharray: 38 34; animation: burn 1.05s linear infinite var(--play); }
-  .fuel path + path { stroke-dasharray: 18 54; stroke-dashoffset: -22; animation-delay: -.5s; }
+  .jet { opacity: 0; transform-origin: calc(var(--side) * 7px) 22px; animation: jet var(--T) infinite both var(--play); }
+  /* each stroke grows out of the nozzle, then falls behind */
+  .fuel { opacity: 0; stroke: var(--amber); animation: fuel var(--T) infinite both var(--play); }
+  .fuel--calm { opacity: 1; stroke: currentColor; animation-name: fuel-calm; }
+  .fuel path { transform-origin: 0 24px; animation: burn 2.1s linear infinite var(--play); }
+  .fuel path:nth-child(even) { transform: translateY(72px); animation-delay: -1.05s; }
+  .fuel path:nth-child(n + 3) { animation-name: burn-short; animation-delay: -.5s; }
+  .fuel path:nth-child(4) { animation-delay: -1.55s; }
   .smile { stroke-width: 1.6; }
   .smile__eyes { opacity: 0; fill: currentColor; stroke: none; transform-origin: 17px 24px; animation: eyes var(--T) infinite both var(--play); }
-  .smile__grin { opacity: 0; stroke-dasharray: 1.02 3; animation: grin var(--T) infinite both var(--play); }
+  .smile__grin { opacity: 0; transform-origin: 25px 24px; animation: grin var(--T) infinite both var(--play); }
 
   /* --- the people, heads above the frame and in front of the chart --- */
   .photo { --p: 470; z-index: 2; inset: auto auto 0 calc(-60 * var(--u)); inline-size: calc(var(--p) * var(--u)); block-size: calc(var(--p) * 827 / 1600 * var(--u)); overflow: clip; }
@@ -114,11 +153,11 @@
   @container hero (inline-size >= 60rem) { .stage { margin-inline: 0; } .dots { clip-path: none; } }
   @container hero (60rem <= inline-size < 68rem) { .engines text { font-size: 15.5px; } }
 
-  @keyframes bar { 0% { transform: scaleY(0); opacity: 1; animation-timing-function: cubic-bezier(.2, 0, .1, 1); } 5% { transform: none; } 82% { transform: none; opacity: 1; } 86.5% { transform: none; opacity: 0; } 86.6%, 100% { transform: scaleY(0); opacity: 0; } }
-  @keyframes gain { 0%, 41% { transform: scaleY(0); opacity: 1; animation-timing-function: cubic-bezier(.2, 0, .1, 1); } 49% { transform: none; } 82% { transform: none; opacity: 1; } 86.5% { transform: none; opacity: 0; } 86.6%, 100% { transform: scaleY(0); opacity: 0; } }
+  @keyframes grow { from { scale: 1 0; } }
+  @keyframes sway { from { transform: scaleY(.965); } to { transform: scaleY(1.03); } }
+  @keyframes gain { 0%, 26% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .6); } 35%, 47% { transform: scaleY(0); animation-timing-function: cubic-bezier(.2, 0, .1, 1); } 57%, 100% { transform: none; } }
   @keyframes found { 0%, 26% { opacity: 0; transform: translateY(.5rem); } 28.5%, 45% { opacity: 1; transform: none; } 47%, 100% { opacity: 0; transform: none; } }
-  @keyframes ping { to { transform: scale(2.6); opacity: 0; } }
-  @keyframes slab { 0%, 11% { opacity: 0; transform: translateY(-30px); } 14.5%, 83% { opacity: 1; transform: none; } 87%, 100% { opacity: 0; transform: translateY(-16px); } }
+  @keyframes ping { 0%, 28% { transform: none; opacity: 0; } 28.5%, 36.6% { transform: none; opacity: 1; animation-timing-function: ease-out; } 36.5%, 44.6%, 100% { transform: scale(2.6); opacity: 0; } }
   @keyframes slip { 0%, 24% { transform: none; animation-timing-function: cubic-bezier(.85, 0, 0, 1); } 28%, 45% { transform: translate(32px, 16px); animation-timing-function: cubic-bezier(.85, 0, 0, 1); } 49%, 100% { transform: none; } }
   @keyframes float { 50% { transform: translateY(-4px); } }
   @keyframes fly {
@@ -142,19 +181,50 @@
     100% { transform: none; }
   }
   @keyframes jet {
-    0%, 13.5% { stroke-dashoffset: 1.04; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .9, .7); }
-    18%, 25.5% { stroke-dashoffset: 0; opacity: 1; }
-    27.5% { stroke-dashoffset: 0; opacity: 0; }
-    27.6%, 64% { stroke-dashoffset: 1.04; opacity: 0; }
-    64.1% { stroke-dashoffset: 1.04; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .9, .7); }
-    67.5%, 69.5% { stroke-dashoffset: 0; opacity: 1; }
-    73%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    0%, 13.4% { transform: rotate(0deg) scaleY(0); opacity: 0; }
+    13.5% { transform: rotate(0deg) scaleY(0); opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .9, .7); }
+    18% { transform: rotate(0deg) scaleY(1); }
+    21.5% { transform: rotate(calc(var(--side) * -15deg)) scaleY(1); }
+    25.5% { transform: rotate(calc(var(--side) * -17deg)) scaleY(1); opacity: 1; }
+    27.5% { transform: rotate(calc(var(--side) * -18deg)) scaleY(1); opacity: 0; }
+    27.6%, 64% { transform: rotate(0deg) scaleY(0); opacity: 0; }
+    64.1% { transform: rotate(0deg) scaleY(0); opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .9, .7); }
+    67.5% { transform: rotate(calc(var(--side) * -4deg)) scaleY(1); }
+    69.5% { transform: rotate(calc(var(--side) * -14deg)) scaleY(1); opacity: 1; }
+    73% { transform: rotate(calc(var(--side) * -18deg)) scaleY(1); opacity: 0; }
+    73.1%, 100% { transform: rotate(0deg) scaleY(0); opacity: 0; }
   }
-  @keyframes spread { 0%, 18% { transform: none; } 21.5% { transform: rotate(calc(var(--side) * -15deg)); } 27.5% { transform: rotate(calc(var(--side) * -18deg)); } 27.6%, 66% { transform: none; } 70% { transform: rotate(calc(var(--side) * -15deg)); } 73%, 100% { transform: rotate(calc(var(--side) * -18deg)); } }
-  @keyframes fuel { 0%, 27.8% { opacity: 0; stroke: var(--amber); } 28.5%, 44.5% { opacity: 1; stroke: var(--amber); } 47.5%, 64% { opacity: 1; stroke: var(--white); } 65.5%, 100% { opacity: 0; stroke: var(--white); } }
-  @keyframes burn { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -72; } }
+  @keyframes fuel { 0%, 27.8% { opacity: 0; } 28.5%, 45% { opacity: 1; } 47%, 100% { opacity: 0; } }
+  @keyframes fuel-calm { 0%, 44.5% { opacity: 0; } 46.5%, 64% { opacity: 1; } 65.5%, 100% { opacity: 0; } }
+  @keyframes burn { 0% { transform: translateY(0) scaleY(0); } 26.4% { transform: translateY(0) scaleY(1); } 100% { transform: translateY(106px) scaleY(1); } }
+  @keyframes burn-short { 0% { transform: translateY(0) scaleY(0); } 12.5% { transform: translateY(0) scaleY(1); } 100% { transform: translateY(126px) scaleY(1); } }
   @keyframes eyes { 0%, 73% { opacity: 0; transform: none; } 74.5%, 80.5% { opacity: 1; transform: none; } 81.5% { transform: scaleX(.12); } 82.5% { transform: none; } 87% { opacity: 1; } 89.5%, 100% { opacity: 0; } }
-  @keyframes grin { 0%, 74% { stroke-dashoffset: 1.04; opacity: 0; } 74.1% { opacity: 1; } 79%, 87% { stroke-dashoffset: 0; opacity: 1; } 89.5%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes grin { 0%, 74% { transform: scale(.2, .5); opacity: 0; } 75% { transform: scale(.2, .5); opacity: 1; animation-timing-function: cubic-bezier(.3, 0, .1, 1); } 79%, 87% { transform: none; opacity: 1; } 89.5%, 100% { transform: none; opacity: 0; } }
+
+  /* ==========================================================
+     HOME, FURTHER DOWN. Two small pictures and four colour cards
+     ========================================================== */
+  /* the working days rise and sink, the lost ones lie still */
+  .rises { animation: rises 2.7s calc(var(--n) * -.3s) ease-in-out infinite alternate var(--play); }
+  .tile__art .trace { --by: -42px; animation-duration: 2.2s; }
+  @keyframes rises { to { transform: translateY(-7px); } }
+
+  /* money runs along the lines and in under the coin, which lies on top of them */
+  .flow { stroke-dasharray: 58 14; animation: flow 1.6s linear infinite var(--play); }
+  .flow ~ circle { fill: var(--card); }
+  .flow:nth-of-type(2) { stroke-dashoffset: 26; animation-duration: 2.1s; }
+  .flow:nth-of-type(3) { stroke-dashoffset: 47; animation-duration: 1.85s; }
+  .coin { transform-origin: 216px 116px; animation: coin 6s -3s ease-in-out infinite alternate var(--play); }
+  .who circle { fill: var(--white); animation: who 18s calc(var(--n) * -.6s) infinite var(--play); }
+  .less path { transform-box: fill-box; transform-origin: 50% 100%; animation: less 2.4s ease-in-out infinite alternate var(--play); }
+  .less path:nth-child(2) { animation-delay: -.45s; } .less path:nth-child(3) { animation-delay: -.9s; } .less path:nth-child(4) { animation-delay: -1.35s; }
+  .less path:nth-child(5) { animation-delay: -1.8s; } .less path:nth-child(6) { animation-delay: -2.25s; } .less path:nth-child(7) { animation-delay: -2.7s; }
+  .drawer { animation: drawer 9s -1s ease-in-out infinite var(--play); }
+  @keyframes flow { to { transform: translateX(72px); } }
+  @keyframes coin { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+  @keyframes who { 0%, 5% { opacity: 0; } 7%, 98% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes less { to { transform: scaleY(.88); } }
+  @keyframes drawer { 0%, 30% { transform: none; } 52%, 74% { transform: translate(82px, -41px); } 100% { transform: none; } }
 
   /* ==========================================================
      37 DAY STRIP
@@ -172,13 +242,17 @@
      ========================================================== */
   .room { overflow: clip; }
   .room__scene { position: relative; container-type: inline-size; align-self: center; }
-  @container (inline-size < 44rem) { .room__scene { order: -1; margin-block: -1.5rem 3.5rem; } }
+  @container (inline-size < 44rem) { .room__scene { order: -1; margin-block: -1.25rem 1.5rem; } }
   .office { inline-size: 100%; block-size: auto; overflow: visible; }
+  .types { transform-origin: 4px 0; animation: types 5.5s infinite var(--play); }
+  @keyframes types { 0%, 100% { transform: scaleX(.15); animation-timing-function: steps(6, end); } 55%, 92% { transform: none; } }
   .lit { transition: opacity .3s calc(var(--n) * .17s); }
   .room:not([data-on]) .lit { opacity: 0; }
   .fan { --u: calc(100cqi / 656); position: absolute; inset: calc((var(--y) + 132) * var(--u)) auto auto calc((var(--x) + 300) * var(--u)); }
   .fan__disc { position: absolute; inline-size: calc(110 * var(--u)); aspect-ratio: 1; margin: calc(-55 * var(--u)); transform: matrix(1, .5, -1, .5, 0, 0); }
   .fan__blur, .fan__blades { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+  .fan__blades { animation-duration: .98s; }
+  .fan + .fan .fan__blades { animation-duration: 1.11s; }
   .fan__blur { border-radius: 50%; background: radial-gradient(closest-side, transparent 15%, rgb(205 222 234 / .16) 18%, rgb(230 240 248 / .26) 95%, transparent 97%); transition: opacity 1.6s; }
   .fan__rod { position: absolute; inline-size: calc(24 * var(--u)); margin: calc(-142 * var(--u)) 0 0 calc(-12 * var(--u)); max-inline-size: none; }
   .room:not([data-on]) .fan__blur { opacity: 0; }
@@ -189,7 +263,170 @@
   .switch[aria-pressed="false"] .switch__plate i { rotate: 180deg; }
   .switch[aria-pressed="false"] .switch__plate i::after { background: #9FB0BD; }
   .switch:active .switch__plate i { scale: .95; }
-  @container (inline-size < 30rem) { .switch { inset-block-end: -4rem; flex-direction: row; gap: .875rem; } .switch__plate { inline-size: 2.75rem; block-size: 3.5rem; } .switch__plate i { inline-size: 1.25rem; block-size: 2rem; } }
+  @container (inline-size < 30rem) { .switch { inset-block-end: -1.25rem; flex-direction: row; gap: .875rem; } .switch__plate { inline-size: 2.75rem; block-size: 3.5rem; } .switch__plate i { inline-size: 1.25rem; block-size: 2rem; } }
+
+  /* ==========================================================
+     MONDAY MORNING, behind four doors: a phone, one month's
+     money, a boardroom and a tablet. Everything that moves in
+     them could move like that on a real desk. --x and --y say
+     where the picture stands while its door is closed.
+     ========================================================== */
+
+  /* --- 1. everybody writes that all is well. One message at a time, each a row further up --- */
+  .morning--built { --x: calc(var(--open) * -.27 + 12rem); --y: 8.5rem; }
+  .phone {
+    --w: min(19rem, 100cqi - 3rem); --row: 5.25rem;
+    position: absolute; inset: 3rem auto auto 50%; inline-size: var(--w); block-size: 40rem; margin-inline-start: calc(var(--w) / -2 - .25rem); padding: .5rem;
+    border-radius: 2.5rem; background: #0A1B27; box-shadow: 0 2rem 4rem rgb(3 18 58 / .4), inset 0 0 0 1px #3A566B; rotate: 4deg; overflow: hidden;
+  }
+  .phone__head { display: grid; gap: .125rem; padding: 1.25rem 1.125rem .75rem; border-radius: 2rem 2rem 0 0; border-block-end: 1px solid #C5DAF7; background: var(--white); color: var(--ink); font-size: .9375rem; line-height: 1.25; }
+  .phone__head span { font-size: .8125rem; color: #44525E; }
+  .phone__view { block-size: 31.5rem; overflow: hidden; background: #E9F1FC; }
+  .phone__feed { animation: messages 21s cubic-bezier(.3, .7, .2, 1) infinite var(--play); }
+  .phone__feed li { display: grid; grid-template-columns: 2.125rem 1fr; gap: .5rem; align-items: start; block-size: var(--row); padding: .625rem .875rem 0; color: var(--ink); }
+  .phone__feed i { display: grid; place-items: center; block-size: 2.125rem; border-radius: 50%; background: #C5DAF7; font: 500 .75rem/1 var(--font); }
+  .phone__feed p { justify-self: start; padding: .5rem .75rem .5625rem; border-radius: .25rem 1rem 1rem; background: var(--white); font-size: .9375rem; line-height: 1.28; }
+  .phone__feed b { display: block; font-size: .75rem; line-height: 1.3; color: var(--blue); }
+  .phone__feed .is-true :is(i, p) { background: var(--amber); }
+  .phone__feed .is-true b { color: var(--ink); }
+  @keyframes messages {
+    0%, 8.5% { transform: none; }
+    11%, 19.5% { transform: translateY(calc(var(--row) * -1)); }
+    22%, 30.5% { transform: translateY(calc(var(--row) * -2)); }
+    33%, 41.5% { transform: translateY(calc(var(--row) * -3)); }
+    44%, 52.5% { transform: translateY(calc(var(--row) * -4)); }
+    55%, 63.5% { transform: translateY(calc(var(--row) * -5)); }
+    66%, 74.5% { transform: translateY(calc(var(--row) * -6)); }
+    77%, 85.5% { transform: translateY(calc(var(--row) * -7)); }
+    88%, 97.5% { transform: translateY(calc(var(--row) * -8)); }
+    100% { transform: translateY(calc(var(--row) * -9)); }
+  }
+
+  /* --- 2. money comes in on the left and leaves on the right --- */
+  .morning--building { --x: -7.75rem; --y: 5.5rem; }
+  .money { position: absolute; inset: 0; color: var(--ink); }
+  .money svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+  .money .own { fill: var(--white); }
+  .money .lent { fill: #DDB7F4; }
+  .money__run { animation: money-runs 9s linear infinite var(--play); }
+  .money p { position: absolute; z-index: 1; inset-block-start: calc(var(--y) / 6.4 * 1%); block-size: calc(var(--h) / 6.4 * 1%); display: flex; align-items: center; gap: .375em; font-size: .9375rem; line-height: 1.25; white-space: nowrap; transition: opacity .4s; }
+  .money .money__in { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; padding-inline-start: .875rem; }
+  .money .money__out { inset-inline-start: 50%; }
+  .money .money__total { color: var(--white); }
+  .money .money__note { inset: auto 1.25rem 1.5rem auto; block-size: auto; font-size: var(--t-xs); color: #EBD7F7; }
+  .doors .morning:not([data-open]) .money p { opacity: 0; }
+  @keyframes money-runs { to { transform: translateX(440px); } }
+
+  /* --- 3. somebody at the back has a laser pointer. It goes round the number, along the line under it and rests on "estimated" --- */
+  .morning--running { --x: -1rem; --y: 6.75rem; }
+  .board { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+  .board text { font: 400 14px var(--font); fill: #44525E; }
+  .board .board__item { font-size: 18px; fill: var(--ink); }
+  .board .board__sum { font-size: 44px; font-weight: 300; letter-spacing: -.01em; fill: var(--ink); }
+  /* across and down are two movements half a step apart, which is what makes the rounds round */
+  .laser { transform: translateX(90px); animation: laser-across 15s cubic-bezier(.37, 0, .63, 1) infinite var(--play); }
+  .laser > g { transform: translateY(222px); animation: laser-down 15s cubic-bezier(.37, 0, .63, 1) infinite var(--play); }
+  @keyframes laser-across {
+    0% { transform: translateX(90px); } 4% { transform: translateX(94px); } 9% { transform: translateX(88px); }
+    16% { transform: translateX(36px); } 28% { transform: translateX(389px); } 40% { transform: translateX(40px); } 52% { transform: translateX(385px); } 64% { transform: translateX(37px); }
+    78% { transform: translateX(240px); } 93% { transform: translateX(92px); } 96% { transform: translateX(87px); } 100% { transform: translateX(90px); }
+  }
+  @keyframes laser-down {
+    0% { transform: translateY(222px); } 3% { transform: translateY(220px); } 9% { transform: translateY(223px); }
+    22% { transform: translateY(140px); } 34% { transform: translateY(202px); } 46% { transform: translateY(138px); } 58% { transform: translateY(200px); }
+    70% { transform: translateY(222px); } 82% { transform: translateY(221px); } 95% { transform: translateY(224px); } 100% { transform: translateY(222px); }
+  }
+  .leans { transform-origin: 0 150px; animation: leans-over 11s ease-in-out infinite var(--play); }
+  @keyframes leans-over { 0%, 12% { transform: none; } 22%, 48% { transform: rotate(5deg) translateX(3px); } 58%, 74% { transform: none; } 82%, 90% { transform: rotate(-2deg); } 100% { transform: none; } }
+
+  /* --- 4. one tablet with two things to read: the patient and the contract --- */
+  .morning--doctor { --x: calc(var(--open) * -.27 + 13.5rem); --y: 8rem; }
+  .tablet {
+    --w: min(24.5rem, 100cqi - 3.5rem); --row: 4.5rem;
+    position: absolute; inset: 2.75rem auto auto 50%; inline-size: var(--w); block-size: 40rem; margin-inline-start: calc(var(--w) / -2 - .25rem); padding: .75rem;
+    border-radius: 1.75rem; background: #000; box-shadow: 0 0 0 2px #9FB1BF, 0 2rem 4rem rgb(0 0 0 / .5); rotate: -3deg; overflow: hidden;
+  }
+  .doors .tablet { --w: min(24.5rem, var(--open) * .54 - 1.75rem); }
+  .tablet p { max-inline-size: none; }
+  .tablet__ward { position: relative; block-size: 12.5rem; padding: 1rem 1.25rem; border-radius: 1.125rem 1.125rem 0 0; background: #07263A; color: #BFE3FF; overflow: hidden; }
+  .tablet__ward p { display: flex; justify-content: space-between; align-items: baseline; font-size: .9375rem; }
+  .tablet__ward span { font-size: 2.25rem; line-height: 1; font-weight: 300; }
+  .ecg { position: absolute; inset: 3.75rem 0 .75rem; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 12% 92%, transparent); mask: linear-gradient(90deg, transparent, #000 12% 92%, transparent); }
+  .ecg svg { inline-size: 400%; max-inline-size: none; block-size: 100%; fill: none; stroke: #BFE3FF; stroke-width: 3.4; stroke-linejoin: round; stroke-linecap: round; animation: heart-runs 9.6s linear infinite var(--play); }
+  .ecg__glow { stroke-width: 15; opacity: .16; }
+  .tablet__doc { block-size: 27rem; background: var(--white); color: var(--ink); overflow: hidden; }
+  .tablet__title { position: relative; z-index: 1; padding: .875rem 1.25rem .75rem; background: #E8EBEE; font-size: .9375rem; font-weight: 600; line-height: 1.3; }
+  .tablet__view { block-size: 22rem; overflow: hidden; }
+  .tablet__roll { animation: small-print 21s cubic-bezier(.3, .7, .2, 1) infinite var(--play); }
+  .tablet__roll p { display: grid; grid-template-columns: 2.25rem 1fr; align-content: start; block-size: var(--row); padding: .875rem 1.25rem 0; font-size: .875rem; line-height: 1.4; color: #44525E; }
+  .tablet__roll b { font-weight: 500; }
+  .tablet__roll p:has(mark) { color: var(--ink); }
+  .tablet__roll mark { background: #FFD073; color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  @keyframes heart-runs { to { transform: translateX(-50%); } }
+  @keyframes small-print {
+    0%, 14% { transform: none; }
+    16.5%, 30.5% { transform: translateY(calc(var(--row) * -1)); }
+    33%, 47% { transform: translateY(calc(var(--row) * -2)); }
+    49.5%, 63.5% { transform: translateY(calc(var(--row) * -3)); }
+    66%, 80.5% { transform: translateY(calc(var(--row) * -4)); }
+    83%, 97.5% { transform: translateY(calc(var(--row) * -5)); }
+    100% { transform: translateY(calc(var(--row) * -6)); }
+  }
+
+  /* --- one under the other: the light of the screen falls on the whole wall --- */
+  @container (inline-size < 70rem) {
+    .phone { inset-block-start: 1.25rem; }
+    .tablet { inset-block-start: 1.5rem; }
+    .money { inset: -2.25rem 0 -.5rem; }
+    .money .money__note { inset-block-end: 1.75rem; }
+    .board__light { display: none; }
+    .morning--running::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle 30rem at var(--at, 60%) 22rem, #1F55B4 10%, rgb(31 85 180 / .45) 48%, transparent); transition: opacity .6s; }
+    .folds > .morning--running:not([data-open])::before { opacity: 0; }
+  }
+  @container (44rem <= inline-size < 70rem) {
+    .morning--running { --at: 76%; }
+    /* the tablet keeps clear of the words, and the marked clause is in the picture even when nothing moves */
+    .tablet { --w: min(24.5rem, 50cqi - 3.5rem); --row: 5rem; }
+    .tablet__roll { transform: translateY(calc(var(--row) * -1)); }
+  }
+  @container (inline-size >= 44rem) { .mornings:not(.doors) .board { inset: -2.75rem 0 auto auto; inline-size: min(100%, 27rem); block-size: auto; aspect-ratio: 442 / 576; } }
+
+  /* --- phones: a short picture that says it at a glance, one thing moving in it, and the words right below --- */
+  @container (inline-size < 44rem) {
+    .phone, .tablet { --w: min(21.5rem, 100cqi - 1.5rem); inset-block-start: 1rem; margin-inline-start: calc(var(--w) / -2); padding: .5rem .5rem 0; rotate: none; }
+    .phone { --row: 3.25rem; border-radius: 2rem; }
+    .phone__head { display: flex; justify-content: space-between; align-items: baseline; padding: .75rem 1rem .5rem; border-radius: 1.5rem 1.5rem 0 0; font-size: .875rem; }
+    .phone__feed { transform: translateY(calc(var(--row) * -2)); animation-duration: 28s; animation-delay: -6.3s; }
+    .phone__feed li { grid-template-columns: 1fr; padding: .375rem .625rem 0; }
+    .phone__feed i { display: none; }
+    .phone__feed p { padding: .3125rem .75rem .375rem; font-size: .875rem; }
+
+    .money { inset: -1.125rem 0 -2.0625rem; }
+    .money p { font-size: .8125rem; }
+    .money .money__total:not(.money__out) { padding-inline-start: .875rem; }
+    .money .money__note { inset-block-end: 2.5rem; font-size: .75rem; }
+    .money__run { animation-duration: 14s; }
+
+    .board { inset: -2.875rem auto auto max(0px, 100% - 24rem); inline-size: min(112%, 24rem); block-size: auto; aspect-ratio: 442 / 576; }
+    .board__date, .board__bars { display: none; }
+    .board__people { transform: translateY(-176px); }
+    .leans { animation: none; }
+    .morning--running::before { background: radial-gradient(circle 20rem at 60% 10rem, #1F55B4 10%, rgb(31 85 180 / .45) 48%, transparent); }
+
+    .tablet { --row: 3.75rem; border-radius: 1.5rem; }
+    .tablet__ward { block-size: 4.5rem; padding: 0 1rem; border-radius: 1rem 1rem 0 0; }
+    .tablet__ward p { block-size: 100%; align-items: center; }
+    .ecg { inset: .25rem 4rem .25rem 4.25rem; }
+    .tablet__title { padding: .5rem 1rem; font-size: .875rem; }
+    .tablet__roll { transform: translateY(calc(var(--row) * -2)); animation: none; }
+    .tablet__roll p { padding: .625rem 1rem 0; }
+  }
+  @container (inline-size < 20rem) {
+    .money__out span { display: none; }
+    .tablet { --row: 4.25rem; }
+    .tablet__ward { block-size: 3.75rem; }
+    .tablet__roll p { grid-template-columns: 2rem 1fr; padding-inline: .75rem; font-size: .8125rem; }
+  }
 
   /* ==========================================================
      THE ELEPHANT, in dots
@@ -201,6 +438,16 @@
   .elephant[data-show="all"] path { stroke: var(--blue); }
   .elephant[data-show="all"] .p-ear { stroke: #5C97EB; }
   .elephant[data-show="all"] .p-far { stroke: #9CC2F4; }
+  /* Ear, trunk and tail sway row by row, so the animal stays on its grid. Each hangs from the first row that has room beside it. */
+  .p-ear, .hangs { --lean: 5deg; transform-origin: 0 98px; animation: leans 2.3s -.6s ease-in-out infinite alternate var(--play); }
+  .hangs { transform-origin: 0 202px; animation-duration: 3.4s; }
+  .hangs--tail { --lean: 8deg; animation-duration: 1.6s; }
+  .hangs--trunk .hangs--tip { transform-origin: 0 309px; animation-delay: 0s; }
+  .hangs--tail .hangs--tip { --lean: 10deg; transform-origin: 0 264px; animation-duration: 1.6s; animation-delay: -.2s; }
+  @keyframes leans { from { transform: skewX(calc(var(--lean) * -1)); } to { transform: skewX(var(--lean)); } }
+  .beast { position: relative; }
+  .beast .elephant { overflow: visible; }
+  .beast .scene-toggle { inset: auto auto 0 0; }
   .parts > li + li { border-block-start: 1px solid var(--line); }
   .parts button { display: grid; grid-template-columns: 1.5rem 1fr; align-items: center; inline-size: 100%; min-block-size: 3.25rem; padding-block: .625rem; font-size: 1.0625rem; line-height: 1.4; color: var(--text-soft); transition: color .2s; }
   .parts button::before { content: ""; inline-size: .625rem; block-size: .625rem; border-radius: 50%; background: #B4D0F5; transition: background .2s, scale .2s; }
@@ -210,6 +457,106 @@
 
   /* words inside a drawing; --say keeps them readable when the drawing gets small */
   .says text { font: 500 var(--say, 13px) var(--font); fill: var(--text); }
+
+  /* ==========================================================
+     LIVING PHOTOS on the service cards. One thing moves in each,
+     and only what would move in the room: tea steams, a page
+     lifts in the draught, a drop falls. The photo is cut a hair
+     larger than its frame. Positions are pixels of the photo,
+     800 by 1192.
+     ========================================================== */
+  .live { overflow: hidden; container: art / size; }
+  .live__plate { position: absolute; inset-block-end: -1px; inset-inline-start: 50%; inline-size: max(100cqi, 67.12cqb + 2px); aspect-ratio: 800 / 1192; translate: -50% 0; container-type: inline-size; transform: scale(var(--zoom, 1)); transform-origin: var(--at, 50% 100%); }
+  .live__plate > :is(img, svg) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; overflow: visible; }
+  .live__plate > i { position: absolute; inset-inline-start: calc(var(--x) / 8 * 1%); inset-block-start: calc(var(--y) / 11.92 * 1%); inline-size: calc(var(--w) / 8 * 1%); block-size: calc(var(--h) / 11.92 * 1%); }
+
+  /* how near the camera stands */
+  .live--engineer { --zoom: 1.5; --at: 45% 65%; }
+  .live--costs { --zoom: 1.08; --at: 40% 100%; }
+  .live--people { --zoom: 1.1; --at: 62% 84%; }
+  .live--growth { --zoom: 1.24; --at: 22% 92%; }
+  .live--technology { --zoom: 1.12; --at: 58% 88%; }
+  /* in a frame wider than it is tall, the point --look sits in the middle and the photo is --near times as wide as the frame. Its foot never comes up into view */
+  @container art (aspect-ratio > 1) {
+    .live__plate { --tall: calc(var(--near, 1) * 149cqi); inset: 50% auto auto 50%; inline-size: calc(var(--near, 1) * 100cqi); transform: none; translate: calc(var(--look-x, 400) / -8 * 1%) calc(-1 * min(var(--look-y, 850) / 1192 * var(--tall), var(--tall) - 50cqb)); }
+  }
+  .live--audit { --look-y: 815; }
+  .live--partner { --look-y: 800; }
+  .live--humetrics { --look-y: 740; }
+  .live--engineer { --near: 1.3; --look-x: 420; --look-y: 730; }
+  .live--growth { --near: 1.1; --look-x: 366; }
+  .live--technology { --look-y: 830; }
+
+  /* --- partner and technology: hot tea. Two veils climb at different speeds, each by exactly one repeat --- */
+  .steam { overflow: hidden; opacity: var(--o); -webkit-mask-image: radial-gradient(50% 50% at 50% 58%, #000 10%, transparent); mask-image: radial-gradient(50% 50% at 50% 58%, #000 10%, transparent); }
+  .steam::before, .steam::after { content: ""; position: absolute; inset: 0 0 auto; aspect-ratio: 1 / 6; background: url(../img/steam-1.webp) 50% 0 / 100% auto; animation: climbs var(--t) calc(var(--n) * -2.3s) linear infinite var(--play); }
+  .steam::after { inset-inline: -12%; background-image: url(../img/steam-2.webp); opacity: .7; animation-duration: calc(var(--t) * 1.55); }
+  @keyframes climbs { to { transform: translateY(-33.3333%); } }
+
+  /* --- audit: a heartbeat, where the stethoscope touches the ledger --- */
+  .heard { fill: none; stroke: #fff; stroke-width: 5; opacity: 0; animation: heard 1.9s infinite var(--play); }
+  .heard + .heard { stroke-width: 4; animation-delay: -1.58s; }
+  @keyframes heard { 0% { opacity: 0; transform: scale(.34); animation-timing-function: cubic-bezier(.2, .6, .4, 1); } 8% { opacity: .85; } 70%, 100% { opacity: 0; transform: none; } }
+
+  /* --- humetrics: a draught gets under today's page. The page is cut out of the photo itself --- */
+  .live__plate > .leaf { inset: 0; inline-size: 100%; block-size: 100%; background: url(../img/card-humetrics.webp) 0 0 / 100% 100%; clip-path: polygon(34.9% 47.1%, 68.3% 49.75%, 60.75% 79.4%, 27% 74.75%); transform-origin: 51.6% 48.4%; transform: perspective(110cqi) rotate3d(.993, .118, 0, 9deg); animation: page-lifts 4.4s ease-in-out infinite var(--play); }
+  .leaf::after { content: ""; position: absolute; inset: 0; background: linear-gradient(178deg, transparent 52%, rgb(30 45 90 / .5) 80%); opacity: .5; animation: page-dims 4.4s ease-in-out infinite var(--play); }
+  .live__plate > .leaf-shade { inset: 0; inline-size: 100%; block-size: 100%; background: linear-gradient(178deg, transparent 58%, rgb(12 22 60 / .85) 79%); clip-path: polygon(34.9% 47.1%, 68.3% 49.75%, 60.9% 79.6%, 26.9% 74.9%); opacity: .7; animation: page-dims 4.4s ease-in-out infinite var(--play); }
+  @keyframes page-lifts { 0%, 100% { transform: perspective(110cqi) rotate3d(.993, .118, 0, 1deg); } 22% { transform: perspective(110cqi) rotate3d(.993, .118, 0, 17deg); } 34% { transform: perspective(110cqi) rotate3d(.993, .118, 0, 11deg); } 48% { transform: perspective(110cqi) rotate3d(.993, .118, 0, 21deg); } 74% { transform: perspective(110cqi) rotate3d(.993, .118, 0, 3deg); } }
+  @keyframes page-dims { 0%, 100% { opacity: .05; } 22% { opacity: .75; } 34% { opacity: .5; } 48% { opacity: .95; } 74% { opacity: .15; } }
+
+  /* --- engineer: a lamp goes over the board and stops wherever something might be wrong. It is the same photo, brighter,
+         seen through a hole: the hole moves, and the photo behind it moves the other way and so stays put --- */
+  .live--engineer img { filter: brightness(.62); }
+  .live__plate > .lamp { inset: 0; inline-size: 100%; block-size: 100%; clip-path: polygon(22.4% 44.8%, 66.2% 42.7%, 67.6% 43.2%, 83.2% 78.6%, 82.6% 79.4%, 39% 83.1%, 37.6% 82.4%); }
+  .lamp i, .lamp b { position: absolute; inset: 0; animation: lamp-goes 15s ease-in-out infinite var(--play); }
+  .lamp i { --s: 1; -webkit-mask: radial-gradient(circle 20cqi at 50% 50%, #000 24%, rgb(0 0 0 / .55) 58%, transparent); mask: radial-gradient(circle 20cqi at 50% 50%, #000 24%, rgb(0 0 0 / .55) 58%, transparent); }
+  .lamp b { --s: -1; background: url(../img/card-engineer.webp) 0 0 / 100% 100%; filter: brightness(1.9) saturate(.88); }
+  @keyframes lamp-goes {
+    0%, 9% { transform: translate(calc(var(--s) * -12.5%), calc(var(--s) * .3%)); }
+    14%, 22% { transform: translate(calc(var(--s) * 8.8%), calc(var(--s) * -.5%)); }
+    27%, 36% { transform: translate(calc(var(--s) * 18%), calc(var(--s) * 13.8%)); }
+    41%, 49% { transform: translate(calc(var(--s) * 15%), calc(var(--s) * 25.5%)); }
+    54%, 63% { transform: translate(calc(var(--s) * -2.5%), calc(var(--s) * 28%)); }
+    68%, 76% { transform: translate(calc(var(--s) * -12.5%), calc(var(--s) * 17%)); }
+    81%, 95% { transform: translate(calc(var(--s) * 3%), calc(var(--s) * 12.2%)); }
+    100% { transform: translate(calc(var(--s) * -12.5%), calc(var(--s) * .3%)); }
+  }
+
+  /* --- costs: the tag turns on its string. The printed price is in front, the price you get when you ask is on the back --- */
+  .tag { transform-origin: 299px 712px; animation: tag-sways 5.3s ease-in-out infinite alternate var(--play); }
+  .tag__turn { transform-origin: 300px 0; animation: tag-turns 11s infinite var(--play); }
+  .tag text { fill: var(--ink); text-anchor: middle; font: 600 42px var(--font); letter-spacing: -.01em; }
+  .tag .tag__mrp { font-size: 24px; font-weight: 400; letter-spacing: .06em; }
+  .tag__pen { fill: none; stroke: #1B3F8F; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .tag__red { fill: none; stroke: #C1272D; stroke-width: 3.6; stroke-linecap: round; }
+  .tag__front { opacity: 0; animation: tag-front 11s step-end infinite var(--play); }
+  .tag__back { animation: tag-back 11s step-end infinite var(--play); }
+  .tag__dim { opacity: 0; animation: tag-dims 11s infinite var(--play); }
+  @keyframes tag-sways { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+  @keyframes tag-turns { 0%, 34%, 47%, 87% { transform: none; animation-timing-function: cubic-bezier(.55, 0, .9, .5); } 40%, 93% { transform: scaleX(.02); animation-timing-function: cubic-bezier(.1, .5, .45, 1); } 100% { transform: none; } }
+  @keyframes tag-front { 0% { opacity: 1; } 40% { opacity: 0; } 93%, 100% { opacity: 1; } }
+  @keyframes tag-back { 0% { opacity: 0; } 40% { opacity: 1; } 93%, 100% { opacity: 0; } }
+  @keyframes tag-dims { 0%, 34%, 47%, 87%, 100% { opacity: 0; } 40%, 93% { opacity: .5; } }
+
+  /* --- people: words go in on the left, the string hums, and nothing comes out on the right --- */
+  .words path { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; opacity: 0; animation: words-in 3.6s infinite var(--play); }
+  .words path:nth-child(2) { animation-delay: .26s; } .words path:nth-child(3) { animation-delay: .52s; }
+  .string { fill: none; stroke: #F2F6FF; stroke-width: 4.5; stroke-linecap: round; animation: string-blurs 3.6s infinite var(--play); }
+  .string--hums { fill: rgb(255 255 255 / .3); stroke-width: 2; opacity: 0; animation-name: string-hums; }
+  @keyframes words-in { 0% { opacity: 0; transform: translateX(-46px) scale(1.12); } 14% { opacity: .95; } 27%, 100% { opacity: 0; transform: translateX(8px) scale(.94); } }
+  @keyframes string-blurs { 0%, 20%, 74%, 100% { opacity: 1; } 27%, 46% { opacity: .25; } }
+  @keyframes string-hums { 0%, 20% { opacity: 0; transform: scaleY(.2); } 27% { opacity: 1; transform: none; } 60% { opacity: .7; transform: scaleY(.4); } 76%, 100% { opacity: 0; transform: scaleY(.08); } }
+
+  /* --- growth: a drop falls, the splash stands up for a moment and the water runs out in two rings --- */
+  .leak { --t: 2.4s; }
+  .leak path { opacity: 0; animation: leak-falls var(--t) infinite var(--play); }
+  .leak ellipse { fill: none; stroke: #C9A877; stroke-width: 2; opacity: 0; transform-origin: 312px 747px; animation: leak-rings var(--t) -1.76s infinite var(--play); }
+  .leak ellipse + ellipse { stroke: #9DB6F5; animation-delay: -1.5s; }
+  .leak-splash { background: url(../img/splash.webp) 0 0 / 100% 100%; transform-origin: 53% 82%; opacity: 0; animation: leak-splash 2.4s infinite var(--play); }
+  @keyframes leak-falls { 0%, 8% { opacity: 0; transform: translateY(-246px); animation-timing-function: cubic-bezier(.4, .22, .85, .72); } 11% { opacity: 1; } 25% { opacity: 1; transform: none; } 25.1%, 100% { opacity: 0; transform: none; } }
+  @keyframes leak-splash { 0%, 25% { opacity: 0; transform: scaleY(.35); } 28.5%, 34% { opacity: 1; transform: none; } 47%, 100% { opacity: 0; transform: scaleY(.75); } }
+  @keyframes leak-rings { 0% { opacity: 0; transform: scale(.12); } 6% { opacity: .9; } 63%, 100% { opacity: 0; transform: none; } }
 
   /* ==========================================================
      THREE PAPERS from somebody's desk, cut off by the edge of
@@ -255,13 +602,19 @@
     .paper:first-child { display: none; }
     .paper:nth-child(2) { --at: 0; }
   }
-  /* two lines less on a phone, so the marked one stays in sight */
-  @media (width < 44rem) { .papers { block-size: 16.5rem; } .paper__grid tr:nth-last-child(-n + 2) { display: none; } }
+  /* less of them on a phone. The lines stand closer and the tables have two rows less, so the marked one stays in sight */
+  @media (width < 44rem) {
+    .papers { block-size: 13.5rem; }
+    .paper { padding-block-start: .75rem; line-height: 1.4; }
+    .paper > * + * { margin-block-start: .5em; }
+    .paper :is(th, td) { padding-block: .35em; }
+    .paper__grid tr:nth-last-child(-n + 2) { display: none; }
+  }
 
   /* ---------- reduced motion: every scene shows its finished picture ---------- */
   @media (prefers-reduced-motion: reduce) {
-    .stage:not([data-play]) *, .stage:not([data-play]) *::before, .stage:not([data-play]) *::after { animation: none !important; }
+    [data-scene]:not([data-play]), [data-scene]:not([data-play]) *, [data-scene]:not([data-play]) *::before, [data-scene]:not([data-play]) *::after { animation: none !important; }
   }
   /* the same on paper, and without a script, where nothing could pause it */
-  @media print, (scripting: none) { .stage *, .stage *::before, .stage *::after { animation: none !important; } }
+  @media print, (scripting: none) { [data-scene], [data-scene] *, [data-scene] *::before, [data-scene] *::after { animation: none !important; } }
 }

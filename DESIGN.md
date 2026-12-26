@@ -1,8 +1,16 @@
 # THC website: design notes
 
-White space, square corners, light headlines, hairlines and a dot grid. Inside that quiet frame sit full-bleed picture cards that grow when you point at them and open when you press them, and one large block drawing to a page.
+White space, square corners, light headlines, hairlines and a dot grid. Inside that quiet frame sit full-bleed photo cards with one thing moving in each. They grow when you point at them and open when you press them. Beside them there is one large block drawing to a page.
 
 Plain HTML, CSS and JavaScript. No framework and nothing to install. Open `index.html` and it runs.
+
+## Who it's written for
+
+Mid-sized and larger companies, technology firms, startups, and hospitals and healthcare groups. The reader is a founder, a chief executive, a managing director or a head of department, with several levels of people between them and the work.
+
+- Examples come from factories, software teams, warehouses, building sites, campuses and hospitals. No shops, hotels or restaurants as customers, and nothing that only fits a family firm.
+- The sample figures belong to one company with a turnover of about ₹190 crore: ₹28 crore in salaries, 96 machines under contract, 450 paid users of one piece of software. Keep a new sample in proportion, and mark it as a sample.
+- Pictures from home stay, like the pressure cooker, the roof in the monsoon and the dinner table. They explain an idea and say nothing about the size of the customer.
 
 ## Where things are
 
@@ -10,13 +18,13 @@ Plain HTML, CSS and JavaScript. No framework and nothing to install. Open `index
 |---|---|
 | `assets/css/system.css` | Colours, type, spacing, the grid and print |
 | `assets/css/components.css` | Header, menus, buttons, cards, icons, form, footer and the home page sections |
-| `assets/css/graphics.css` | The hero picture, the office, the elephant and the papers in the closing band |
+| `assets/css/graphics.css` | The hero picture, the office, the four Monday pictures, the elephant, the moving card photos and the papers in the closing band |
 | `assets/css/pages.css` | Figures that belong to one inner page |
-| `assets/js/site.js` | Menus, cards, carousels, and drawings that start when you reach them. Loaded on every page |
-| `assets/js/home.js` | The switch in the empty office and the seven-question test |
+| `assets/js/site.js` | Menus, cards, carousels, and drawings that run while you can see them. Loaded on every page |
+| `assets/js/home.js` | The switch in the empty office, the seven-question test, the four doors of Monday morning and the industries that fold on a phone |
 | `assets/js/contact.js` | The form |
 
-The header, menus, footer and icons are written out in every page, so a change there has to be made in all fourteen. Drawings sit in the page they belong to, as SVG.
+The header, menus, footer and icons are written out in every page, so a change there has to be made in all fourteen. A service card and its moving photo are written out on every page that shows the card, and look the same on each. Drawings sit in the page they belong to, as SVG.
 
 ## Colour
 
@@ -34,20 +42,20 @@ The header, menus, footer and icons are written out in every page, so a change t
 
 Amber always means a loss. If it turns up as decoration, the drawings stop making sense.
 
-Three colours live outside the table: `#7A35A6` is the purple card on the home page, dark enough for white words. `#FFDB91` marks a line on a paper, and `#1B3F8F` is the ink of the signatures.
+Three colours live outside the table: `#7A35A6` is the purple card and the purple door on the home page, dark enough for white words. `#FFDB91` marks a line on a paper, and `#1B3F8F` is the ink of the signatures.
 
 ## Type
 
 IBM Plex Sans. Light 300 for headlines, 400 for text, 500 and 600 for labels and buttons.
 
-- Every headline is the same size, `--t-head` (30 to 56px). There's one exception, "What changes once the leak is closed" on the home page.
+- Every headline is the same size, `--t-head` (30 to 56px). There's one exception, "What changes once the leak is closed" on the home page, and only from 44rem up.
 - Below it come `--t-large`, `--t-title`, `--t-lead`, `--t-body` and `--t-xs`.
 - Text to be read is 16px or larger and lines stay under 75 characters. A source sits beside its fact, in 14px.
 - Words inside a drawing never go under 11px on screen. Drawings shrink with the page, so `--say` sets a larger size for them when space is tight.
 
 ## Spacing
 
-One fluid scale, `--s-1` (8px) to `--s-7` (48 to 84px). A section has `--s-7` above and below, a tight one `--s-6`. `--gutter` is the page edge, `--gap` the space between columns.
+One fluid scale, `--s-1` (8px) to `--s-7` (40 to 84px). A section has `--s-7` above and below, a tight one `--s-6`. `--gutter` is the page edge, `--gap` the space between columns.
 
 ## The grid
 
@@ -59,7 +67,7 @@ A block starts in one of two places: at the left margin or in the middle of the 
 | `.halves` | Two columns from 44rem, one below that. `.full` takes both, `.at-foot` sits at the bottom of its row |
 | `.halves--art`, `.art` | Text on the left with one drawing beside all of it. On a phone the drawing comes after the first block |
 | `.lines` | A list set as a table: name on the left, text on the right |
-| `.trades` | The industries on the home page, in four columns, two or one |
+| `.trades` | The industries on the home page, in four columns, two or one. On a phone they fold to eight names, and each opens its text |
 | `.rail` | Four columns when there is room, a swipe carousel when there isn't |
 | `.stack`, `.cluster` | Vertical rhythm, and rows that wrap |
 
@@ -77,6 +85,22 @@ There's a dot in the middle of every cell, and each shape covers whole cells. Ke
 - Line icons name a service, an industry or a stage. Each has one amber dot. They're never decoration beside a paragraph.
 - A service page ends with a row of picture cards for other services, under a headline written for that page, and then the closing band.
 - At most one or two things move as you scroll.
+- On a phone a picture is only as tall as it has to be, with the words right under it and one thing moving in it. If a page gets long there, cut the picture and leave the words.
+- At the top of a page, `--room` is the part of the photo that stays clear of the words on a phone and `--foot` is the empty foreground cut off below it. Both belong to the photo, so set them again when you change it.
+
+## Monday morning
+
+Four doors on the home page, one for each kind of reader. The section before it asks what would happen if you switched off your phone for ten days, and this is the Monday it goes back on. Each door shows what is waiting: a phone, one month's money, a boardroom, a hospital's service contract.
+
+- From 70rem up the doors stand side by side and one is always open. `--x` and `--y` say where a picture stands while its door is closed, so the slice you see is the part that matters.
+- On phones and tablets they lie one under the other, and each opens and closes. The name you press stays under your finger. The page only moves up if the text would open below the screen.
+- Every figure in them adds up. Money in is money out, and the four bars make the ₹4.2 crore.
+
+## Card photos
+
+A photo lies in `.live__plate`, and everything that moves in it is placed in pixels of the photo, 800 by 1192. `--zoom` and `--at` set how near the camera stands. In a frame wider than it is tall, on phones and in an opened card, `--look-x` and `--look-y` name the point that sits in the middle.
+
+While the cards are swiped, the photo is on top and all of the words stand below it. In a row of four the photo fills the card and the text comes when you point at it.
 
 ## Block drawings
 
@@ -86,7 +110,7 @@ Every place and thing is built from blocks seen from the same corner, two steps 
 
 The blue band that offers a meeting shows three papers from somebody's desk, with real writing on them. It ends every page except Talk to us, where it comes first, and the 404. The page's own paper is in front: the duty roster on Hospitals, the purchase order on Costs and buying. The front one says "Sample", and each has one line marked in amber, the one that costs money.
 
-Phones show two papers with shorter tables, so the marked line stays in sight.
+Phones show two papers with shorter tables and closer lines, so the marked line stays in sight.
 
 ## Shape and depth
 
@@ -96,11 +120,16 @@ One soft shadow, `--lift`, for things that float above the page.
 ## Motion
 
 - `--ease-card` for cards, `--ease-sheet` for phone sheets.
-- The hero tells one 20 second story. A leak shows up in the chart, the rocket burns amber until it's closed, then profit climbs and the rocket takes off. It has a pause button and stops when it's off screen.
-- "What changes once the leak is closed" waits near the top while its four cards come up to it, then they move on together. The cards never cover the words. `--stop` is where the headline waits, `--wait` is how long, and `--from` is how far below its place each card starts.
-- Drawings on inner pages play once, when you reach them, and finish within five seconds. Anything longer needs a control, like the switch in the office.
+- The hero tells one 20 second story, round and round. A leak shows up in the chart, the rocket burns amber until it's closed, then profit climbs and the rocket takes off.
+- From 44rem up, "What changes once the leak is closed" waits near the top while its four cards come up to it, then they move on together. The cards never cover the words. `--stop` is where the headline waits, and `--from` is how far below its place each card starts.
+- Whatever moves could move like that in a room. Hot tea steams and a cooker in a shop doesn't. A tag turns on its string, a page lifts in a draught, and somebody in the back row holds a laser pointer.
+- Every drawing keeps moving, and nobody should see it start again. A part turns, moves on by exactly one repeat, or goes there and back. Give the parts different speeds, so the picture as a whole never looks the same twice.
+- Put `data-scene` on the box around a drawing and end each `animation` with `var(--play)`. `site.js` then runs it while it's on screen, rests it when it isn't, and stops all of them with the page's one pause button. Behind a closed door of Monday morning a drawing rests too.
+- In an endless loop only `transform` and `opacity` change, and the moving parts come last in the SVG, so everything that stands still stays one picture. That's what keeps older phones smooth.
+- Lines that march, like rain, drips and belts, are drawn a repeat or two longer than you see, moved in one piece and cut off by a clip path.
+- Papers, line icons, the photos at the top of a page and charts that are there to be read stand still. In a card photo one thing moves.
 - On phones a new page slides in and slides back out when you return. Pages opened from the tab bar fade in.
-- The plain styles are always the finished picture and the animation is the way there. With reduced motion, in print or without JavaScript, people see the finished picture.
+- The plain styles are always the finished picture. In print or without JavaScript that's what people see. With reduced motion they see it too, until they press play.
 
 ## Pictures
 
@@ -111,8 +140,11 @@ Card pictures are everyday Indian objects on a plain coloured backdrop, lit blue
 | `people-1600.webp`, `people-1000.webp` | 1600 × 827, cut out | Home, the two people at the table |
 | `wall-1200.webp` | 1200 × 620 | Home, the wall behind them |
 | `card-….webp` | 800 × 1192 | Cards, and page tops on phones |
+| `card-…-plain.webp` | 800 × 1192 | Cards. The cooker without its tag, the pot without the splash and the tumblers without the string, because the page draws those itself |
+| `steam-1.webp`, `steam-2.webp` | 256 × 512 | Cards, two veils of steam that repeat from top to bottom |
+| `splash.webp` | 380 × 190 | The Growth card, where the drop lands |
 | `wide-….webp` | 1840 × 840 | Page tops on wide screens |
-| `chair-….webp` | 388 × 664, on white | Home, the four chairs. The page tints the wall behind each one |
+| `chair-….webp` | 388 × 664, on white | Not in use. Home had four chairs where Monday morning is now |
 | `dinner-table.webp` | 1200 × 896 | About |
 | `share.jpg` | 1200 × 630 | Shown when a link is shared |
 

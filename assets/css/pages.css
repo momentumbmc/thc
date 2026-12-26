@@ -28,31 +28,41 @@
   .saw:not(.saw--three) tbody tr:last-child td { font-weight: 600; color: var(--text); border-block-end: 0; }
   @container (inline-size >= 44rem) { .saw :is(th, td) { inline-size: 50%; } .saw :is(th, td) + :is(th, td) { padding-inline-start: calc(var(--gap) / 2); } .saw tbody :is(td, th) { font-size: var(--t-title); padding-block: 1.25rem; } }
 
-  /* the pulse belongs to the first stage only */
+  /* The pulse belongs to the first stage only. A pale line lies still, and two bright traces run along it from edge to edge:
+     two windows of light go by, and the line inside them moves the other way and so stays put. */
   .first-stage { margin-block: var(--s-5); }
-  .first-stage > svg { inline-size: 100vw; margin-inline: calc(50% - 50vw); block-size: clamp(4rem, 9cqi, 8rem); max-inline-size: none; }
-  .first-stage > svg path { fill: none; stroke: var(--blue); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .pulse { position: relative; inline-size: 100vw; margin-inline: calc(50% - 50vw); block-size: clamp(4rem, 9cqi, 8rem); overflow: clip; }
+  .pulse svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; fill: none; stroke: #B4D0F5; stroke-width: 2; }
+  .pulse__light { position: absolute; inset: 0 0 0 -50%; }
+  .pulse .pulse__now { inset-inline: calc(100% / 3) auto; inline-size: calc(200% / 3); stroke: var(--blue); }
+  @media screen and (scripting: enabled) {
+    .pulse__light {
+      -webkit-mask: linear-gradient(90deg, transparent, #000 82% 97%, transparent 97.2%) 0 0 / calc(100% / 3) 100% repeat-x; mask: linear-gradient(90deg, transparent, #000 82% 97%, transparent 97.2%) 0 0 / calc(100% / 3) 100% repeat-x;
+      animation: goes-by 3.6s linear infinite var(--play);
+    }
+    .pulse .pulse__now { animation: stays-put 3.6s linear infinite var(--play); }
+  }
+  @media (prefers-reduced-motion: reduce) { .pulse:not([data-play]) .pulse__light { -webkit-mask: none; mask: none; } }
+  @keyframes goes-by { to { transform: translateX(33.3333%); } }
+  @keyframes stays-put { to { transform: translateX(-50%); } }
   .first-stage .halves { margin-block-start: var(--s-4); }
   .with-pict { display: flex; align-items: center; gap: 1.25rem; align-self: start; }
-  @media screen and (prefers-reduced-motion: no-preference) {
-    .js [data-see] .wipe { transition: clip-path 1.8s linear; clip-path: inset(-10% 0 -10% 0); }
-    .js [data-see]:not([data-seen]) .wipe { clip-path: inset(-10% 100% -10% 0); }
-  }
 
   /* ---------- four engines, one pulled out at a time ---------- */
   .works { display: grid; gap: var(--s-4) var(--gap); }
   .works__view { position: sticky; inset-block-start: 3.5rem; z-index: 2; align-self: start; margin-inline: calc(-1 * var(--gutter)); padding: 1.25rem var(--gutter) .75rem; background: var(--band); }
-  .works__view svg { inline-size: min(100%, 13rem); margin-inline: auto; overflow: visible; }
+  .works__view svg { inline-size: min(100%, 9.5rem); margin-inline: auto; overflow: visible; }
   .works__view::after { content: ""; position: absolute; inset: 100% 0 auto; block-size: 1.5rem; background: linear-gradient(var(--band), transparent); }
-  .works__list > li { padding-block: 2.25rem; border-block-start: 1px solid var(--line); }
+  .works__list > li { padding-block: 1.5rem; border-block-start: 1px solid var(--line); }
   .works__list h3 { display: flex; align-items: center; gap: .75rem; font-size: var(--t-large); font-weight: 300; }
   .works__list h3::before { content: ""; inline-size: .75rem; block-size: .75rem; background: var(--key); }
   .works__list p { margin-block-start: .75rem; }
   .engine { transition: transform .6s var(--ease-card), opacity .4s; }
+  .engine > g { animation: settles 3.1s ease-in-out infinite alternate var(--play); }
+  .engine--people > g { animation-delay: -.9s; } .engine--cost > g { animation-delay: -1.8s; } .engine--engineering > g { animation-delay: -2.7s; }
   .works__view[data-on] .engine { opacity: .32; }
   .works__view[data-on="strategy"] .engine--strategy, .works__view[data-on="people"] .engine--people,
   .works__view[data-on="cost"] .engine--cost, .works__view[data-on="engineering"] .engine--engineering { opacity: 1; transform: translate(52px, 26px); }
-  @container (inline-size < 44rem) { .works__list > li { min-block-size: 38svh; } .works__list > li:last-child { min-block-size: 0; } }
   @container (inline-size >= 44rem) {
     .works { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .works__view { inset-block-start: 6rem; margin-inline: 0; padding: 0; }
@@ -63,13 +73,41 @@
   }
 
   /* ---------- audit and partner ---------- */
-  /* the light runs over the factory and the walls turn to glass behind it */
-  @media screen and (prefers-reduced-motion: no-preference) {
-    .js [data-see] .scan__solid { opacity: 1; clip-path: inset(-5% -5% -5% 105%); transition: clip-path 2s linear .5s; }
-    .js [data-see] .scan__beam { transition: transform 2s linear .5s; }
-    .js [data-see]:not([data-seen]) .scan__solid { clip-path: inset(-5%); }
-    .js [data-see]:not([data-seen]) .scan__beam { transform: translate(-75px, -37.5px); }
-  }
+  /* A sheet of light goes over the company and back, and the walls it has passed are glass. The solid walls are seen
+     through windows that travel with the light, while the walls inside the windows move the other way and so stay put. */
+  .scan { --half: 8s; --in: -3.4s; }
+  .scan :is(.scan__beam, .scan__win, .scan__stay, .shown, .shown__stay) { animation: scan-go var(--half) var(--in) infinite alternate both var(--play); }
+  .scan .scan__stay { animation-name: scan-stay; }
+  .scan .shown { animation-name: shown; }
+  .scan .shown__stay { animation-name: shown-stay; }
+  .scan__end { animation: scan-end var(--half) var(--in) linear infinite alternate both var(--play); }
+  .scan__end--flue { animation-name: scan-flue; }
+  .scan__end--last { animation-name: scan-last; }
+  @keyframes scan-go { 0%, 5% { transform: translate(-76.5px, -38.25px); animation-timing-function: cubic-bezier(.4, 0, .6, 1); } 95%, 100% { transform: translate(125.5px, 62.75px); } }
+  @keyframes scan-stay { 0%, 5% { transform: translate(76.5px, 38.25px); animation-timing-function: cubic-bezier(.4, 0, .6, 1); } 95%, 100% { transform: translate(-125.5px, -62.75px); } }
+  @keyframes shown { 0%, 5% { transform: translateX(-13.6px); animation-timing-function: cubic-bezier(.4, 0, .6, 1); } 95%, 100% { transform: translateX(22.4px); } }
+  @keyframes shown-stay { 0%, 5% { transform: translateX(13.6px); animation-timing-function: cubic-bezier(.4, 0, .6, 1); } 95%, 100% { transform: translateX(-22.4px); } }
+  @keyframes scan-end { 0%, 60% { opacity: 1; } 62%, 100% { opacity: 0; } }
+  @keyframes scan-flue { 0%, 62% { opacity: 1; } 65%, 100% { opacity: 0; } }
+  @keyframes scan-last { 0%, 85% { opacity: 1; } 87%, 100% { opacity: 0; } }
+
+  /* the work inside: boxes on a line, a machine that loses one in three, a lift, warm air in the chimney */
+  .belt { animation: belt .7s linear infinite var(--play); }
+  .line-in { animation: line-in 2.1s linear infinite var(--play); }
+  .line-out { animation: line-out 6.3s linear infinite var(--play); }
+  .beats { animation: beats 1.1s ease-in-out infinite alternate var(--play); }
+  .draught { animation: draught .9s linear infinite var(--play); }
+  .lift { animation: lift 5s -2s ease-in-out infinite alternate var(--play); }
+  .glides { animation: glides 9s -4.5s ease-in-out infinite alternate var(--play); }
+  .reaches { animation: reaches 9s ease-in-out infinite var(--play); }
+  @keyframes belt { to { transform: translateX(6px); } }
+  @keyframes line-in { to { transform: translate(18px, 9px); } }
+  @keyframes line-out { to { transform: translate(54px, 27px); } }
+  @keyframes beats { from { transform: scale(.85); opacity: .7; } to { transform: scale(1.15); opacity: 1; } }
+  @keyframes draught { to { transform: translateY(-8px); } }
+  @keyframes lift { 0%, 12% { transform: none; } 88%, 100% { transform: translateY(-43px); } }
+  @keyframes glides { from { transform: translate(-6px, -3px); } to { transform: translate(6px, 3px); } }
+  @keyframes reaches { 0%, 22% { transform: none; } 38%, 48% { transform: rotate(-62deg); } 53% { transform: rotate(-54deg); } 58%, 68% { transform: rotate(-62deg); } 86%, 100% { transform: none; } }
 
   /* one mark a day, ninety to the full width; both rulers on the page use the same scale */
   .ruler { --mark: #9FB2C2; }
@@ -85,7 +123,16 @@
   /* ---------- THC-Humetrics ---------- */
   /* 2,600 paid days in one month: one dot is one day, one column is one person */
   .keyed { --twice: #FFDD9C; --wait: #FCA701; --cover: #DB8000; --errand: #A75B00; }
-  .month svg { inline-size: 100%; overflow: visible; fill: none; stroke-width: 6.8; stroke-linecap: round; stroke-dasharray: .01 9.99; }
+  .month, .month__field { position: relative; }
+  .month__field { clip-path: inset(-1%); }
+  /* the month goes by, day after day: a soft shade passes down the field, two of them at a time */
+  .month__field::after {
+    content: ""; position: absolute; inset: -52% 0 -1%; opacity: 0; pointer-events: none;
+    background: linear-gradient(transparent 30%, color-mix(in srgb, var(--band) 45%, transparent) 86%, transparent) 0 0 / 100% calc(100% / 3);
+    animation: days-pass 6s linear infinite var(--play);
+  }
+  @keyframes days-pass { from { opacity: 1; } to { opacity: 1; transform: translateY(33.3333%); } }
+  .month__field svg { inline-size: 100%; overflow: visible; fill: none; stroke-width: 6.8; stroke-linecap: round; stroke-dasharray: .01 9.99; }
   .month__wide { display: none; }
   .m--ok { stroke: #5B97EC; } .m--twice { stroke: var(--twice); } .m--wait { stroke: var(--wait); } .m--cover { stroke: var(--cover); } .m--errand { stroke: var(--errand); }
   .month__note, .month__key { display: none; }
@@ -98,11 +145,8 @@
     .month__key { display: inline; }
     .month__note { display: block; inline-size: 30.6%; max-inline-size: none; margin: .875rem 0 0 auto; padding-block-start: .75rem; border-block-start: 2px solid var(--amber); }
   }
-  @media screen and (prefers-reduced-motion: no-preference) {
-    .js .month[data-see]:not([data-seen]) .m { stroke: #5B97EC; }
-    .js .month[data-seen] .m { transition: stroke .6s calc(.5s + var(--n, 0) * .4s), opacity .25s; }
-  }
-
+  .month .scene-toggle { inset: auto auto 0 0; }
+  @container (inline-size < 50rem) { .month { padding-block-end: 3.25rem; } }
 
   /* a page of the report, as the client gets it */
   .page { padding: clamp(1.25rem, 5cqi, 2.25rem); background: var(--white); color: var(--ink); border: 1px solid #C8CED4; }
@@ -116,9 +160,9 @@
   .index li::after { content: ""; display: block; block-size: .375rem; inline-size: var(--l); margin-block-start: .5rem; background: var(--amber); }
 
   /* ---------- engineer at your side ---------- */
-  .hundred { display: block; inline-size: 100%; block-size: auto; }
+  .hundred { display: block; inline-size: min(100%, 17rem); block-size: auto; }
   .hundred--wide { display: none; }
-  @container (inline-size >= 44rem) { .hundred { display: none; } .hundred--wide { display: block; } .hundred ~ .legend { grid-template-columns: auto auto 1fr; } }
+  @container (inline-size >= 44rem) { .hundred { display: none; } .hundred--wide { display: block; inline-size: 100%; } .hundred ~ .legend { grid-template-columns: auto auto 1fr; } }
 
   /* what it can save: one bar from the lowest to the highest */
   .ranges > li { display: grid; gap: .875rem var(--gap); padding-block: 1.25rem; border-block-start: 1px solid var(--line); }
@@ -126,6 +170,9 @@
   /* the figure clears the grid line behind it, and the last number needs a little room of its own */
   .ranges__bar { position: relative; min-block-size: 2.5rem; margin-inline-end: 1.25rem; background: linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 25% 100%; border-inline-end: 1px solid var(--line); }
   .ranges__bar i { position: absolute; inset: 50% auto auto calc(var(--a) * 1%); translate: 0 -50%; inline-size: calc((var(--b) - var(--a)) * 1%); block-size: 1.25rem; background: var(--blue); }
+  /* a mark keeps going from the lowest figure to the highest and back */
+  .ranges__bar i::after { content: ""; position: absolute; inset: 0; border-inline-start: 3px solid var(--white); opacity: 0; animation: between calc(3.4s + var(--n) * .5s) calc(var(--n) * -1.3s) ease-in-out infinite alternate var(--play); }
+  @keyframes between { from { opacity: 1; } to { opacity: 1; transform: translateX(calc(100% - 3px)); } }
   .ranges__bar span { position: absolute; inset: 50% auto auto calc(var(--b) * 1%); translate: 0 -50%; padding: .25rem .5rem .25rem .625rem; background: var(--band); font-weight: 600; line-height: 1.2; white-space: nowrap; }
   .ranges__axis { position: relative; block-size: 1.5rem; margin: .5rem 1.25rem 0 0; max-inline-size: none; font-size: var(--t-xs); color: var(--text-soft); font-variant-numeric: tabular-nums; }
   .ranges__axis span { position: absolute; inset-inline-start: calc(var(--at) * 1%); translate: -50% 0; }
@@ -134,11 +181,9 @@
     .ranges p { padding-block: 1.5rem; padding-inline-end: var(--gap); }
     .ranges__axis { inline-size: calc(50% - var(--gap) / 2 - 1.25rem); margin-inline-start: auto; }
   }
-  @media screen and (prefers-reduced-motion: no-preference) {
-    .js .ranges[data-see] i { transition: clip-path .8s var(--ease-out) calc(var(--n) * .15s); clip-path: inset(0 0 0 0); }
-    .js .ranges[data-see]:not([data-seen]) i { clip-path: inset(0 100% 0 0); }
-  }
-
+  .saving { position: relative; }
+  .saving .scene-toggle { inset: auto 0 100% auto; }
+  @container (inline-size < 20rem) { .saving { margin-block-start: 2.25rem; } }
 
   /* a storeroom shelf that runs off both sides of the screen */
   .shelf svg { display: block; inline-size: 100%; block-size: clamp(11rem, 20vw, 19rem); min-block-size: 15vw; }
@@ -156,11 +201,12 @@
   /* ---------- costs and buying ---------- */
   .year { display: flex; gap: .75rem; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-inline: max(var(--gutter), (100% - var(--wide)) / 2); scroll-padding-inline: max(var(--gutter), (100% - var(--wide)) / 2); scroll-snap-type: x proximity; }
   .year::-webkit-scrollbar { display: none; }
-  .year > li { flex: none; scroll-snap-align: start; display: flex; flex-direction: column; inline-size: clamp(11.5rem, 19vw, 17rem); min-block-size: 19rem; padding: 1.25rem; border: 1px solid #B9C7D3; background: var(--white); font-size: var(--t-xs); line-height: 1.5; }
+  .year > li { flex: none; scroll-snap-align: start; display: flex; flex-direction: column; gap: 1rem; inline-size: clamp(11.5rem, 19vw, 17rem); padding: 1rem; border: 1px solid #B9C7D3; background: var(--white); font-size: var(--t-xs); line-height: 1.5; }
+  @media (width >= 44rem) { .year > li { min-block-size: 19rem; padding: 1.25rem; } }
   .year b { font-size: 1.125rem; font-weight: 400; }
-  .year ul { list-style: none; padding: 0; margin-block-start: 1.25rem; font-size: .9375rem; }
+  .year ul { list-style: none; padding: 0; margin-block-start: .25rem; font-size: .9375rem; }
   .year li li { padding-block: .375rem; border-block-end: 1px solid #DDE5EC; }
-  .year li > p { margin-block-start: 1.25rem; font-size: 1.125rem; line-height: 1.35; }
+  .year li > p { margin-block-start: .25rem; font-size: 1.125rem; line-height: 1.35; }
   .year svg { margin-block-start: auto; inline-size: 6rem; fill: none; stroke: #1B3F8F; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
   .orders table { inline-size: 100%; border-collapse: collapse; margin-block-start: 1rem; }
@@ -173,7 +219,7 @@
   .orders tbody td:nth-child(3) { font-size: var(--t-lead); color: var(--text-soft); }
   .orders tbody .is-change { font-weight: 600; color: var(--blue); }
   .orders tbody .is-make { font-weight: 600; color: var(--ink); }
-  .js .orders:not([data-on="factory"]) [data-list="factory"], .js .orders:not([data-on="hotel"]) [data-list="hotel"], .js .orders:not([data-on="hospital"]) [data-list="hospital"] { display: none; }
+  .js .orders:not([data-on="factory"]) [data-list="factory"], .js .orders:not([data-on="tech"]) [data-list="tech"], .js .orders:not([data-on="hospital"]) [data-list="hospital"] { display: none; }
   .orders caption { text-align: start; font-weight: 600; padding-block: 1.5rem .5rem; }
   .js .orders caption { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; }
 
@@ -186,33 +232,55 @@
   .desk ul { margin-block-start: .875rem; }
 
   /* ---------- people and training ---------- */
-  /* bad news on its way from the floor to the cabin; the lift beside it is the road we build */
+  /* Bad news on its way from the floor to the cabin; the lift beside it is the road we build. Every ball goes up one floor
+     and grows to the size of the one above, so the last picture of a round is the first of the next. */
   .art > .tower { inline-size: min(100%, 31rem); margin-inline: auto; }
-  .tower .msg { transform-box: fill-box; transform-origin: 50% 100%; }
-  .tower ellipse.msg { transform-origin: 50% 50%; }
-  @media screen and (prefers-reduced-motion: no-preference) {
-    .js [data-see] .tower .msg { transition: transform .7s cubic-bezier(.3, 1.3, .6, 1) calc(.2s + var(--n) * .5s); }
-    .js [data-see] .tower .small { transition: transform 1.6s var(--ease-sheet) 3.1s; }
-    .js [data-see]:not([data-seen]) .tower .msg { transform: scale(0); }
-    .js [data-see]:not([data-seen]) .tower .small { transform: translateY(264px); }
+  .tower ~ .scene-toggle { inset: auto auto 0 0; }
+  .tower { --T: 5s; }
+  .tower .trace { --by: -12px; animation-duration: 1.4s; }
+  .hop, .lands, .tosses { animation: hop var(--T) calc((4 - var(--n)) * .1s - var(--T)) infinite both var(--play); }
+  .hop--first { animation-name: hop-first; }
+  .hop--last { animation-name: hop-last; }
+  .lands { transform-box: fill-box; transform-origin: 50% 50%; animation-name: lands; }
+  .lands--first { animation-name: lands-first; }
+  .lands--last { animation-name: lands-last; }
+  .tosses { animation-name: tosses; }
+  @keyframes hop {
+    0%, 3% { transform: none; animation-timing-function: ease-in-out; }
+    9% { transform: scale(1.12, .84); animation-timing-function: cubic-bezier(.4, 0, .8, .7); }
+    21% { transform: translate(calc(var(--x) * .4 - 15px), calc(var(--y) * .58)) scale(calc(1 + (var(--k) - 1) * .4)); animation-timing-function: cubic-bezier(.2, .4, .4, 1); }
+    34% { transform: translate(var(--x), var(--y)) scale(var(--k)); animation-timing-function: ease-out; }
+    37.5% { transform: translate(var(--x), var(--y)) scale(calc(var(--k) * 1.08), calc(var(--k) * .9)); animation-timing-function: ease-in-out; }
+    43%, 100% { transform: translate(var(--x), var(--y)) scale(var(--k)); }
   }
+  @keyframes hop-first { 0%, 44% { transform: scale(0); animation-timing-function: ease-out; } 53% { transform: scale(1.2); } 58%, 100% { transform: none; } }
+  @keyframes hop-last { 0%, 2% { transform: none; animation-timing-function: ease-in-out; } 6% { transform: scale(1.05, .95); animation-timing-function: cubic-bezier(.6, 0, .9, .6); } 17%, 100% { transform: scale(0); } }
+  @keyframes lands { 0%, 8% { opacity: 1; transform: none; } 17%, 26% { opacity: 0; transform: scale(.6); } 35%, 100% { opacity: 1; transform: none; } }
+  @keyframes lands-first { 0%, 8% { opacity: 1; transform: none; } 17%, 44% { opacity: 0; transform: scale(0); } 56%, 100% { opacity: 1; transform: none; } }
+  @keyframes lands-last { 0%, 4% { opacity: 1; transform: none; } 17%, 24% { opacity: 0; transform: scale(.1); } 34%, 100% { opacity: 1; transform: none; } }
+  @keyframes tosses { 0%, 2% { transform: none; } 7% { transform: rotate(14deg); animation-timing-function: cubic-bezier(.3, 0, .3, 1); } 16%, 22% { transform: rotate(-125deg); animation-timing-function: ease-in-out; } 44%, 100% { transform: none; } }
+  /* the lift goes up with the small ball and comes back empty */
+  .ride { animation: ride 1.2s linear infinite var(--play); }
+  .car, .rider { animation: car 10s -4.6s ease-in-out infinite both var(--play); }
+  .rider { transform-box: fill-box; transform-origin: 50% 50%; animation-name: rider; }
+  @keyframes ride { to { transform: translateY(-9px); } }
+  @keyframes car { 0%, 9% { transform: translateY(264px); } 42%, 60% { transform: none; } 93%, 100% { transform: translateY(264px); } }
+  @keyframes rider { 0%, 1% { transform: scale(0); } 6%, 47% { transform: none; } 54%, 100% { transform: scale(0); } }
 
-  /* day 1 is the photo, then sixty-five more */
+  /* day 1 is the photo, then sixty-five more; a light runs through them, and before it reaches the last one the next has set off */
   .sixtysix { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: clamp(.375rem, .9cqi, .75rem); }
-  .sixtysix i { aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: color-mix(in oklab, #1B4C9A, #8DBEFF calc(var(--i, 1) * 1.5%)); }
+  .sixtysix i { --own: color-mix(in oklab, #1B4C9A, #8DBEFF calc(var(--i, 1) * 1.5%)); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--own); }
   .sixtysix i:first-child { overflow: visible; background: none; }
-  .sixtysix i:last-child { background: var(--green); }
+  .sixtysix i:last-child { --own: var(--green); }
   .sixtysix svg { display: block; inline-size: 100%; block-size: 100%; border-radius: 50%; outline: 2px solid var(--white); outline-offset: 2px; }
   .sixtysix + figcaption { display: flex; justify-content: space-between; margin-block-start: 1rem; }
   @container (inline-size >= 44rem) { .sixtysix { grid-template-columns: repeat(22, minmax(0, 1fr)); } }
-  @media screen and (prefers-reduced-motion: no-preference) {
-    .js .sixtysix[data-see] i { transition: background-color .3s calc(.3s + var(--i, 0) * 38ms); }
-    .js .sixtysix[data-see]:not([data-seen]) i:not(:first-child) { background-color: #14344A; }
-  }
+  .sixtysix i:not(:first-child)::after { content: ""; display: block; block-size: 100%; background: #EAF3FF; opacity: 0; animation: day 3.1s calc(var(--i) * .1s - 6.6s) linear infinite var(--play); }
+  @keyframes day { 0% { opacity: 1; } 45%, 92% { opacity: 0; } 100% { opacity: 1; } }
 
   /* drawings with words in them: never under 11px on screen */
   @container (inline-size < 32rem) { .night { --say: 15px; } }
-  @container (inline-size < 26rem) { .tower { --say: 16px; } .night { --say: 20px; } .machine { --say: 15.5px; } }
+  @container (inline-size < 26rem) { .art > .tower { --say: 16px; inline-size: min(100%, 18.5rem); } .night { --say: 20px; } .machine { --say: 15.5px; } }
   @container (inline-size < 19rem) { .night { --say: 21.5px; } .machine { --say: 16.4px; } }
 
   /* ---------- growth and technology ---------- */
@@ -224,38 +292,75 @@
   .order-of-work > li > * { grid-column: 2; }
 
   /* two shops in the same rain */
-  .street { display: grid; gap: 1.5rem var(--gap); }
-  .street svg { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
+  .street { position: relative; display: grid; gap: 1.5rem var(--gap); }
+  .street figure svg { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
   .street figcaption { font-size: var(--t-title); }
   .street .rain { stroke: #8FB6EA; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 14 28; }
   .street .rain--far { opacity: .45; }
-  .street :is(.rain, .drip) path { stroke-dashoffset: var(--o); }
   .street .drip { stroke: var(--amber); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 7 13; }
-  @container (inline-size >= 44rem) { .street { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media screen and (prefers-reduced-motion: no-preference) {
-    .js .street[data-seen] .rain path { animation: rain .6s linear 8; }
-    .js .street[data-seen] .rain--far path { animation-duration: .9s; animation-iteration-count: 5; }
-    .js .street[data-seen] .drip path { animation: drip .55s linear 9; }
+  /* on a phone they stand one step apart, each with its name in the empty corner */
+  @container (inline-size < 44rem) {
+    .street { row-gap: .5rem; }
+    .street figure { position: relative; inline-size: 80%; }
+    .street figure + figure { justify-self: end; }
+    .street figcaption { position: absolute; inset: auto auto 0 0; }
   }
-  @keyframes rain { to { stroke-dashoffset: calc(var(--o, 0px) - 42px); } }
-  @keyframes drip { to { stroke-dashoffset: calc(var(--o, 0px) - 20px); } }
+  @container (inline-size >= 44rem) { .street { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .street .scene-toggle { inset-block-end: -.5rem; }
+  /* all of it falls together, and a mask as ragged as the roofs and the ground catches it */
+  .street .rain { animation: rain .6s linear infinite var(--play); }
+  .street .rain--far { animation-duration: .9s; }
+  .street .drip { animation: drip .55s linear infinite var(--play); }
+  .street .splash { fill: none; stroke: #8FB6EA; }
+  .ripples, .splash ellipse { transform-box: fill-box; transform-origin: 50% 50%; animation: ripples 1.1s ease-out infinite var(--play); }
+  .ripples--in { animation-delay: -.4s; }
+  .splash ellipse { animation-duration: .9s; animation-delay: calc(var(--n) * -.13s); }
+  .loose { transform-box: fill-box; animation: loose .9s calc(var(--n) * -.37s) ease-in-out infinite alternate var(--play); }
+  .sways { transform-box: fill-box; transform-origin: 50% 100%; animation: sways 2.6s calc(var(--n) * -.7s) ease-in-out infinite alternate var(--play); }
+  .shields { transform: rotate(-142deg); animation: shields 2.2s ease-in-out infinite alternate var(--play); }
+  @keyframes rain { to { transform: translateY(42px); } }
+  @keyframes drip { to { transform: translateY(20px); } }
+  @keyframes ripples { from { transform: scale(.15); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+  @keyframes loose { from { transform: rotate(-3deg); } to { transform: rotate(7deg); } }
+  @keyframes sways { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+  @keyframes shields { from { transform: rotate(-136deg); } to { transform: rotate(-148deg); } }
 
   /* ---------- hospitals ---------- */
   .night .reads text { font: 600 11px var(--font); text-anchor: middle; fill: #0A2233; }
-  @media screen and (prefers-reduced-motion: no-preference) {
-    .js [data-seen] .reads__last { animation: meter 4.8s linear; }
-  }
+  /* the amber drum turns all the time; each of the others moves on by one when its neighbour has gone round */
+  .drum { --t: 7s; --at: -.6; animation: meter calc(var(--t) * 10) calc(var(--t) * var(--at)) steps(10) infinite var(--play); }
+  .drum > g { animation: carry var(--t) calc(var(--t) * var(--at)) ease-in-out infinite var(--play); }
+  .drum--slow { --t: 70s; --at: -.26; }
+  .drum--last { animation: meter var(--t) linear infinite var(--play); }
+  .disc { animation: disc 2.6s infinite var(--play); }
   @keyframes meter { to { transform: translateY(-150px); } }
+  @keyframes carry { 0%, 90% { transform: none; } 100% { transform: translateY(-15px); } }
+  @keyframes disc { 0% { transform: translate(19px, -3.8px) scaleX(.1); opacity: 1; animation-timing-function: cubic-bezier(.2, 0, .5, .6); } 27% { transform: none; animation-timing-function: cubic-bezier(.5, .4, .8, 1); } 54% { transform: translate(-19px, -3.8px) scaleX(.1); opacity: 1; } 55%, 99% { transform: translate(-19px, -3.8px) scaleX(.1); opacity: 0; } 100% { transform: translate(19px, -3.8px) scaleX(.1); opacity: 0; } }
+  /* somebody on her round, the ambulance, the light at the door, cold vapour at the valve; the five costs light up in turn */
+  .walks { animation: walks 17s -4.3s linear infinite alternate var(--play); }
+  .bobs { animation: bobs .45s ease-in-out infinite alternate var(--play); }
+  .siren { opacity: .5; animation: siren 1.9s ease-in-out infinite var(--play); }
+  .siren--2 { animation-delay: -.95s; }
+  .spill { animation: spill 8s ease-in-out infinite var(--play); }
+  .night .smoke circle { animation-name: seep; animation-duration: 5.2s; animation-delay: calc(var(--n) * -1.3s); }
+  .calls { transform-box: fill-box; transform-origin: 50% 50%; animation: calls 7.5s calc(var(--n) * 1.5s) ease-out infinite both var(--play); }
+  @keyframes walks { from { transform: translateX(-37px); } to { transform: translateX(109px); } }
+  @keyframes bobs { to { transform: translateY(-.9px); } }
+  @keyframes siren { 0%, 100% { opacity: .1; } 50% { opacity: 1; } }
+  @keyframes spill { 30% { opacity: .7; } 42% { opacity: 1; } 70% { opacity: .8; } }
+  @keyframes seep { 0% { transform: scale(.3); opacity: 0; } 20% { opacity: .5; } 100% { transform: translate(-22px, 15px) scale(2.4); opacity: 0; } }
+  @keyframes calls { 0% { transform: none; opacity: 1; } 22%, 100% { transform: scale(3.4); opacity: 0; } }
 
   /* the board outside a consulting room */
   .nameplate { justify-self: center; inline-size: min(100%, 30rem); padding: clamp(1.5rem, 6cqi, 2.5rem); background: var(--blue-deep); color: var(--white); box-shadow: inset 0 0 0 .5rem var(--blue-deep), inset 0 0 0 calc(.5rem + 1px) #7E9AD0; }
   .nameplate__name { font-size: clamp(2.5rem, 1.6rem + 3cqi, 3.75rem); font-weight: 300; line-height: 1.1; }
   .nameplate p + p { margin-block-start: .25rem; letter-spacing: .06em; }
-  .nameplate dl { margin-block-start: 2rem; font-size: var(--t-lead); }
-  .nameplate dl > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .625rem; border-block-start: 1px solid #4E6BA8; }
+  .nameplate dl { margin-block-start: clamp(1.25rem, 4cqi, 2rem); font-size: var(--t-lead); }
+  .nameplate dl > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: clamp(.5rem, 1.8cqi, .625rem); border-block-start: 1px solid #4E6BA8; }
 
   .shelf-of-three { display: grid; gap: var(--s-5) var(--gap); }
   .shelf-of-three > * { min-inline-size: 0; }
+  .shelf-of-three > .rail-dots { margin-block-start: calc(1.25rem - var(--s-5)); }
   @container (inline-size >= 62rem) {
     .shelf-of-three { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .shelf-of-three > .rail { grid-column: 2 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -265,13 +370,14 @@
   /* ---------- the science ---------- */
   .stare { display: grid; justify-items: center; gap: 1rem; }
   .stare__ring {
-    inline-size: min(100%, 27rem); aspect-ratio: 1;
+    inline-size: min(100%, 17rem); aspect-ratio: 1;
     background:
       linear-gradient(var(--ink), var(--ink)) 50% / 1.125rem 2px no-repeat,
       linear-gradient(var(--ink), var(--ink)) 50% / 2px 1.125rem no-repeat,
       radial-gradient(closest-side, transparent 50%, rgb(177 89 223 / .2) 68%, transparent 86%);
   }
   .stare figcaption { max-inline-size: 27rem; }
+  @container (inline-size >= 44rem) { .stare__ring { inline-size: min(100%, 27rem); } }
 
   .findings > article + article { margin-block-start: var(--s-6); padding-block-start: var(--s-6); border-block-start: 1px solid var(--line); }
   .findings h3 { font-size: 1rem; font-weight: 600; margin-block-start: 1.75rem; }
@@ -295,15 +401,15 @@
 
   /* ---------- about ---------- */
   .art > .machine { inline-size: min(100%, 32rem); margin-inline: auto; }
-  @media screen and (prefers-reduced-motion: no-preference) {
-    .js [data-seen] .spin { animation: turn .8s linear 6; }
-    .js [data-seen] .noise path { animation: hum .8s calc(var(--n) * .16s) 5; }
-  }
-  @keyframes turn { to { transform: rotate(1turn); } }
-  @keyframes hum { 50% { opacity: .15; } }
+  .spin { animation: turn 1.1s linear infinite var(--play); }
+  .noise path { animation: hum .9s calc(var(--n) * .16s) infinite var(--play); }
+  .signal { animation: signal 1.7s linear infinite var(--play); }
+  .hovers { animation: hovers 3.4s -1.7s ease-in-out infinite alternate var(--play); }
+  @keyframes signal { to { stroke-dashoffset: -36px; } }
+  @keyframes hovers { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
 
   .table-top { position: relative; background: #0E1118; overflow: clip; }
-  .table-top__art { inline-size: 100%; aspect-ratio: 6 / 5; object-fit: cover; object-position: 30% 100%; }
+  .table-top__art { inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   .table-top__copy { padding-block: 1.5rem var(--s-6); }
   .table-top h1 { margin-block: 1.25rem; }
   @media (width >= 62rem) {
