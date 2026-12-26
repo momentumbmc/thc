@@ -50,7 +50,7 @@
 
   /* ---------- four engines, one pulled out at a time ---------- */
   .works { display: grid; gap: var(--s-4) var(--gap); }
-  .works__view { position: sticky; inset-block-start: 3.5rem; z-index: 2; align-self: start; margin-inline: calc(-1 * var(--gutter)); padding: 1.25rem var(--gutter) .75rem; background: var(--band); }
+  .works__view { position: sticky; inset-block-start: var(--bars); z-index: 2; align-self: start; margin-inline: calc(-1 * var(--gutter)); padding: 1.25rem var(--gutter) .75rem; background: var(--band); }
   .works__view svg { inline-size: min(100%, 9.5rem); margin-inline: auto; overflow: visible; }
   .works__view::after { content: ""; position: absolute; inset: 100% 0 auto; block-size: 1.5rem; background: linear-gradient(var(--band), transparent); }
   .works__list > li { padding-block: 1.5rem; border-block-start: 1px solid var(--line); }
@@ -65,7 +65,7 @@
   .works__view[data-on="cost"] .engine--cost, .works__view[data-on="engineering"] .engine--engineering { opacity: 1; transform: translate(52px, 26px); }
   @container (inline-size >= 44rem) {
     .works { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .works__view { inset-block-start: 6rem; margin-inline: 0; padding: 0; }
+    .works__view { inset-block-start: calc(var(--bars) + 2.5rem); margin-inline: 0; padding: 0; }
     .works__view svg { inline-size: min(100%, 31rem); margin-inline: 0; }
     .works__view::after { content: none; }
     .works__list > li { padding-block: 2.5rem; }
@@ -422,7 +422,7 @@
   .asked h1 { margin-block: 1.75rem 1rem; }
   .asked .faq { margin-block-start: 1rem; }
   @container (inline-size >= 44rem) {
-    .asked__head { position: sticky; inset-block-start: 4.5rem; align-self: start; }
+    .asked__head { position: sticky; inset-block-start: calc(var(--bars) + 1rem); align-self: start; }
     .asked .faq { margin-block-start: 3.25rem; }
   }
 

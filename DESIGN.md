@@ -120,6 +120,9 @@ One soft shadow, `--lift`, for things that float above the page.
 ## Motion
 
 - `--ease-card` for cards, `--ease-sheet` for phone sheets.
+- The header shows the whole name at the top of a page and closes up to T—HC as soon as the page scrolls, spaced like the short logo in the brand folder. The small letters melt away together, then the dash, H and C slide up to the T, go a little too far and settle. Back at the top it opens the other way round. The T never moves. The full logo with the smiley is in the footer only.
+- A page opened from one that was scrolled starts with T—HC, and the name opens up from there.
+- On wide screens both rows of the header stay on top, and the name closes up in the first one. `--bars` is the room they take. Whatever waits near the top, and every jump to a section, counts from it. Phones and tablets have one row and the tab bar.
 - The hero tells one 20 second story, round and round. A leak shows up in the chart, the rocket burns amber until it's closed, then profit climbs and the rocket takes off.
 - From 44rem up, "What changes once the leak is closed" waits near the top while its four cards come up to it, then they move on together. The cards never cover the words. `--stop` is where the headline waits, and `--from` is how far below its place each card starts.
 - Whatever moves could move like that in a room. Hot tea steams and a cooker in a shop doesn't. A tag turns on its string, a page lifts in a draught, and somebody in the back row holds a laser pointer.

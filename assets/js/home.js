@@ -84,7 +84,7 @@
   ['wheel', 'touchstart', 'keydown'].forEach(type => addEventListener(type, () => { held = null; }, { passive: true }));
   const hold = (item, change) => {
     const bar = $('.tabbar'), opens = !item.hasAttribute('data-open');
-    const roof = $('.masthead').offsetHeight + 8, floor = (bar.offsetHeight ? bar.getBoundingClientRect().top : innerHeight) - 8;
+    const roof = $('.masthead').offsetHeight + $('.localnav').offsetHeight + 8, floor = (bar.offsetHeight ? bar.getBoundingClientRect().top : innerHeight) - 8;
     const from = item.getBoundingClientRect().top, tall = $('h3', item).offsetHeight + (opens ? $('.fold', item).scrollHeight : 0);
     const way = Math.max(roof, Math.min(from, floor - tall)) - from, start = performance.now();
     held = item;

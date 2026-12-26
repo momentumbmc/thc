@@ -7,6 +7,17 @@
   const watch = (el, fn, options) => new IntersectionObserver(list => list.forEach(e => fn(e.isIntersecting)), options).observe(el);
   const icon = id => `<svg class="i" aria-hidden="true"><use href="#${id}"/></svg>`;
 
+  /* ---------- wordmark: the whole name at the top of a page, T—HC once it scrolls ---------- */
+  let underway = !location.hash; // opened at one of its sections, a page sets off from the top: that doesn't count
+  const shorten = () => {
+    underway ||= scrollY > 8;
+    if (underway) document.documentElement.toggleAttribute('data-scrolled', scrollY > 8);
+  };
+  addEventListener('scroll', shorten, { passive: true });
+  addEventListener('load', () => setTimeout(() => { underway = true; shorten(); }, 600));
+  shorten();
+  addEventListener('pageswap', () => { if (scrollY > 8) try { sessionStorage.setItem('thc-short', '1'); } catch { /* private mode: the next page starts with the whole name */ } });
+
   /* ---------- moving drawings: each one rests off screen, isn't painted when it is a screen away, and the button stops them all ---------- */
   const scenes = $$('[data-scene]'), stops = $$('[data-toggle]');
   const pause = yes => {

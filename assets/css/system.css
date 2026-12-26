@@ -86,7 +86,9 @@
     --safe-t: env(safe-area-inset-top, 0px);
     --safe-b: env(safe-area-inset-bottom, 0px);
     --tabbar: 3.5rem;
+    --bars: 3.5rem; /* what the header takes at the top while you scroll */
   }
+  @media (width >= 68rem) { :root { --bars: 6rem; } } /* two rows on wide screens */
 }
 
 @layer base {
@@ -94,7 +96,7 @@
     font: 400 100%/1.5 var(--font);
     color: var(--text);
     background: var(--white);
-    scroll-padding-block-start: 5.5rem;
+    scroll-padding-block-start: calc(var(--bars) + 2rem);
     -webkit-tap-highlight-color: transparent;
     -webkit-font-smoothing: antialiased;
     font-synthesis: none;
@@ -115,7 +117,8 @@
   button, summary, label { touch-action: manipulation; }
 
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-  section:target { scroll-margin-block-start: -2.5rem; } /* the section begins right under the sticky bar */
+  section:target { scroll-margin-block-start: -2.5rem; } /* the section begins right under the header */
+  @media (width >= 68rem) { section:target { scroll-margin-block-start: -2rem; } }
   ::selection { background: var(--blue); color: var(--white); }
 
   @media (prefers-reduced-motion: no-preference) {
