@@ -273,7 +273,7 @@
   /* everything that folds is open on paper */
   .folds > * { grid-template-rows: auto auto; }
   .folds .fold { overflow: visible; visibility: visible; }
-  .folds h3 button::before, .folds h3 button::after { display: none; }
+  .tap, .folds h3 button::before, .folds h3 button::after { display: none; }
   .morning { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
   .leadspace, .tile, .slides, .art, .street, .versus, .blueprint__half, .works__list > li, .trades > li { break-inside: avoid; }

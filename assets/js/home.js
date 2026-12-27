@@ -1,4 +1,4 @@
-/* Home page: the empty office, the seven-question test, Monday morning and the list of industries. */
+/* Home page: the empty office, the seven-question test, Monday morning and the list of industries. About uses the last part for its studies. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -127,7 +127,7 @@
     requestAnimationFrame(() => requestAnimationFrame(() => mornings.toggleAttribute('data-set', true)));
   }
 
-  /* ---------- industries: on a phone the list shows eight names, and each opens its text ---------- */
+  /* ---------- industries on Home, studies on About: on a phone the list shows the names, and each opens its text ---------- */
   const trades = $('[data-fold]');
   if (trades) {
     const narrow = matchMedia('(width < 44rem)');

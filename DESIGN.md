@@ -13,6 +13,11 @@ Mid-sized and larger companies, technology firms, startups, and hospitals and he
 - Pictures from home stay, like the pressure cooker, the roof in the monsoon and the dinner table. They explain an idea and say nothing about the size of the customer.
 - Software is bought for one main job and does it. What gets lost is the work between two programs, because nobody planned it. Don't write that software lies unused.
 - AI is a tool without a job of its own. What's missing is the strategy, so the page talks about vacancies, job descriptions and probation.
+- Write for everybody. Everyday words, one thought to a sentence, and hardly ever more than 20 words in one. A headline says the point, so somebody who reads only the headlines still gets the story. If a technical word has to stay, explain it on the spot: "neuroscience, the science of how the brain thinks and feels". Simple doesn't mean cold. A patient waiting or a letter left in a school bag says more than an idea does.
+- About tells one story from top to bottom. A letter about a school trip stays in the bag at dinner and comes out where the name is explained, and a letter from school is one of the papers at the end. The founder's story comes straight after the name, and the studies come after the story.
+- The heart of About is the founder's discovery: a company is a person in law, and it's also an individual with feelings. So you can ask it what's wrong. It often says "nothing", as people do at dinner. That "nothing" is the noise in the machine, and the leak in the business is the part that has failed.
+- What a study shows is said in one or two sentences with its source beside it. Say who was asked and where, and leave out anything the study doesn't show. India's rank and the two bars on About come out once a year, so look them up again every spring.
+- The founder's years, company names and the order of events on About are the founder's own account. Add no date, name or detail that hasn't come from them.
 
 ## Where things are
 
@@ -23,7 +28,7 @@ Mid-sized and larger companies, technology firms, startups, and hospitals and he
 | `assets/css/graphics.css` | The hero picture, the office, the four Monday pictures, the elephant, the moving card photos and the papers in the closing band |
 | `assets/css/pages.css` | Figures that belong to one inner page |
 | `assets/js/site.js` | Menus, cards, carousels, and drawings that run while you can see them. Loaded on every page |
-| `assets/js/home.js` | The switch in the empty office, the seven-question test, the four doors of Monday morning and the industries that fold on a phone |
+| `assets/js/home.js` | The switch in the empty office, the seven-question test, the four doors of Monday morning, and the lists that fold on a phone: the industries on Home and the studies on About |
 | `assets/js/contact.js` | The form |
 
 The header, menus, footer and icons are written out in every page, so a change there has to be made in all fourteen. A service card and its moving photo are written out on every page that shows the card, and look the same on each. Drawings sit in the page they belong to, as SVG.
@@ -44,7 +49,7 @@ The header, menus, footer and icons are written out in every page, so a change t
 
 Amber always means a loss. If it turns up as decoration, the drawings stop making sense.
 
-Three colours live outside the table: `#7A35A6` is the purple card and the purple door on the home page and the people's half of the AI blueprint, dark enough for white words. `#FFDB91` marks a line on a paper, and `#1B3F8F` is the ink of the signatures.
+Four colours live outside the table: `#7A35A6` is the purple card and the purple door on the home page and the people's half of the AI blueprint, dark enough for white words. `#FFDB91` marks a line on a paper, `#1B3F8F` is the ink of the signatures, and `#7F909E` is the bar for "The world" on About.
 
 ## Type
 
@@ -68,7 +73,7 @@ A block starts in one of two places: at the left margin or in the middle of the 
 | `.wrap` | Page width with safe edges, up to 1584px |
 | `.halves` | Two columns from 44rem, one below that. `.full` takes both, `.at-foot` sits at the bottom of its row |
 | `.halves--art`, `.art` | Text on the left with one drawing beside all of it. On a phone the drawing comes after the first block |
-| `.lines` | A list set as a table: name on the left, text on the right |
+| `.lines` | A list set as a table: name on the left, text on the right. With `data-fold` it folds on a phone like the industries, and `.tap` is the line above it that says so |
 | `.trades` | The industries on the home page, in four columns, two or one. On a phone they fold to eight names, and each opens its text |
 | `.rail` | Four columns when there is room, a swipe carousel when there isn't |
 | `.stack`, `.cluster` | Vertical rhythm, and rows that wrap |

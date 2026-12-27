@@ -566,6 +566,14 @@
   .trades.folds h3 button::before, .trades.folds h3 button::after { inset-inline-end: .25rem; inline-size: 1.125rem; background: var(--blue); }
   .trades.folds .fold p { font-size: 1rem; }
   .trades.folds .fold p:last-child { padding-block-end: 1.125rem; }
+  /* the studies on About do the same, and a line above them says so */
+  .lines.folds > * { gap: 0; padding-block: 0; }
+  .lines.folds h3 { font-size: 1.25rem; }
+  .lines.folds h3 button { min-block-size: 3.75rem; padding: .875rem 2.5rem .875rem 0; }
+  .lines.folds h3 button::before, .lines.folds h3 button::after { inset-inline-end: .25rem; inline-size: 1.125rem; background: var(--blue); }
+  .lines.folds .fold > :last-child { padding-block-end: 1.25rem; }
+  .tap { display: none; }
+  .tap:has(+ .folds) { display: block; margin-block: -.75rem 1rem; font-size: var(--t-xs); color: var(--text-soft); }
   @container (inline-size >= 44rem) { .trades { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @container (inline-size >= 62rem) {
     .trades { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: var(--s-5); }
